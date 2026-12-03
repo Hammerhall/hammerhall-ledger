@@ -1,0 +1,138 @@
+import { beforeAll, describe, it, expect } from 'vitest';
+import site from '../contract/site.json';
+
+const STREAM_FACTS = site.streamFacts;
+
+/**
+ * Раздел статей — как в концепте «Г» (01.12, владелец 30.11: «леджер тоже по концепту»).
+ *
+ * <h3>🔴 Зачем тест</h3>
+ *
+ * Страницы `/ledger` — статика генератора (`tools/site/build.py`). Подвал у них
+ * свой, но должен быть тем же, что у сайта (`GFooter.tsx`): те же ссылки и тот же
+ * порядок. Цифры кузницы в промо статей — те же, что `STREAM_FACTS` сайта.
+ * С 03.12 кода сайта здесь нет: подвал и цифры — копией в договоре
+ * (`contract/site.json`); сайт их поменял — поправь договор и пересобери раздел.
+ *
+ * <h3>⚠️ Каждая страница разбирается один раз (01.12)</h3>
+ *
+ * Тот же урок, что у `ledgerLinks.test.ts` (25.10): разбор 64 страниц в каждой проверке на машине
+ * проверки шёл дольше 5 с, и проверка подвала упала по таймауту, хотя подвалы целы (PR #17).
+ * Теперь страницы разбираются в `beforeAll`, у блока — свой запас времени.
+ */
+
+const pages = import.meta.glob('../public/ledger/**/index.html', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const page = (path: string) => pages[`../public/ledger/${path}index.html`];
+
+function links(root: ParentNode, selector: string): string[] {
+  return [...root.querySelectorAll(selector)].map(
+    (a) => `${a.textContent?.trim()} → ${a.getAttribute('href')}`,
+  );
+}
+
+/** Разобранные страницы: файл → документ. Заполняется один раз, в `beforeAll`. */
+const docs = new Map<string, Document>();
+
+function doc(html: string): Document {
+  return new DOMParser().parseFromString(html, 'text/html');
+}
+
+const parsed = (path: string) => docs.get(`../public/ledger/${path}index.html`)!;
+
+describe('раздел статей «Г»', { timeout: 30_000 }, () => {
+  beforeAll(() => {
+    for (const [file, html] of Object.entries(pages)) {
+      docs.set(file, doc(html));
+    }
+  }, 120_000);
+
+  it('🔴 подвал каждой страницы — тот же, что GFooter сайта: ссылки, порядок, реквизиты', () => {
+    const footer = site.footer.links;
+    // Реквизиты — не в репозитории (03.12): та же переменная, что у сборки.
+    const legal = process.env.LEDGER_LEGAL?.trim();
+    expect(legal, 'нет LEDGER_LEGAL — строка реквизитов подвала (README, «Реквизиты»)').toBeTruthy();
+    expect(legal?.startsWith(site.footer.legalStart)).toBe(true);
+    expect(footer.length).toBeGreaterThan(10);
+    expect(docs.size).toBeGreaterThan(40);
+    for (const [file, d] of docs) {
+      expect(links(d, '.g-foot a'), file).toEqual(footer);
+      expect(d.querySelector('.g-foot-legal')?.textContent?.replace(/\s+/g, ' ').trim(), file).toBe(legal);
+    }
+  });
+
+  it('цифры кузницы в промо — те же, что на сайте', () => {
+    const index = page('');
+    expect(index).toContain(`Stream Forge: ${STREAM_FACTS.tasks} задач с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
+    expect(page('streams/')).toContain(`${STREAM_FACTS.tasks} задач на стримы`);
+    const article = page('streams/1-stream-instead-of-loop/');
+    expect(article).toContain(`Проверка на сервере, ${STREAM_FACTS.free} задач — бесплатно.`);
+  });
+
+  it('главная раздела: плитки рубрик ведут на рубрики, выбрана первая; серии — сценой', () => {
+    const d = parsed('');
+    expect(d.querySelector('h1')?.textContent).toBe('Четыре раздела. Читать — бесплатно');
+    expect(links(d, '.lg-tiles a')).toEqual([
+      expect.stringMatching(/^Статьи21 статья · 3 серии · ≈ .* → \/ledger\/articles$/),
+      expect.stringMatching(/^Тесты7 статей · ≈ .* → \/ledger\/testing$/),
+      expect.stringMatching(/^Стримы10 статей · ≈ .* → \/ledger\/streams$/),
+      expect.stringMatching(/^Алгоритмы6 статей · ≈ .* → \/ledger\/algorithms$/),
+    ]);
+    expect(d.querySelector('.lg-tile.on b')?.textContent).toBe('Статьи');
+    const stage = d.querySelector('.lg-stage');
+    expect(stage?.getAttribute('data-n')).toBe('3');
+    expect([...d.querySelectorAll('.lg-series')].map((s) => s.id))
+      .toEqual(['java-to-spring-boot', 'spring-to-system', 'system-to-business']);
+    // Без скрипта серии читаются целиком: у каждой список статей со ссылками.
+    for (const s of d.querySelectorAll('.lg-series')) {
+      expect(s.querySelectorAll('.lg-list a').length, s.id).toBeGreaterThan(4);
+    }
+    // Публично — без имён сервисов лаборатории.
+    expect(page('')).not.toMatch(/Gateway|Storage/);
+  });
+
+  it('рубрика — та же страница со своим разделом; из одной серии — с блоком справа', () => {
+    const d = parsed('testing/');
+    expect(d.querySelector('h1')?.textContent).toMatch(/^Тесты · 7 статей/);
+    expect(d.querySelector('.lg-tiles [aria-current="page"] b')?.textContent).toBe('Тесты');
+    expect(d.querySelector('.lg-stage.one .lg-side')?.textContent).toContain('Тесты на настоящем проекте');
+  });
+
+  it('статья: путь, оглавление по разделам, «Проверь себя» флажками, соседи', () => {
+    const d = parsed('articles/0-before-spring/');
+    expect(d.querySelector('.lg-where [aria-current]')?.textContent).toBe('статья 0 из 7');
+    const toc = [...d.querySelectorAll('.lg-toc a')].map((a) => a.textContent);
+    expect(toc.slice(0, 4)).toEqual(['Зачем начинать не со Spring', '1. Java', '2. Maven', '3. Тесты по таблице']);
+    for (const a of d.querySelectorAll('.lg-toc a')) {
+      expect(d.getElementById(decodeURIComponent(a.getAttribute('href')!.slice(1))), a.textContent ?? '').not.toBeNull();
+    }
+    expect(d.querySelectorAll('.lg-intro-cols > div')).toHaveLength(2);
+    expect(d.querySelectorAll('.lg-check input[type=checkbox]')).toHaveLength(8);
+    expect(d.querySelector('[data-check-count]')?.hasAttribute('hidden')).toBe(true);
+    expect(d.querySelectorAll('.lg-key').length).toBeGreaterThan(1);
+    expect(d.querySelectorAll('.lg-warn').length).toBeGreaterThan(1);
+    expect(d.querySelector('.code-h')?.textContent).toBe('JavaTaskKey.java');
+    expect(links(d, '.lg-pn a')).toEqual([
+      expect.stringMatching(/Все статьи серии → \/ledger\/articles#java-to-spring-boot$/),
+      expect.stringMatching(/Зачем Spring → \/ledger\/articles\/1-why-spring$/),
+    ]);
+  });
+
+  it('у каждой статьи — оглавление и «Проверь себя»; 🔑 — «главное», абзац с ⚠️ — «осторожно»', () => {
+    const articles = [...docs].filter(([file]) => /\/ledger\/[a-z]+\/[^/]+\/index\.html$/.test(file));
+    expect(articles.length).toBeGreaterThan(40);
+    for (const [file, d] of articles) {
+      expect(d.querySelectorAll('.lg-toc a').length, file).toBeGreaterThan(3);
+      expect(d.querySelector('[data-check]'), file).not.toBeNull();
+      expect(d.querySelector('.lg-art')?.textContent ?? '', file).not.toContain('🔑');
+      // ⚠️ в заголовке, в строке таблицы, в комментарии кода — часть текста автора; рамкой — абзац с него.
+      for (const p of d.querySelectorAll('.lg-art > p, .lg-with-aside > div > p')) {
+        expect(p.textContent?.trimStart().startsWith('⚠️'), file).toBe(false);
+      }
+    }
+  });
+});

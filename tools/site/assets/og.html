@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 72px 80px 64px 96px;
+    font-family: 'DejaVu Sans', system-ui, sans-serif;
+    color: #A8B6C4;
+    background:
+      radial-gradient(900px 500px at 105% 115%, rgba(232, 113, 47, .22), transparent 60%),
+      #0E1114;
+  }
+  /* Горячий шов слева — шкала накала сайта. */
+  body::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 14px;
+    background: linear-gradient(#7A2E12, #C0451A 30%, #E8712F 60%, #F0A03C 85%, #FFD9A0);
+  }
+  .top { display: flex; align-items: center; gap: 22px; }
+  .top svg { width: 64px; height: 64px; }
+  .kicker { font-size: 28px; letter-spacing: .02em; color: #7C8D9D; }
+  .kicker b { color: #E8712F; font-weight: 600; }
+  h1 {
+    margin: 0;
+    max-width: 1000px;
+    font-size: 68px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #E8EEF4;
+  }
+  .meta { font-size: 28px; color: #7C8D9D; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="5" fill="#141920"/>
+      <path d="M6 13h13l4-3v5c0 1.4-1.2 2.5-2.7 2.5H19l1.5 4.5h-9L13 17.5h-2.5C8.5 17.5 7 16.2 7 14.7z" fill="#E8712F"/>
+      <rect x="9" y="24" width="14" height="2.5" rx="1" fill="#7A2E12"/>
+    </svg>
+    <div class="kicker"><b>Hammerhall</b> · {{kicker}}</div>
+  </div>
+  <h1>{{title}}</h1>
+  <div class="meta">{{meta}}</div>
+</body>
+</html>

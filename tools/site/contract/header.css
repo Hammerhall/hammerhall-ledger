@@ -1,0 +1,199 @@
+/* ═══ ОБЩАЯ ШАПКА ═══════════════════════════════════════════════════
+ *
+ * 🔑 Всё от этой строки до «КОНЕЦ ОБЩЕЙ ШАПКИ» сборка статей
+ * (tools/ledger/build.py) вписывает в ledger.css как есть: у сайта
+ * и у статей одна шапка (владелец 30.11, 18:00: «шапка однозначная
+ * везде должна быть»). Поэтому правила шапки — только здесь, вместе
+ * с её телефонным видом, и ни одного правила не про шапку.
+ *
+ * ⚠️ Поменял блок — пересобери раздел статей: иначе разойдутся.
+ * Расхождение ловит src/ledgerHeader.test.tsx.
+ *
+ * Переменные `.g` шапка несёт сама: у страниц статей каркаса `.g` нет,
+ * там класс `g` стоит на самой шапке. Значения — те же, что у `.g`.
+ */
+
+.g-head {
+    --muted: var(--text-muted);
+    --strong: var(--text-strong);
+    --rule: var(--text-strong);
+    --g-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --g-serif: 'IBM Plex Serif', Georgia, serif;
+
+    display: flex;
+    align-items: center;
+    font-family: var(--g-sans);
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 14px 40px;
+    border-bottom: 3px double var(--rule);
+}
+
+.g a.g-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--strong);
+    text-decoration: none;
+    font: 700 23px/1 var(--g-serif);
+    letter-spacing: -0.03em;
+}
+
+.g-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 15px;
+}
+
+.g .g-nav a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.g .g-nav a:hover {
+    color: var(--strong);
+}
+
+.g .g-nav a.active {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+.g-grow {
+    flex: 1;
+}
+
+.g-tools {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+}
+
+.g .g-tools a.g-quiet {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.g .g-tools a.g-quiet:hover {
+    color: var(--strong);
+}
+
+.g a.g-icon,
+.g button.g-icon,
+.g button.g-icon:hover:not(:disabled) {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.g a.g-icon:hover,
+.g a.g-icon:focus-visible,
+.g button.g-icon:hover:not(:disabled),
+.g button.g-icon:focus-visible {
+    color: var(--accent);
+}
+
+.g-half {
+    transform-box: view-box;
+    transform-origin: 8px 8px;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.g a.g-cta {
+    padding: 11px 18px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.g a.g-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px 4px 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--strong);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.g-ava {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.g button.g-out,
+.g button.g-out:hover:not(:disabled) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.g button.g-out:hover:not(:disabled) {
+    color: var(--strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .g-half {
+        transition: none;
+    }
+}
+
+@media (max-width: 820px) {
+    .g-head {
+        gap: 10px 16px;
+        padding: 12px 16px;
+    }
+
+    .g-nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 18px;
+        padding-bottom: 6px;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .g-tools {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .g-tools .g-wideonly {
+        display: none;
+    }
+
+    .g a.g-cta {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+}
