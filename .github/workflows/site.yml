@@ -1,0 +1,193 @@
+name: Статьи на сайт
+
+# Страницы раздела hammerhall.io/ledger: сборка, тесты, выкладка (tools/site/README.md, «Конвейер»).
+#
+# • PR и пуш — сборка в пустую папку с адресами живых карт (охрана вышедших страниц), тесты, отпечаток.
+# • Пуш в main и запуск руками из main — ещё и выкладка: после зелёной сборки и зелёных примеров ЭТОГО
+#   коммита (examples.yml): красный прогон — статья на сайт не выходит.
+#
+# 🔴 Ключ выкладки умеет одно — принять сборку раздела, но страницы раздела живут на самом hammerhall.io,
+# рядом со входом и кабинетом. Поэтому (владелец 03.12): секреты — в окружении GitHub ledger-site,
+# доступном ТОЛЬКО ветке main; задача с ключом не ставит пакетов и не запускает чужих скриптов —
+# только своё и закреплённые по хешу действия; права токена — чтение.
+#
+# Секреты окружения ledger-site: LEDGER_DEPLOY_HOST, LEDGER_DEPLOY_USER, LEDGER_DEPLOY_SSH_KEY,
+# LEDGER_DEPLOY_HOST_KEY (строка known_hosts, сверенная руками один раз). Нет их — сборка проверена,
+# выкладки нет, без красного. Переменная репозитория LEDGER_LEGAL — строка реквизитов подвала (README).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Сборка и тесты
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.digest.outputs.value }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: tools/site/package-lock.json
+
+      # 🔑 pandoc 3.1.3 — как у нынешних страниц: другая версия — другие байты на каждой странице.
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+          test "$(pandoc --version | sed -n 1p)" = "pandoc 3.1.3" || { echo "::error::pandoc не 3.1.3: $(pandoc --version | sed -n 1p)"; exit 1; }
+          python3 -m venv .venv && .venv/bin/pip install -q -r tools/site/requirements.txt
+          (cd tools/site && npm ci --no-audit --no-fund)
+
+      - name: Published pages
+        run: bash tools/site/published.sh > "$RUNNER_TEMP/published.txt" && wc -l < "$RUNNER_TEMP/published.txt"
+
+      - name: Build
+        env:
+          LEDGER_LEGAL: ${{ vars.LEDGER_LEGAL }}
+        run: .venv/bin/python tools/site/build.py --published "$RUNNER_TEMP/published.txt"
+
+      - name: Test
+        env:
+          LEDGER_LEGAL: ${{ vars.LEDGER_LEGAL }}
+        run: cd tools/site && npx vitest run
+
+      - name: Digest
+        id: digest
+        run: |
+          d=$(cd tools/site/public && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          echo "value=$d" >> "$GITHUB_OUTPUT"
+          echo "сборка: $d"
+          tar -czf "$RUNNER_TEMP/site.tar.gz" -C tools/site/public .
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site.tar.gz
+          retention-days: 7
+          if-no-files-found: error
+
+  examples:
+    name: Примеры этого коммита
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/examples.yml
+
+  deploy:
+    name: Выкладка
+    needs: [build, examples]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: ledger-site
+    concurrency:
+      group: ledger-deploy
+      cancel-in-progress: false
+    env:
+      DIGEST: ${{ needs.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}
+
+      # Отпечаток пересчитывается по скачанному: в выкладку едет ровно то, что проверено.
+      - name: Unpack
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          tar -xzf "$RUNNER_TEMP/site.tar.gz" -C "$RUNNER_TEMP/site"
+          d=$(cd "$RUNNER_TEMP/site" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          test "$d" = "$DIGEST" || { echo "::error::отпечаток скачанного $d, проверенного $DIGEST"; exit 1; }
+
+      - name: Ready to ship?
+        id: ready
+        env:
+          KEY: ${{ secrets.LEDGER_DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.LEDGER_DEPLOY_HOST }}
+        run: |
+          if [ -n "$KEY" ] && [ -n "$HOST" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::секретов LEDGER_DEPLOY_* в окружении ledger-site нет — сборка проверена, выкладки не будет"
+          fi
+
+      # Свой файл настроек ssh и полные пути, без ~: ssh ищет ~ в домашней папке из /etc/passwd, а не в $HOME.
+      # Ключ хоста прибит секретом, не ssh-keyscan «на доверии»: защита от подмены сервера.
+      - name: SSH
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          KEY: ${{ secrets.LEDGER_DEPLOY_SSH_KEY }}
+          HOST_KEY: ${{ secrets.LEDGER_DEPLOY_HOST_KEY }}
+          HOST: ${{ secrets.LEDGER_DEPLOY_HOST }}
+          USER_: ${{ secrets.LEDGER_DEPLOY_USER }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$KEY" > "$HOME/.ssh/id_ledger" && chmod 600 "$HOME/.ssh/id_ledger"
+          printf '%s\n' "$HOST_KEY" > "$HOME/.ssh/ledger_known_hosts"
+          cat > "$HOME/.ssh/ledger_config" <<CFG
+          Host ledger
+            HostName $HOST
+            User $USER_
+            IdentityFile $HOME/.ssh/id_ledger
+            IdentitiesOnly yes
+            UserKnownHostsFile $HOME/.ssh/ledger_known_hosts
+            StrictHostKeyChecking yes
+            ConnectTimeout 15
+          CFG
+
+      - name: Already live?
+        id: live
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          live=$(ssh -F "$HOME/.ssh/ledger_config" ledger digest || true)
+          if [ "$live" = "$DIGEST" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "✅ эта сборка уже на сайте — пропускаем"
+          else
+            echo "на сайте: ${live:-ничего} — выкладываем"
+          fi
+
+      # Что поменялось, видно только до выкладки: сравнение собранного с живым сайтом.
+      - name: Changed pages
+        if: steps.ready.outputs.ready == 'true' && steps.live.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          bash tools/site/published.sh > "$RUNNER_TEMP/published.txt"
+          bash tools/site/indexnow.sh diff "$RUNNER_TEMP/site" "$RUNNER_TEMP/published.txt" > "$RUNNER_TEMP/changed.txt"
+          echo "изменилось страниц: $(wc -l < "$RUNNER_TEMP/changed.txt")"
+
+      - name: Ship
+        if: steps.ready.outputs.ready == 'true' && steps.live.outputs.skip != 'true'
+        run: ssh -F "$HOME/.ssh/ledger_config" ledger "deploy $DIGEST" < "$RUNNER_TEMP/site.tar.gz"
+
+      - name: Check from outside
+        if: steps.ready.outputs.ready == 'true' && steps.live.outputs.skip != 'true'
+        run: |
+          for p in ledger en/ledger; do
+            curl -fsS --max-time 20 -o "$RUNNER_TEMP/page.html" "https://hammerhall.io/$p"
+            cmp -s "$RUNNER_TEMP/page.html" "$RUNNER_TEMP/site/$p/index.html" || { echo "::error::на https://hammerhall.io/$p не эта сборка"; exit 1; }
+          done
+          echo "✅ hammerhall.io/ledger и /en/ledger — эта сборка"
+
+      # ⚠️ continue-on-error: статьи к этому шагу уже на сайте. Отказ поисковика — повод заглянуть
+      # в журнал шага, а не красить выкладку.
+      - name: Tell search engines (IndexNow)
+        if: steps.ready.outputs.ready == 'true' && steps.live.outputs.skip != 'true'
+        continue-on-error: true
+        run: test -f "$RUNNER_TEMP/changed.txt" && bash tools/site/indexnow.sh send "$RUNNER_TEMP/changed.txt"
+
+      - name: Forget the key
+        if: always()
+        run: rm -f "$HOME/.ssh/id_ledger" "$HOME/.ssh/ledger_config" "$HOME/.ssh/ledger_known_hosts"
