@@ -11,6 +11,13 @@ BUILD="${EXAMPLES_BUILD:-$ROOT/build/examples}"
 export VARIANTS="$ROOT/build/variants"
 SUMMARY=${GITHUB_STEP_SUMMARY:-/dev/null}
 
+# В CI задачи примеров работают с Maven без сети (EXAMPLES_MAVEN_OFFLINE=1): всё, что нужно, уже скачала
+# задача «Зависимости Maven» (tools/prefetch_examples.sh). -o через MAVEN_ARGS доходит и до mvn внутри
+# проверок. Так с Maven Central говорит одна задача, а не десятки разом — иначе 429 (03.12).
+if [ "${EXAMPLES_MAVEN_OFFLINE:-}" = 1 ]; then
+    export MAVEN_ARGS="${MAVEN_ARGS:+$MAVEN_ARGS }-o"
+fi
+
 if [ ! -d "$BUILD" ]; then
     echo "Нет $BUILD — сначала: python3 tools/extract_examples.py" >&2
     exit 2
@@ -60,6 +67,10 @@ if [ "$failed" -eq 0 ]; then
     printf '\n**Итог: зелёный.**\n' >>"$SUMMARY"
 else
     echo "Не выполнено проверок: $failed"
+    if [ "${EXAMPLES_MAVEN_OFFLINE:-}" = 1 ]; then
+        echo "Если выше «in offline mode» или «has not been downloaded» — Maven не нашёл файл в кэше:"
+        echo "допиши строку в examples/prefetch-extras.txt — его скачает задача «Зависимости Maven»."
+    fi
     printf '\n**Итог: не выполнено проверок — %s.**\n' "$failed" >>"$SUMMARY"
     exit 1
 fi
