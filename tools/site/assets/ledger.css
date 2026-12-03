@@ -1,0 +1,1978 @@
+/*
+ * ═══════════════════════════════════════════════════════════════════════
+ *  Iron Ledger — оформление раздела статей.
+ *
+ *  🔴 Файл СОБРАН генератором (tools/ledger/build.py репозитория фронта).
+ *  Правится исходник tools/ledger/assets/ledger.css, а не этот файл:
+ *  следующая сборка перезапишет правку молча.
+ *
+ *  🔑 Токены ниже — не копия, а выписка из src/index.css приложения,
+ *  сделанная при сборке. Поменялась палитра сайта — пересобрать раздел.
+ *  Своих цветов здесь только подсветка кода (--code-*): у приложения
+ *  её нет.
+ *
+ *  🔑 Шапка (30.11) — тоже не своя: её правила сборка берёт блоком
+ *  из src/g/g.css, шрифты — из тех же пакетов, что у приложения.
+ *  Шапка у сайта, газеты и статей одна.
+ *
+ *  🔑 С 01.12 раздел — как в концепте «Г» (LedgerG, ArticleG): главная и
+ *  рубрики — плитки разделов и серии сценой, статья — колонка 880 px,
+ *  код шире, «главное» двойной рамкой, «осторожно» — рамкой акцента.
+ *  Размеры — концепта; подвал — как GFooter сайта (классы g-foot*).
+ * ═══════════════════════════════════════════════════════════════════════
+ */
+
+/* @tokens */
+
+/*
+ * Подсветка — как у концепта «Г» (`code` в art_common.py; владелец 01.12: «код в статьях подправить…
+ * я немножко по-другому задумывал»): ключевые слова и простые типы — цветом ключевых слов, строки —
+ * своим, комментарии — приглушённо; числа, имена классов и аннотации — цветом текста. Цвета трёх
+ * своих ролей — по оформлениям, ниже; остальные роли — текст.
+ */
+:root {
+    --code-kw: var(--heat-3);
+    --code-str: #6FBF8B;
+    --code-com: #8596A6;
+    --code-ann: var(--text-strong);
+    --code-num: var(--text-strong);
+    --code-type: var(--text-strong);
+
+    font: 17px/1.55 var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+[data-theme='light'] {
+    --code-kw: #A8390E;
+    --code-str: #1B6E3C;
+    --code-com: #54606D;
+}
+
+/* Ночь (30.11): тёплая тёмная. Цвета — из палитры темы; контраст к фону
+   блока кода #383830 — от 5.57 (комментарии). */
+[data-theme='night'] {
+    --code-kw: #F0A083;
+    --code-str: #A8D08F;
+    --code-com: #B4B3A0;
+}
+
+/* Утро (30.11): бумага потемнее пергамента. Контраст к фону блока кода
+   #D9CEB3 — от 4.74 (комментарии). */
+[data-theme='morning'] {
+    --code-kw: #8A2E10;
+    --code-str: #2A5A24;
+    --code-com: #57564A;
+}
+
+/* Пергамент (10.10): подсветка на бумаге — те же смыслы, что у светлой,
+   в тёплой гамме. Контраст к фону блока кода #F2E0C4 — от 4.97 (строки). */
+[data-theme='parchment'] {
+    --code-kw: #9A3201;
+    --code-str: #2F6B2F;
+    --code-com: #6A5238;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: 2px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 0.5rem;
+    z-index: 10;
+    padding: 0.4rem 0.8rem;
+    background: var(--bg-panel);
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+/* ── Шапка: общая шапка «Г» (30.11) ───────────────────────────────── */
+
+/* Шрифты шапки — те же файлы, что у приложения (src/g/fonts.ts). */
+/* @fonts */
+
+/* Правила шапки — блок из src/g/g.css, целиком. Не правь здесь. */
+/* @header */
+
+/*
+ * 🔑 Кому что видно. Страница статическая: в разметке пункты гостя,
+ * вошедшего и админа сразу, ledger.js ставит <html data-who="…">
+ * по ответу /api/auth/me. Без ответа и без скриптов — гостевая шапка.
+ *
+ * ⚠️ Прячем, а не показываем: у пунктов шапки свой display (flex у ника,
+ * grid у значков), и вернуть его одним правилом нельзя. Отсюда !important —
+ * правила шапки сильнее простых селекторов, а спрятанное должно быть спрятано.
+ */
+:root:not([data-who='user']):not([data-who='admin']) [data-for='user'],
+:root:not([data-who='admin']) [data-for='admin'],
+:root[data-who='user'] [data-for='guest'],
+:root[data-who='admin'] [data-for='guest'] {
+    display: none !important;
+}
+
+/* ── «Г»: каркас ───────────────────────────────────────────────────── */
+
+.lg,
+.g-foot {
+    --panel: var(--bg-panel);
+    --sunken: var(--bg-sunken);
+    --muted: var(--text-muted);
+    --strong: var(--text-strong);
+    --rule: var(--text-strong);
+    --soft: color-mix(in srgb, var(--accent) 10%, transparent);
+    --g-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --g-serif: 'IBM Plex Serif', Georgia, serif;
+    --g-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.lg {
+    flex: 1;
+    width: 100%;
+    max-width: 1240px;            /* 1160 текста и поля по 40, как main концепта */
+    margin: 0 auto;
+    padding: 0 40px 64px;
+    font: 17px/1.55 var(--g-sans);
+    color: var(--text);
+}
+
+.lg h1,
+.lg h2,
+.lg h3 {
+    color: var(--strong);
+}
+
+.lg-kick,
+.lg-lab {
+    margin: 0;
+    font: 600 12px/1.4 var(--g-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.lg-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: end;
+}
+
+.lg-lead {
+    margin: 0;
+    font-size: 18px;
+}
+
+.lg-acc {
+    display: grid;
+    color: var(--accent);
+}
+
+.lg-ic {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.lg-ic * {
+    transform-box: view-box;
+}
+
+.lg-btn,
+.lg-btn2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font: 600 16px var(--g-sans);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.lg-btn {
+    padding: 13px 22px;
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.lg-btn:hover {
+    color: var(--accent-ink);
+    filter: brightness(1.08);
+}
+
+.lg-btn2 {
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--strong);
+    font-size: 14px;
+}
+
+.lg-btn2:hover {
+    border-color: var(--accent);
+    color: var(--strong);
+}
+
+/* Живые значки — как на сайте: двигаются, пока на плитку наведена мышь. */
+@keyframes iFlow { to { stroke-dashoffset: -14; } }
+@keyframes iBlink { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes iOutL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
+@keyframes iOutR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+@keyframes iRise { 0% { transform: translateY(2px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-3px); opacity: 0; } }
+@keyframes iBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.hov:hover .k-flow { stroke-dasharray: 4 3; animation: iFlow 1s linear infinite; }
+.hov:hover .k-blink { animation: iBlink 1.2s steps(2, end) infinite; }
+.hov:hover .k-blink2 { animation: iBlink 1.2s steps(2, end) .6s infinite; }
+.hov:hover .k-outl { animation: iOutL 1.4s ease-in-out infinite; }
+.hov:hover .k-outr { animation: iOutR 1.4s ease-in-out infinite; }
+.hov:hover .k-rise { animation: iRise 1.8s ease-out infinite; }
+.hov:hover .k-bob { animation: iBob 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .lg-ic * { animation: none !important; }
+}
+
+/* ── Главная раздела и рубрика (LedgerG) ───────────────────────────── */
+
+.lg-hero {
+    padding: 56px 0 28px;
+}
+
+/* Шаг стопки — 14 px, как у .g-stack сайта: заголовок раздела стоит на той же строке, что у вкладок
+   сайта (владелец 01.12, ~16:40: «все начинают с одной и той же строчки»). В концепте у «Статей» — 16,
+   у буткемпа и главной — 14; сайт взял 14 для всех, статьи — вслед за ним. */
+.lg-hero > div {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.lg-h1 {
+    margin: 0;
+    font: 700 62px/1.0 var(--g-serif);
+    letter-spacing: -0.03em;
+    color: var(--strong);
+}
+
+.lg-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 3px double var(--rule);
+}
+
+.lg-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 118px;
+    padding: 16px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color .25s, background-color .25s;
+}
+
+.lg-tile .lg-acc {
+    color: var(--muted);
+}
+
+.lg-tile b {
+    font: 700 20px/1.15 var(--g-serif);
+    color: var(--strong);
+}
+
+.lg-tile .m {
+    font: 500 11px var(--g-mono);
+    color: var(--muted);
+}
+
+a.lg-tile:hover {
+    border-color: var(--accent);
+    color: var(--strong);
+}
+
+.lg-tile.on {
+    padding: 15px 13px;
+    border: 2px solid var(--accent);
+    background: var(--panel);
+}
+
+.lg-tile.on .lg-acc {
+    color: var(--accent);
+}
+
+.lg-tile.off {
+    opacity: .6;
+}
+
+.lg-shead {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 26px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.lg-sh {
+    flex: 1;
+    margin: 0;
+    font: 700 30px/1.1 var(--g-serif);
+}
+
+.lg-sh .m {
+    font: 500 14px var(--g-mono);
+    color: var(--muted);
+}
+
+.lg-shead p {
+    max-width: 520px;
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/*
+ * Сцена серий. Без скрипта серии идут подряд, каждая целиком. ledger.js
+ * ставит .js: выбранная (.on) — большой карточкой слева, остальные —
+ * столбцом справа, по высоте поровну (как MorphStage сайта).
+ */
+.lg-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.lg-series {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+    scroll-margin-top: 20px;
+}
+
+.lg-series.on,
+.lg-stage:not(.js) .lg-series {
+    border-color: var(--accent);
+}
+
+.lg-mini {
+    display: none;
+}
+
+.lg-full {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 28px 32px;
+}
+
+.lg-full-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.lg-full-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 540px;
+}
+
+.lg-sname {
+    margin: 0;
+    font: 700 36px/1.06 var(--g-serif);
+    letter-spacing: -0.02em;
+}
+
+.lg-slead {
+    margin: 0;
+    font-size: 16px;
+}
+
+.lg-ex {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.lg-acts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex: none;
+}
+
+.lg-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--rule);
+}
+
+.lg-list li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 76px;
+    gap: 8px;
+    align-items: baseline;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.lg-list .n {
+    font: 500 12px var(--g-mono);
+    color: var(--accent);
+}
+
+.lg-list a,
+.lg-list .soon > span:nth-child(2) {
+    font: 600 15px/1.3 var(--g-serif);
+    color: var(--strong);
+    text-decoration: none;
+}
+
+.lg-list a:hover {
+    color: var(--accent);
+}
+
+.lg-list .soon > span:nth-child(2) {
+    color: var(--muted);
+}
+
+.lg-list .m {
+    font: 500 11px var(--g-mono);
+    color: var(--muted);
+    text-align: right;
+}
+
+.lg-stage.js {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 8px 18px;
+    min-height: 640px;
+}
+
+.lg-stage.js.n2 { grid-template-rows: 1fr; }
+.lg-stage.js.n3 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.lg-stage.js.n4 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+
+.lg-stage.js .lg-series {
+    grid-column: 2;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.lg-stage.js .lg-series.on {
+    grid-column: 1;
+    grid-row: 1 / -1;
+}
+
+.lg-stage.js .lg-series:not(.on) .lg-full {
+    display: none;
+}
+
+.lg-stage.js .lg-series:not(.on) .lg-mini {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    padding: 18px 20px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lg-stage.js .lg-series:not(.on):hover {
+    border-color: var(--accent);
+}
+
+.lg-stage.js .lg-series.on .lg-full {
+    animation: lgIn .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes lgIn {
+    from { opacity: 0; transform: translateX(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lg-stage.js .lg-series.on .lg-full { animation: none; }
+}
+
+.lg-mini .k {
+    font: 500 12px var(--g-mono);
+    color: var(--accent);
+}
+
+.lg-mini .nm {
+    font: 700 22px/1.15 var(--g-serif);
+    color: var(--strong);
+}
+
+.lg-mini .m {
+    font: 500 12px var(--g-mono);
+    color: var(--muted);
+}
+
+.lg-mini .pv {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    margin-top: 6px;
+}
+
+.lg-mini .pv span {
+    overflow: hidden;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Раздел из одной серии: справа — сколько читать и куда руки. */
+.lg-stage.one {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.lg-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px;
+    border: 3px double var(--rule);
+    border-radius: 4px;
+}
+
+.lg-caps {
+    margin: 0;
+    font: 600 11px var(--g-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lg-big {
+    font: 600 34px/1 var(--g-mono);
+    color: var(--strong);
+}
+
+.lg-free {
+    margin-top: -8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.lg-grow {
+    flex: 1;
+}
+
+.lg-side b {
+    font: 700 24px/1.15 var(--g-serif);
+    color: var(--strong);
+}
+
+.lg-side > span:not([class]) {
+    font-size: 15px;
+}
+
+/* «Прочитал — дальше». */
+.lg-after {
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 4px double var(--rule);
+}
+
+.lg-after .lg-cols {
+    margin-bottom: 22px;
+}
+
+.lg-after .lg-cols > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lg-h2 {
+    margin: 0;
+    font: 700 40px/1.08 var(--g-serif);
+    letter-spacing: -0.015em;
+}
+
+.lg-after .lg-lead {
+    font-size: 17px;
+}
+
+.lg-promos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.lg-promo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.lg-promo:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.lg-promo b {
+    font: 700 22px/1.15 var(--g-serif);
+    color: var(--strong);
+}
+
+.lg-promo > span:not([class]) {
+    font-size: 15px;
+}
+
+.lg-promo .go {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* ── Статья (ArticleG) ─────────────────────────────────────────────── */
+
+.lg-where {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font: 500 13px var(--g-mono);
+    color: var(--muted);
+}
+
+.lg-where a {
+    color: var(--muted);
+}
+
+.lg-where a:hover {
+    color: var(--accent);
+}
+
+.lg-where [aria-current] {
+    color: var(--strong);
+}
+
+.lg-where .grow {
+    flex: 1;
+}
+
+.lg-art {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 36px;
+}
+
+.lg-art > * {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.lg-art h1 {
+    max-width: 900px;
+    font: 700 56px/1.04 var(--g-serif);
+    letter-spacing: -0.025em;
+}
+
+.lg-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lg-toc a {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.lg-toc a:hover {
+    border-color: var(--accent);
+    color: var(--strong);
+}
+
+.lg-intro {
+    border-top: 3px double var(--rule);
+    border-bottom: 1px solid var(--border);
+}
+
+.lg-intro-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lg-intro-cols > div {
+    padding: 16px 24px 16px 0;
+}
+
+.lg-intro-cols > div + div {
+    padding: 16px 0 16px 24px;
+    border-left: 1px solid var(--border);
+}
+
+.lg-intro p {
+    margin: 6px 0 0;
+    font-size: 16px;
+}
+
+.lg-intro-more {
+    padding: 12px 0 16px;
+    border-top: 1px solid var(--border);
+}
+
+.lg-intro-more p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.lg-intro-more .lg-lab {
+    margin-right: 6px;
+    color: var(--muted);
+}
+
+/* Текст — колонкой 880 px, выровнен влево (владелец 19.11: «текст шире, выровнен влево»);
+   код и таблицы — во всю ширину. */
+.lg-art > p,
+.lg-art > ul,
+.lg-art > ol,
+.lg-art > h2,
+.lg-art > h3,
+.lg-art > h4,
+.lg-art > blockquote,
+.lg-art > .lg-key,
+.lg-art > .lg-warn,
+.lg-with-aside > div > p,
+.lg-with-aside > div > ul,
+.lg-with-aside > div > ol {
+    max-width: 880px;
+}
+
+.lg-art > p,
+.lg-art > ul > li,
+.lg-art > ol > li,
+.lg-with-aside > div > p,
+.lg-with-aside > div > ul > li,
+.lg-with-aside > div > ol > li {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.lg-art li + li {
+    margin-top: 4px;
+}
+
+.lg-art > p.lg-kick {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.lg-art h2 {
+    margin-top: 26px;
+    font: 700 34px/1.15 var(--g-serif);
+    letter-spacing: -0.01em;
+    scroll-margin-top: 20px;
+}
+
+.lg-art h3 {
+    margin-top: 8px;
+    font: 700 22px/1.2 var(--g-serif);
+    scroll-margin-top: 20px;
+}
+
+.lg-art strong {
+    color: var(--strong);
+}
+
+.anchor {
+    margin-left: 0.4em;
+    color: var(--muted);
+    text-decoration: none;
+    opacity: 0;
+}
+
+h2:hover .anchor,
+h3:hover .anchor,
+.anchor:focus-visible {
+    opacity: 1;
+}
+
+.lg-art blockquote {
+    margin: 0;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+}
+
+.lg-key {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 20px;
+    border: 3px double var(--rule);
+}
+
+.lg-key .lg-lab {
+    font-size: 11px;
+}
+
+.lg-key p {
+    margin: 4px 0 0;
+    font: 600 19px/1.45 var(--g-serif);
+    color: var(--strong);
+}
+
+.lg-warn {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--soft);
+}
+
+.lg-warn-i {
+    font: 700 22px/1.2 var(--g-mono);
+    color: var(--accent);
+}
+
+.lg-warn p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.lg-count {
+    margin: 0;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.lg-count b {
+    color: var(--strong);
+}
+
+.lg-check {
+    max-width: 880px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--rule);
+}
+
+.lg-check li {
+    margin: 0;
+}
+
+.lg-check label {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.lg-check input {
+    width: 18px;
+    height: 18px;
+    margin: 5px 0 0;
+    accent-color: var(--accent);
+}
+
+.lg-check span {
+    font-size: 17px;
+    color: var(--strong);
+}
+
+.lg-check input:checked + span {
+    color: var(--muted);
+}
+
+.lg-with-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
+    align-items: start;
+}
+
+.lg-with-aside > div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.lg-with-aside > div > * {
+    margin: 0;
+}
+
+.lg-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 26px;
+    padding: 22px;
+    border: 3px double var(--rule);
+}
+
+.lg-card b {
+    font: 700 22px/1.2 var(--g-serif);
+    color: var(--strong);
+}
+
+.lg-card > span:not([class]) {
+    font-size: 15px;
+}
+
+.lg-nextlink a {
+    font-weight: 600;
+}
+
+.lg-pn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 20px;
+    border-top: 4px double var(--rule);
+}
+
+.lg-pn > * {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.lg-pn .r {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.lg-pn span {
+    font: 500 12px var(--g-mono);
+    color: var(--muted);
+}
+
+.lg-pn b {
+    font: 700 20px var(--g-serif);
+    color: var(--strong);
+}
+
+.lg-pn a:hover b {
+    color: var(--accent);
+}
+
+/* ── Код ───────────────────────────────────────────────────────────── */
+
+code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.88em;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+}
+
+:not(pre) > code {
+    padding: 0.1em 0.35em;
+    background: var(--bg-sunken);
+    border-radius: 4px;
+}
+
+.code {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-sunken);
+}
+
+/* Шапка блока: язык слева, имя файла справа (концепт «Г»). */
+.code-h {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 18px;
+    border-bottom: 1px solid var(--border);
+    font: 500 12px var(--g-mono, monospace);
+    color: var(--text-muted);
+}
+
+.code-h > span:first-child {
+    flex: 1;
+}
+
+/* С шапкой «Копировать» — в ней, справа: не закрывает ни имя файла, ни код. */
+.code-h .copy {
+    position: static;
+    padding: 0 0.45rem;
+    font-size: 11px;
+}
+
+pre {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font: 15px/1.7 'JetBrains Mono', ui-monospace, monospace;
+    tab-size: 4;
+}
+
+pre code {
+    font-size: inherit;
+    color: var(--text);
+    overflow-wrap: normal;
+    white-space: pre;
+}
+
+.copy {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    font: inherit;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .12s;
+}
+
+.code:hover .copy,
+.copy:focus-visible,
+.copy.done {
+    opacity: 1;
+}
+
+/* Пальцем не наведёшь: на телефоне кнопка видна всегда — и не должна
+   закрывать первую строку кода. */
+@media (hover: none) {
+    .copy {
+        opacity: 1;
+    }
+
+    .code pre:first-child {
+        padding-top: 2.2rem;
+    }
+
+}
+
+/* Вывод программы, компилятора, теста — «out» концепта: пунктир на фоне страницы, без шапки и копирования;
+   ошибка — акцентом (класс fail: .err занят подсветкой Pygments и снимает рамку). */
+.code.out {
+    border-style: dashed;
+    background: var(--bg);
+}
+
+.code.out pre {
+    padding: 14px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.code.out pre code {
+    color: var(--text-strong);
+}
+
+.code.out.fail pre code {
+    color: var(--accent);
+}
+
+/* Подсветка (классы Pygments). Цвета — токенами: тема меняет и их. */
+.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: var(--code-kw); }
+.nc, .nt, .nn { color: var(--code-type); }
+.nd { color: var(--code-ann); }
+.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl { color: var(--code-str); }
+.m, .mb, .mf, .mh, .mi, .mo, .il { color: var(--code-num); }
+.c, .c1, .ch, .cm, .cp, .cpf, .cs { color: var(--code-com); }
+.nf, .fm { color: var(--text-strong); }
+.err { color: inherit; background: none; border: none; }
+
+/* ── Таблицы ───────────────────────────────────────────────────────── */
+
+.table-wrap {
+    margin: 0 0 1.25rem;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+th,
+td {
+    padding: 0.45rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--text-strong);
+    font-weight: 600;
+    border-bottom-color: var(--divider);
+}
+
+
+/* ── Подвал — как GFooter сайта ───────────────────────────────────── */
+
+.g-foot {
+    border-top: 3px double var(--rule);
+    font: 14px/1.55 var(--g-sans);
+    color: var(--text);
+}
+
+.g-foot-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 40px 24px;
+}
+
+.g-foot-cols > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.g-foot-name {
+    font: 700 20px var(--g-serif);
+    letter-spacing: -0.03em;
+    color: var(--strong);
+}
+
+.g-foot .g-label {
+    font: 600 11px var(--g-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.g-foot-legal {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px 32px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.g-muted {
+    color: var(--muted);
+}
+
+/* ── Телефон и узкое окно — как MORPH_CSS концепта: всё в одну колонку ── */
+@media (max-width: 820px) {
+    .lg {
+        padding: 0 16px 48px;
+    }
+
+    .lg-cols,
+    .lg-stage.one,
+    .lg-with-aside,
+    .lg-intro-cols {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .lg-hero {
+        padding: 32px 0 20px;
+    }
+
+    .lg-h1 {
+        font-size: 40px;
+    }
+
+    .lg-tiles {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lg-tile {
+        min-height: 0;
+    }
+
+    .lg-shead p {
+        max-width: none;
+    }
+
+    .lg-stage.js,
+    .lg-stage.js.n2,
+    .lg-stage.js.n3,
+    .lg-stage.js.n4 {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        min-height: 0;
+    }
+
+    .lg-stage.js .lg-series,
+    .lg-stage.js .lg-series.on {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .lg-full {
+        padding: 20px 16px;
+    }
+
+    .lg-full-head {
+        flex-direction: column;
+    }
+
+    .lg-acts {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .lg-sname {
+        font-size: 28px;
+    }
+
+    .lg-list li {
+        grid-template-columns: 30px minmax(0, 1fr);
+    }
+
+    .lg-list .m {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .lg-promos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lg-h2 {
+        font-size: 30px;
+    }
+
+    .lg-art h1 {
+        font-size: 34px;
+    }
+
+    .lg-art > p,
+    .lg-art > ul > li,
+    .lg-art > ol > li,
+    .lg-with-aside > div > p {
+        font-size: 17px;
+        line-height: 1.62;
+    }
+
+    .lg-art > p.lg-kick {
+        font-size: 12px;
+    }
+
+    .lg-art h2 {
+        font-size: 28px;
+    }
+
+    .lg-intro-cols > div,
+    .lg-intro-cols > div + div {
+        padding: 14px 0;
+        border-left: 0;
+    }
+
+    .lg-intro-cols > div + div {
+        border-top: 1px solid var(--border);
+    }
+
+    .lg-card {
+        margin-top: 0;
+    }
+
+    .lg-pn {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lg-pn .r {
+        grid-column: 1;
+    }
+
+    pre {
+        font-size: 13.5px;
+        padding: 14px;
+    }
+
+    .g-foot-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .g-foot-legal {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .lg-promos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ── «Попробуй»: живые схемы концепта (tools/ledger/tries.py, ledger.js — wireTry) ────────── */
+
+.lg-try,
+.lg-fig {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: none;
+    margin: 0;
+}
+
+.lg-try {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+}
+
+.lg-try figcaption,
+.lg-fig figcaption {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.lg-try-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.lg-try-lab {
+    font: 600 11px var(--g-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lg-try-sp {
+    flex: 1;
+}
+
+.lg .lg-try-b {
+    height: 40px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--strong);
+    font: 600 14px var(--g-mono);
+    cursor: pointer;
+    white-space: pre;
+}
+
+.lg .lg-try-b[aria-pressed='true'] {
+    padding: 0 13px;
+    border: 2px solid var(--accent);
+}
+
+.lg .lg-try-cases .lg-try-b {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+.lg .lg-try-cases .lg-try-b[aria-pressed='true'] {
+    padding: 0 9px;
+}
+
+.lg .lg-try-b.hot {
+    border-color: var(--accent);
+}
+
+.lg .lg-try-b.quiet {
+    background: transparent;
+    color: var(--muted);
+    font: 500 14px var(--g-sans);
+}
+
+.lg .lg-try-b.go {
+    padding: 0 16px;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.lg .lg-try-b:hover {
+    border-color: var(--accent);
+}
+
+.lg-try-cases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.lg-try-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font: 600 13px var(--g-mono);
+    color: var(--strong);
+}
+
+.lg-try-flow > span {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg);
+}
+
+.lg-try-flow > span.op {
+    border-color: var(--accent);
+    background: transparent;
+    color: var(--accent);
+}
+
+.lg-try-flow > span.bad {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.lg-try-flow > i {
+    font-style: normal;
+    color: var(--muted);
+}
+
+.lg-try-flow > .lg-try-step {
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: transparent;
+    transition: border-color .3s, color .3s, background-color .3s;
+}
+
+.lg-try-flow > .lg-try-step.ok {
+    border-color: var(--ok-ink);
+    color: var(--strong);
+}
+
+.lg-try-flow > .lg-try-step.bad {
+    border-color: var(--accent);
+    background: var(--soft);
+    color: var(--accent);
+}
+
+.lg .lg-try-out {
+    margin: 0;
+    padding: 14px 18px;
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    font: 14px/1.6 var(--g-mono);
+    color: var(--strong);
+    white-space: pre-wrap;
+}
+
+.lg .lg-try-out.ok {
+    color: var(--ok-ink);
+}
+
+.lg .lg-try-out.fail {
+    color: var(--accent);
+}
+
+.lg-try-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.lg-try-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+}
+
+.lg-try-cell.ok {
+    border-color: var(--ok-ink);
+}
+
+.lg-try-cell.bad {
+    border-color: var(--accent);
+}
+
+.lg-try-cell > span {
+    font: 500 12px var(--g-mono);
+    color: var(--muted);
+}
+
+.lg-try-cell > b {
+    font: 600 22px var(--g-mono);
+    color: var(--strong);
+}
+
+.lg-try-cell > b.small {
+    font: 600 14px/1.4 var(--g-mono);
+    color: var(--accent);
+}
+
+.lg .lg-try-status {
+    margin: 0;
+    font: 600 14px var(--g-mono);
+    color: var(--muted);
+}
+
+.lg .lg-try-status.ok {
+    color: var(--ok-ink);
+}
+
+.lg [data-try='cover'] .lg-try-status {
+    font: 15px/1.6 var(--g-sans);
+    color: var(--text);
+}
+
+/* Конвейер (`conveyor` концепта): заказы едут, filter отсеивает, map превращает в имя. */
+.lg-cv {
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+}
+
+.lg-cv-belt {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: 78px;
+    height: 4px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(90deg, var(--border) 0 10px, transparent 10px 16px);
+}
+
+.lg-cv-src,
+.lg-cv-end,
+.lg-cv-st {
+    position: absolute;
+    top: 12px;
+    font: 600 12px var(--g-mono);
+    color: var(--muted);
+}
+
+.lg-cv-src {
+    left: 2%;
+}
+
+.lg-cv-end {
+    right: 2%;
+}
+
+.lg-cv-st {
+    transform: translateX(-50%);
+    color: var(--accent);
+}
+
+.lg-cv-gate {
+    position: absolute;
+    top: 30px;
+    width: 2px;
+    height: 70px;
+    background: var(--accent);
+}
+
+.lg-cv .g1 {
+    left: 36%;
+}
+
+.lg-cv .g2 {
+    left: 60%;
+}
+
+@keyframes cvPass { 0% { left: 2%; opacity: 0; } 4% { opacity: 1; } 94% { opacity: 1; } 100% { left: 90%; opacity: 0; } }
+@keyframes cvDrop { 0% { left: 2%; opacity: 0; transform: none; } 4% { opacity: 1; } 38% { left: 34%; opacity: 1; transform: none; } 52% { left: 36%; opacity: 0; transform: translateY(46px) rotate(18deg); } 100% { left: 36%; opacity: 0; transform: translateY(46px); } }
+@keyframes cvA { 0%, 62% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes cvB { 0%, 62% { opacity: 0; } 67%, 100% { opacity: 1; } }
+
+.lg-cv .cv {
+    position: absolute;
+    top: 62px;
+    width: 72px;
+    height: 34px;
+    animation: cvPass 6s linear infinite;
+}
+
+.lg-cv .cv.drop {
+    animation-name: cvDrop;
+}
+
+.lg-cv .cv > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.lg-cv .cv .a {
+    border: 1.5px solid var(--strong);
+    border-radius: 3px;
+    background: var(--panel);
+    font: 600 12px var(--g-mono);
+    color: var(--strong);
+    animation: cvA 6s linear infinite;
+}
+
+.lg-cv .cv.drop .a {
+    border-color: var(--muted);
+    color: var(--muted);
+}
+
+.lg-cv .cv .b {
+    border-radius: 999px;
+    background: var(--accent);
+    font: 600 13px var(--g-sans);
+    color: var(--accent-ink);
+    opacity: 0;
+    animation: cvB 6s linear infinite;
+}
+
+.lg-cv .d1, .lg-cv .d1 > span { animation-delay: -1s; }
+.lg-cv .d2, .lg-cv .d2 > span { animation-delay: -2s; }
+.lg-cv .d3, .lg-cv .d3 > span { animation-delay: -3s; }
+.lg-cv .d4, .lg-cv .d4 > span { animation-delay: -4s; }
+.lg-cv .d5, .lg-cv .d5 > span { animation-delay: -5s; }
+
+.lg-cv.paused .cv,
+.lg-cv.paused .cv > span {
+    animation-play-state: paused;
+}
+
+.lg-cv.paused .cv {
+    opacity: .45;
+}
+
+/* Фазы сборки: полоса фазы заполняется по очереди, до выбранной. */
+@keyframes phA { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes phB { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.lg-ph {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lg-ph-row {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 210px;
+    gap: 12px;
+    align-items: center;
+    transition: opacity .3s;
+}
+
+.lg-ph-row.off {
+    opacity: .35;
+}
+
+.lg-ph-row > b {
+    font: 600 13px var(--g-mono);
+    color: var(--strong);
+}
+
+.lg-ph-row > span:last-child {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.lg-ph-bar {
+    position: relative;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--sunken);
+}
+
+.lg-ph-bar > span {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.lg-ph-row.on .lg-ph-bar > span {
+    transform: none;
+}
+
+.lg-ph.play-a .lg-ph-row.on .lg-ph-bar > span { animation: phA .45s ease-out both; }
+.lg-ph.play-b .lg-ph-row.on .lg-ph-bar > span { animation: phB .45s ease-out both; }
+.lg-ph .d1 { animation-delay: .45s !important; }
+.lg-ph .d2 { animation-delay: .9s !important; }
+.lg-ph .d3 { animation-delay: 1.35s !important; }
+
+/* Таблица задачи → тесты: строки отмечаются по одной. */
+@keyframes rdA { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes rdB { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes rpA { to { opacity: 0; } }
+@keyframes rpB { to { opacity: 0; } }
+
+.lg-run {
+    border-top: 2px solid var(--rule);
+}
+
+.lg-run-row {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 90px minmax(0, 1.4fr);
+    gap: 10px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font: 13px var(--g-mono);
+    color: var(--strong);
+}
+
+.lg-run-row.head {
+    padding: 0;
+    border: 0;
+    font: 600 11px var(--g-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lg-run-row .bad {
+    color: var(--accent);
+}
+
+.lg-run-row .seen {
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lg-run-dot {
+    position: relative;
+    width: 18px;
+    height: 18px;
+}
+
+.lg-run-dot > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.lg-run-dot .rp {
+    color: var(--muted);
+}
+
+.lg-run-dot .rd {
+    border-radius: 50%;
+    background: var(--ok-ink);
+    color: var(--bg);
+    font-weight: 700;
+    opacity: 0;
+}
+
+.lg-run.play-a .rd { animation: rdA .25s ease-out both; }
+.lg-run.play-b .rd { animation: rdB .25s ease-out both; }
+.lg-run.play-a .rp { animation: rpA .1s both; }
+.lg-run.play-b .rp { animation: rpB .1s both; }
+.lg-run .d1 > span { animation-delay: .32s !important; }
+.lg-run .d2 > span { animation-delay: .64s !important; }
+.lg-run .d3 > span { animation-delay: .96s !important; }
+.lg-run .d4 > span { animation-delay: 1.28s !important; }
+.lg-run .d5 > span { animation-delay: 1.6s !important; }
+.lg-run .d6 > span { animation-delay: 1.92s !important; }
+.lg-run .d7 > span { animation-delay: 2.24s !important; }
+.lg-run .d8 > span { animation-delay: 2.56s !important; }
+
+/* Отчёт JaCoCo: строки цветом покрытия, ромбик — ветка. */
+.lg-cov {
+    padding: 10px 0;
+    overflow-x: auto;
+    border-radius: 4px;
+    background: var(--bg);
+}
+
+.lg-cov-row {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: center;
+    transition: background-color .4s;
+}
+
+.lg-cov-row.full {
+    background: rgba(79, 180, 119, .16);
+}
+
+.lg-cov-row.part {
+    background: rgba(232, 190, 60, .22);
+}
+
+.lg-cov-row.miss {
+    background: rgba(220, 70, 50, .22);
+}
+
+.lg-cov-row > span {
+    text-align: center;
+    color: transparent;
+}
+
+.lg-cov-row.part > .dia {
+    color: #E8BE3C;
+}
+
+.lg-cov-row.full > .dia {
+    color: var(--ok-ink);
+}
+
+.lg-cov-row code {
+    padding: 2px 8px 2px 0;
+    background: none;
+    font: 14px/1.7 var(--g-mono);
+    color: var(--strong);
+    white-space: pre;
+}
+
+@media (max-width: 820px) {
+    .lg-try {
+        padding: 16px;
+    }
+
+    .lg-try-two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lg-ph-row {
+        grid-template-columns: 76px minmax(0, 1fr);
+    }
+
+    .lg-ph-row > span:last-child {
+        display: none;
+    }
+
+    .lg-run-row {
+        grid-template-columns: 22px minmax(0, 1fr) 70px;
+    }
+
+    .lg-run-row > span:last-child {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lg-cv .cv,
+    .lg-cv .cv > span {
+        animation: none;
+    }
+
+    .lg-cv .cv .b {
+        opacity: 0;
+    }
+
+    .lg-ph .lg-ph-bar > span {
+        animation: none !important;
+    }
+
+    .lg-run .rd {
+        animation: none !important;
+    }
+
+    .lg-run .rp {
+        animation: none !important;
+    }
+
+    .lg-run.play-a .rd,
+    .lg-run.play-b .rd {
+        opacity: 1;
+    }
+
+    .lg-run.play-a .rp,
+    .lg-run.play-b .rp {
+        opacity: 0;
+    }
+}

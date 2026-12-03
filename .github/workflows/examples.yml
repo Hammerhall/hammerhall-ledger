@@ -15,6 +15,9 @@ on:
       - ".github/workflows/examples.yml"
   pull_request:
   workflow_dispatch:
+  # Выкладка статей на сайт (site.yml) зовёт этот же прогон для своего коммита и ждёт его:
+  # красный прогон — статья на сайт не выходит (03.12).
+  workflow_call:
 
 permissions:
   contents: read

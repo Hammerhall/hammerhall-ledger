@@ -1,0 +1,119 @@
+{
+  "nav": [
+    {
+      "label": "Доброе утро",
+      "href": "https://gm.hammerhall.io"
+    },
+    {
+      "label": "Пути",
+      "href": "/paths"
+    },
+    {
+      "label": "Кузница",
+      "href": "/forges"
+    },
+    {
+      "label": "Литейные",
+      "href": "/foundries"
+    },
+    {
+      "label": "Буткемп",
+      "href": "/bootcamp"
+    },
+    {
+      "label": "Менторы",
+      "href": "/mentors"
+    },
+    {
+      "label": "Лидеры",
+      "href": "/leaders"
+    },
+    {
+      "label": "Статьи",
+      "href": "/ledger"
+    }
+  ],
+  "tools": {
+    "guest": [
+      "A g-icon → en «Read in English»",
+      "BUTTON g-icon  «Оформление: Сталь. Нажми — будет Ночь»",
+      "A g-quiet g-wideonly /sales «Сколько стоит»",
+      "A g-quiet /login «Войти»",
+      "A g-cta /register «Начать бесплатно»"
+    ],
+    "user": [
+      "A g-icon → en «Read in English»",
+      "BUTTON g-icon  «Оформление: Сталь. Нажми — будет Ночь»",
+      "A g-quiet /cabinet «Кабинет»",
+      "A g-pill /settings [ник]",
+      "BUTTON g-out  «Выйти»"
+    ],
+    "admin": [
+      "A g-icon → en «Read in English»",
+      "BUTTON g-icon  «Оформление: Сталь. Нажми — будет Ночь»",
+      "A g-quiet g-wideonly /admin «Админка»",
+      "A g-quiet /cabinet «Кабинет»",
+      "A g-pill /settings [ник]",
+      "BUTTON g-out  «Выйти»"
+    ]
+  },
+  "mark": "/",
+  "ledgerPath": "/ledger",
+  "themes": [
+    "dark",
+    "night",
+    "morning",
+    "parchment",
+    "light"
+  ],
+  "themeNames": [
+    "Сталь",
+    "Ночь",
+    "Утро",
+    "Пергамент",
+    "Луна"
+  ],
+  "fonts": [
+    "ibm-plex-sans/cyrillic-400.css",
+    "ibm-plex-sans/cyrillic-500.css",
+    "ibm-plex-sans/cyrillic-600.css",
+    "ibm-plex-sans/cyrillic-700.css",
+    "ibm-plex-sans/latin-400.css",
+    "ibm-plex-sans/latin-500.css",
+    "ibm-plex-sans/latin-600.css",
+    "ibm-plex-sans/latin-700.css",
+    "ibm-plex-serif/cyrillic-600.css",
+    "ibm-plex-serif/cyrillic-700.css",
+    "ibm-plex-serif/cyrillic-600-italic.css",
+    "ibm-plex-serif/latin-600.css",
+    "ibm-plex-serif/latin-700.css",
+    "ibm-plex-serif/latin-600-italic.css",
+    "jetbrains-mono/cyrillic-500.css",
+    "jetbrains-mono/cyrillic-600.css",
+    "jetbrains-mono/latin-500.css",
+    "jetbrains-mono/latin-600.css"
+  ],
+  "footer": {
+    "links": [
+      "Пути → /paths",
+      "Кузница → /forges",
+      "Литейные → /foundries",
+      "Буткемп → /bootcamp",
+      "Менторы → /mentors",
+      "Таблица лидеров → /leaders",
+      "«Доброе утро, Мидгард» → https://gm.hammerhall.io",
+      "Статьи Iron Ledger → /ledger",
+      "Сколько стоит → /sales",
+      "Что даёт подписка → /plans",
+      "Политика конфиденциальности → /legal/privacy",
+      "Лицензионное соглашение → /legal/offer",
+      "Оферта буткемпа → /legal/terms",
+      "support@hammerhall.io → mailto:support@hammerhall.io"
+    ],
+    "legalStart": "© 2026 Платформа Hammerhall · "
+  },
+  "streamFacts": {
+    "tasks": 638,
+    "free": 35
+  }
+}
