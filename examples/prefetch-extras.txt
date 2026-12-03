@@ -1,0 +1,28 @@
+# Что проверки статей берут у Maven сверх pom.xml примера. Задача «Зависимости Maven»
+# (tools/prefetch_examples.sh) выполняет каждую строку как аргументы mvn в первом проекте, онлайн;
+# задачи примеров работают с Maven без сети (03.12: Central отвечал 429 и одиночным докачкам).
+# Строка делится по пробелам, без оболочки; # — комментарий.
+# Новая строка нужна, когда пример в CI падает с «in offline mode … has not been downloaded»
+# или «No plugin found for prefix».
+
+# ConsoleLauncher JUnit (dependency:copy): 11–17, testing/04–06 — версия JUnit из BOM Boot 4.1.1
+dependency:get -Dartifact=org.junit.platform:junit-platform-console-standalone:6.0.3
+# testing/02: вариант со старым JUnit 4 рядом с JUnit 5; hamcrest-core — версия из BOM Boot, не 1.3 из JUnit 4
+dependency:get -Dartifact=junit:junit:4.13.2
+dependency:get -Dartifact=org.hamcrest:hamcrest-core:3.0
+# 03b: вариант с @DataJpaTest — в Boot 4 у него свой стартер
+dependency:get -Dartifact=org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1
+# 10: тестовый модуль метрик
+dependency:get -Dartifact=org.springframework.boot:spring-boot-micrometer-metrics-test:4.1.1
+# 16a: WireMock отдельным процессом и вариант со стартером restclient
+dependency:get -Dartifact=org.wiremock:wiremock-standalone:3.13.1
+dependency:get -Dartifact=org.springframework.boot:spring-boot-starter-restclient:4.1.1
+# 17: процессоры аннотаций — Lombok из BOM Boot 4.1.1, MapStruct и связка — из pom.xml части 3
+dependency:get -Dartifact=org.projectlombok:lombok:1.18.46
+dependency:get -Dartifact=org.mapstruct:mapstruct:1.6.3
+dependency:get -Dartifact=org.mapstruct:mapstruct-processor:1.6.3
+dependency:get -Dartifact=org.projectlombok:lombok-mapstruct-binding:0.2.0
+# help:evaluate и help:effective-pom по префиксу: нужны и плагин, и его метаданные
+help:evaluate -Dexpression=project.version -q -DforceStdout
+# 06: mvnw для Dockerfile — wrapper:wrapper по префиксу (пишет mvnw в первый проект — там не мешает)
+-N wrapper:wrapper -Dtype=only-script

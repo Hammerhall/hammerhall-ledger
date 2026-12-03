@@ -1,6 +1,6 @@
 # Hammerhall Ledger — English edition
 
-[![Article examples](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/examples.yml/badge.svg)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/examples.yml)
+[![Build and article examples](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
 Articles for Java juniors from Hammerhall. The English edition so far: the
 "From Java to Spring Boot" cycle and the "From Red to Green" series on tests;

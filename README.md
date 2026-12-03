@@ -1,6 +1,6 @@
 # Hammerhall Ledger
 
-[![Примеры статей](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/examples.yml/badge.svg)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/examples.yml)
+[![Сборка и примеры статей](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
 Статьи для Java-джунов от Hammerhall: Stream API шаг за шагом,
 алгоритмы на стримах, дорога к Spring Boot, тесты.

@@ -3,21 +3,38 @@ name: Примеры статей
 # Код из «Пример целиком» каждой статьи собирается и запускается.
 # Каждый пример — своя задача, они идут параллельно.
 # Красный прогон — статья на сайт не выходит.
+#
+# Один прогон на коммит (03.12): на PR — по pull_request; в main его зовёт site.yml перед выкладкой
+# и ждёт. Своего push больше нет — он гонял те же примеры второй раз на тот же коммит.
+#
+# Зависимости Maven — один раз на все примеры (03.12). Задача «Зависимости Maven» качает их одной
+# машиной (tools/prefetch_examples.sh) и кладёт ~/.m2/repository в кэш GitHub; задачи примеров берут
+# кэш и работают с Maven без сети (EXAMPLES_MAVEN_OFFLINE=1). Раньше каждая из 42 задач качала Spring Boot
+# с Maven Central сама, разом, с общих адресов GitHub, — Central отвечал 429 Too Many Requests, и пример
+# краснел не по своей вине (https://central.sonatype.org/faq/429-error/: не повторять настойчивее, а не
+# качать заново). Central отказывал даже одиночным докачкам проверок — поэтому без сети, а всё, что
+# проверки берут сверх pom.xml, — в examples/prefetch-extras.txt.
+# Ключ кэша — по pom.xml разложенных примеров и этому списку: новое — докачка один раз, поверх прежнего кэша.
+#
+# Только затронутые примеры (03.12): правка статьи гоняет её пример и те, что стоят на нём, а не все 42
+# (tools/select_examples.py). Все — при правке общих инструментов и по ручному запуску этого конвейера.
+# Ручной запуск выкладки (site.yml) примеров не гоняет: их прогнал push того же коммита.
 
 on:
-  push:
-    paths:
-      - "articles/**"
-      - "testing/**"
-      - "en/**"
-      - "examples/**"
-      - "tools/**"
-      - ".github/workflows/examples.yml"
   pull_request:
   workflow_dispatch:
+    inputs:
+      all:
+        description: Все примеры
+        type: boolean
+        default: true
   # Выкладка статей на сайт (site.yml) зовёт этот же прогон для своего коммита и ждёт его:
   # красный прогон — статья на сайт не выходит (03.12).
   workflow_call:
+    inputs:
+      all:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,19 +46,87 @@ jobs:
     outputs:
       examples: ${{ steps.list.outputs.examples }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          fetch-depth: 0
 
       - id: list
-        name: Найти examples/**/example.json
+        name: Какие примеры гонять
+        env:
+          EVENT: ${{ github.event_name }}
+          ALL: ${{ inputs.all }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          examples=$(cd examples && find . -name example.json -printf '%h\n' | sed 's#^\./##' | sort \
-            | python3 -c 'import json, sys; print(json.dumps([line.strip() for line in sys.stdin if line.strip()]))')
+          : >"$RUNNER_TEMP/changed.txt"
+          mode=""
+          if [ "$ALL" = true ]; then
+            mode=--all
+          elif [ "$EVENT" = pull_request ]; then
+            git diff --name-only HEAD^1 HEAD >"$RUNNER_TEMP/changed.txt"
+          elif [ "$EVENT" = push ]; then
+            if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              git diff --name-only "$BEFORE" HEAD >"$RUNNER_TEMP/changed.txt"
+            else
+              mode=--all
+            fi
+          fi
+          echo "Изменённые файлы:"; sed 's/^/  /' "$RUNNER_TEMP/changed.txt"
+          examples=$(python3 tools/select_examples.py $mode <"$RUNNER_TEMP/changed.txt")
           echo "examples=$examples" >>"$GITHUB_OUTPUT"
-          echo "Примеры: $examples"
+
+  deps:
+    name: Зависимости Maven
+    needs: list
+    if: needs.list.outputs.examples != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      key: ${{ steps.key.outputs.value }}
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Разложить все примеры
+        run: python3 tools/extract_examples.py
+
+      # pom.xml примера может прийти и из статьи — поэтому ключ по разложенным, а не по examples/.
+      - id: key
+        name: Ключ кэша
+        run: |
+          k=$( { find build/examples -name pom.xml -not -path '*/target/*' -exec sha256sum {} + | cut -d' ' -f1 | LC_ALL=C sort -u
+                 sha256sum tools/prefetch_examples.sh examples/prefetch-extras.txt | cut -d' ' -f1; } | sha256sum | cut -c1-16)
+          echo "value=examples-m2-$k" >>"$GITHUB_OUTPUT"
+          echo "ключ: examples-m2-$k"
+
+      # Нет точного ключа — берём последний кэш примеров: докачается только новое.
+      - id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: ${{ steps.key.outputs.value }}
+          restore-keys: examples-m2-
+
+      - name: Скачать зависимости всех примеров — один раз
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: bash tools/prefetch_examples.sh
+
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9      # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: ${{ steps.key.outputs.value }}
 
   example:
     name: ${{ matrix.example }}
-    needs: list
+    needs: [list, deps]
+    if: needs.list.outputs.examples != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -53,16 +138,26 @@ jobs:
       LC_ALL: C.UTF-8
       EXAMPLE: ${{ matrix.example }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "25"
-          cache: maven
+
+      # Только чтение: кэш пишет одна задача «Зависимости Maven».
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: ${{ needs.deps.outputs.key }}
+          restore-keys: examples-m2-
 
       - name: Разложить пример из статьи
         run: python3 tools/extract_examples.py "$EXAMPLE"
 
+      # Maven без сети: всё скачала задача «Зависимости Maven». Не хватило файла — строка в
+      # examples/prefetch-extras.txt, а не загрузка здесь.
       - name: Собрать и проверить
+        env:
+          EXAMPLES_MAVEN_OFFLINE: "1"
         run: bash tools/run_examples.sh "$EXAMPLE"
