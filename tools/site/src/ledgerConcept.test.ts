@@ -75,7 +75,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
 
   it('главная раздела: плитки рубрик ведут на рубрики, выбрана первая; серии — сценой', () => {
     const d = parsed('');
-    expect(d.querySelector('h1')?.textContent).toBe('Четыре раздела. Читать — бесплатно');
+    expect(d.querySelector('h1')?.textContent).toBe('Четыре раздела. Читать\u00a0— бесплатно');
     expect(links(d, '.lg-tiles a')).toEqual([
       expect.stringMatching(/^Статьи21 статья · 3 серии · ≈ .* → \/ledger\/articles$/),
       expect.stringMatching(/^Тесты7 статей · ≈ .* → \/ledger\/testing$/),
