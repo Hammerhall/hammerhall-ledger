@@ -1380,9 +1380,16 @@ HALF = ('<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">'
         '<path class="g-half" d="M8 1.5a6.5 6.5 0 0 1 0 13z" style="fill: currentColor"/></svg>')
 
 
+# Метка «набор» у «Буткемпа» — как в GHeader.tsx сайта (доска C; владелец 08.12, 14:16: «что идёт набор… статьи
+# должны знать об этом»). В разметке она есть всегда, а видна, только пока ledger.js знает, что набор идёт:
+# <html data-lab="open"> (ledger.css). Без скрипта и без ответа витрины — не видна.
+LAB_BADGE = '<span class="g-badge" aria-hidden="true" data-lab-badge>набор</span>'
+
+
 def _nav_link(label: str, href: str, active: str) -> str:
     current = ' class="active" aria-current="page"' if href == active else ""
-    return f'    <a href="{href}"{current}>{html.escape(label)}</a>'
+    badge = LAB_BADGE if href == "/bootcamp" else ""
+    return f'    <a href="{href}"{current}>{html.escape(label)}{badge}</a>'
 
 
 def lang_switch(ctx: dict, rel: str) -> str:

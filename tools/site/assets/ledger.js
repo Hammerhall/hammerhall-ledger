@@ -22,6 +22,8 @@
  * иначе у выбравшего светлую страница мигнёт тёмным. Кнопки ищутся уже
  * после разбора страницы.
  *
+ * 🔑 Метка «набор» у «Буткемпа» (08.12) — как в шапке сайта: витрина GET /api/bootcamp/streams, без кук.
+ *
  * 🔑 Языки (25.10): один файл на все языки раздела. Подписи — по языку
  * страницы (<html lang>). Выбор языка переключателем запоминается в
  * localStorage 'hammerhall-lang' — на будущее, для кабинета и главной;
@@ -133,6 +135,32 @@
     }
 
     root.dataset.who = rememberedWho();
+
+    /*
+     * 🔑 Метка «набор» у «Буткемпа» (08.12; владелец 08.12, 14:16: «что идёт набор… статьи должны знать об этом») —
+     * как в шапке сайта (GHeader, src/g/labNow.ts; доска C): метка есть, пока у потока лаборатории на витрине
+     * GET /api/bootcamp/streams открыт набор и есть места. Витрина общая для всех — спрашиваем без кук.
+     * Мест нет, витрина не ответила или ответила не тем — метки нет, и ничего не ломается.
+     * Ответ вкладка помнит 5 минут, как сайт: следующая статья ставит метку до первой отрисовки — шапка не сдвигается.
+     * ⚠️ В хранилище — только «идёт набор или нет» и время ответа.
+     */
+    var LAB_KEY = 'hammerhall-ledger-lab';
+    var LAB_TTL = 5 * 60 * 1000;
+
+    function rememberedLab() {
+        try {
+            var seen = JSON.parse(sessionStorage.getItem(LAB_KEY) || 'null');
+            var age = Date.now() - (seen && seen.at);
+            return seen && typeof seen.open === 'boolean' && age >= 0 && age < LAB_TTL ? seen.open : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    var labSeen = rememberedLab();
+    if (labSeen === true) {
+        root.dataset.lab = 'open';
+    }
 
     function wireTheme() {
         var button = document.querySelector('[data-theme-toggle]');
@@ -332,6 +360,63 @@
             });
     }
 
+    /* Правило — как read() в src/g/labNow.ts сайта: первый поток вида lab, числа на месте, свободные места есть. */
+    function labOpen(all) {
+        if (!Array.isArray(all)) {
+            return false;
+        }
+        var lab = null;
+        for (var i = 0; i < all.length && lab === null; i++) {
+            if (typeof all[i] === 'object' && all[i] !== null && all[i].kind === 'lab') {
+                lab = all[i];
+            }
+        }
+        return lab !== null && typeof lab.streamId === 'string' && typeof lab.capacity === 'number'
+            && typeof lab.seatsFree === 'number' && typeof lab.priceMinor === 'number' && lab.seatsFree > 0;
+    }
+
+    function wireLab() {
+        var link = document.querySelector('.g-head .g-nav a[href="/bootcamp"]');
+        if (!link) {
+            return;                       // короткая шапка перевода — «Буткемпа» в ней нет, спрашивать незачем
+        }
+        function paint(open) {
+            if (open) {
+                root.dataset.lab = 'open';
+                link.title = 'Идёт набор в лабораторию';
+            } else {
+                delete root.dataset.lab;
+                link.removeAttribute('title');
+            }
+        }
+        if (labSeen !== null) {
+            paint(labSeen);
+            return;
+        }
+        if (!window.fetch) {
+            return;
+        }
+        fetch('/api/bootcamp/streams', { credentials: 'omit', headers: { Accept: 'application/json' } })
+            .then(function (response) {
+                return response.ok ? response.json() : null;
+            })
+            .then(function (all) {
+                if (all === null) {
+                    return;                   // сбой витрины — метки нет; не запоминаем: следующая страница спросит снова
+                }
+                var open = labOpen(all);
+                paint(open);
+                try {
+                    sessionStorage.setItem(LAB_KEY, JSON.stringify({ open: open, at: Date.now() }));
+                } catch (e) {
+                    // Не сохранилось — следующая страница спросит витрину сама.
+                }
+            })
+            .catch(function () {
+                // Сеть недоступна или ответ не JSON — метки нет.
+            });
+    }
+
     function showName(text) {
         var name = document.querySelector('[data-who-name]');
         if (name) {
@@ -493,6 +578,7 @@
         wireTheme();
         wireCopy();
         wireWho();
+        wireLab();
         wireSignOut();
         wireLang();
         wireStage();
