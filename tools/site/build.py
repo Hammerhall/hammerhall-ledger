@@ -171,6 +171,8 @@ ARTICLES = {
                  "title": "Данные, часть 2: сущность, хранилище, транзакция", "desc": "Сущность и хранилище: как Java-объект становится строкой таблицы, транзакция «всё или ничего» и тест на настоящей базе."},
                 {"num": "4", "slug": "4-web",
                  "title": "Первая ручка: как приложение отвечает по HTTP", "desc": "Первая ручка: HTTP и curl, контроллер и JSON, ошибки как ответы, тест веб-слоя с заглушкой Mockito — без базы."},
+                {"num": "4а", "slug": "4a-write-endpoint",
+                 "title": "Ручка, которая принимает: тело запроса, проверка, `201` и `409`", "desc": "Ручка, которая принимает: тело в записи-запросе, проверка @Valid и 400 в общей форме, 201 и Location, 409 и срез с JSON-телом."},
                 {"num": "5", "slug": "5-full-endpoint",
                  "title": "Ручка целиком: слои, доступ, страницы, тесты всех слоёв", "desc": "Ручка целиком: слои и записи вместо сущностей, страницы списка, вход и роли на Spring Security, тесты каждого слоя."},
             ],
@@ -466,7 +468,9 @@ RUBRICS = [ARTICLES, TESTING, STREAMS, ALGORITHMS]
 #  🔴 Выпуск — ЦИКЛОМ (решение владельца 24.10): "released": True у цикла.
 #  Тексты выпущенного цикла выходят вместе; нет файла хоть одного — сборка
 #  стоит. Файл из невыпущенного цикла лежит в Ledger и ждёт — на сайт
-#  не выходит, сборка об этом говорит.
+#  не выходит, сборка об этом говорит. Исключение (08.12) — "untranslated":
+#  новый текст выпущенного цикла, вышедший по-русски раньше перевода, на этом
+#  языке «скоро»; перевод лёг — строку из списка убрать.
 #
 #  Рубрика без выпущенного цикла — без своей страницы: на главной раздела
 #  её карточка без ссылки, «In the works».
@@ -498,6 +502,9 @@ EN = {
                 "lead": "What to know before Spring, why it exists at all, how Spring Boot 4 is built, how an application stores data and answers over HTTP.",
                 "example": "the example project \"Game Day\"",
                 "released": True,
+                # 08.12: 4а вышла по-русски, перевода ещё нет — в выпущенном цикле она «скоро»,
+                # остальные тексты цикла выходят как прежде. Перевод лёг — строку убрать.
+                "untranslated": ["4a-write-endpoint"],
                 "name": "From Java to Spring Boot",
                 "blurb": "The first cycle: from the basics of Java to your first application "
                          "on Spring Boot 4, with a database, endpoints, and tests.",
@@ -551,6 +558,8 @@ EN = {
                 "desc": "HTTP and curl, a controller and JSON, errors as responses, and a web layer "
                         "test with a Mockito mock, no database needed.",
             },
+            "4a-write-endpoint": {"title": "An endpoint that accepts: a request body, validation, "
+                                          "`201` and `409`"},
             "5-full-endpoint": {
                 "title": "The full endpoint: layers, access, paging, tests on every layer",
                 "desc": "Layers and records instead of entities, paged lists, sign-in and roles "
@@ -1155,6 +1164,9 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
     🔑 Манифест не хранит имён файлов: файл берётся по адресу (4-web ↔ 04-web.md).
     Файл есть — текст вышел (it["src"]), нет — «скоро».
 
+    Исключение — "untranslated" у цикла в оверлее: новый текст вышел по-русски раньше перевода,
+    на этом языке он «скоро», а цикл не снимается с выпуска (08.12, статья 4а).
+
     🔴 Страница уже на сайте, а файла в Ledger нет — стоп, а не тихое «скоро»:
     снять вышедший текст с адреса — отдельное решение, а не опечатка в имени файла.
     «Уже на сайте» — страница в папке сборки или адрес из live (--published: в конвейере
@@ -1180,6 +1192,9 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
                 elif it["slug"] in names:
                     print(f"  {lg}/{r['key']}/{names[it['slug']]}: цикл «{c['name']}» ещё не выпущен "
                           f"на {lg} — на сайт не выйдет")
+                elif released and gated and it["slug"] in c.get("untranslated", ()):
+                    print(f"  {lg}/{r['key']}/{it['slug']}: цикл «{c['name']}» выпущен на {lg}, "
+                          f"а перевода ещё нет (\"untranslated\") — на {lg} «скоро»")
                 elif released and gated:
                     num = re.match(r"(\d+)([ab]?)", it["slug"])
                     expect = f"{int(num.group(1)):02d}{num.group(2)}{it['slug'][num.end():]}.md"
@@ -1289,7 +1304,8 @@ def localize(lg: str) -> list[dict]:
             if oc is None or "name" not in oc or ("blurb" in c and "blurb" not in oc):
                 sys.exit(f"{lg}/{r['key']}: у цикла {c['id']} в оверлее нужны name"
                          + (" и blurb" if "blurb" in c else ""))
-            lc = {"id": c["id"], "name": oc["name"], "released": bool(oc.get("released"))}
+            lc = {"id": c["id"], "name": oc["name"], "released": bool(oc.get("released")),
+                  "untranslated": list(oc.get("untranslated", ()))}
             if "blurb" in c:
                 lc["blurb"] = oc["blurb"]
             lc.update({k: oc[k] for k in ("lead", "example") if k in oc})

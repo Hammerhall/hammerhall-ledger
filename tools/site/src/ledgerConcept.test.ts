@@ -92,7 +92,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
     const d = parsed('');
     expect(d.querySelector('h1')?.textContent).toBe('Четыре раздела. Читать\u00a0— бесплатно');
     expect(links(d, '.lg-tiles a')).toEqual([
-      expect.stringMatching(/^Статьи21 статья · 3 серии · ≈ .* → \/ledger\/articles$/),
+      expect.stringMatching(/^Статьи22 статьи · 3 серии · ≈ .* → \/ledger\/articles$/),
       expect.stringMatching(/^Тесты7 статей · ≈ .* → \/ledger\/testing$/),
       expect.stringMatching(/^Стримы10 статей · ≈ .* → \/ledger\/streams$/),
       expect.stringMatching(/^Алгоритмы19 статей · 3 серии · ≈ .* → \/ledger\/algorithms$/),
@@ -119,7 +119,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
 
   it('статья: путь, оглавление по разделам, «Проверь себя» флажками, соседи', () => {
     const d = parsed('articles/0-before-spring/');
-    expect(d.querySelector('.lg-where [aria-current]')?.textContent).toBe('статья 0 из 7');
+    expect(d.querySelector('.lg-where [aria-current]')?.textContent).toBe('статья 0 из 8');
     const toc = [...d.querySelectorAll('.lg-toc a')].map((a) => a.textContent);
     expect(toc.slice(0, 4)).toEqual(['Зачем начинать не со Spring', '1. Java', '2. Maven', '3. Тесты по таблице']);
     for (const a of d.querySelectorAll('.lg-toc a')) {

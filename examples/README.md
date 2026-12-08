@@ -9,7 +9,7 @@
 и перед выкладкой статей из `main` ([site.yml](../.github/workflows/site.yml)).
 Гоняются только затронутые: правка статьи — её пример и те, что стоят на нём;
 правка проверок — только этот пример; правка общих инструментов в `tools/` —
-все ([`tools/select_examples.py`](../tools/select_examples.py)). Все 42 — ручной
+все ([`tools/select_examples.py`](../tools/select_examples.py)). Все 43 — ручной
 запуск «Примеры статей» в GitHub Actions.
 
 Прогон:

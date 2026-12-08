@@ -108,6 +108,7 @@ Spring Boot 4, как приложение хранит данные и отве
 | 3а | [Данные, часть 1: таблица и миграция](https://hammerhall.io/ledger/articles/3a-table-and-migration) | [md](articles/03a-table-and-migration.md) | [пример](examples/articles/03a-table-and-migration) |
 | 3б | [Данные, часть 2: сущность, хранилище, транзакция](https://hammerhall.io/ledger/articles/3b-entity-and-transaction) | [md](articles/03b-entity-and-transaction.md) | [пример](examples/articles/03b-entity-and-transaction) |
 | 4 | [Первая ручка: как приложение отвечает по HTTP](https://hammerhall.io/ledger/articles/4-web) | [md](articles/04-web.md) | [пример](examples/articles/04-web) |
+| 4а | [Ручка, которая принимает: тело запроса, проверка, `201` и `409`](https://hammerhall.io/ledger/articles/4a-write-endpoint) | [md](articles/04a-write-endpoint.md) | [пример](examples/articles/04a-write-endpoint) |
 | 5 | [Ручка целиком: слои, доступ, страницы, тесты всех слоёв](https://hammerhall.io/ledger/articles/5-full-endpoint) | [md](articles/05-full-endpoint.md) | [пример](examples/articles/05-full-endpoint) |
 
 ## От Spring к системе
