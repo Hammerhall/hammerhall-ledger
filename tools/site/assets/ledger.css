@@ -159,6 +159,32 @@ a {
     display: none !important;
 }
 
+/*
+ * 🔑 Метка «набор» у «Буткемпа» (08.12) — та же, что в шапке сайта (GHeader, доска C). В разметке она есть
+ * всегда, видна — только пока ledger.js знает, что набор идёт: <html data-lab="open">. Мест нет, витрина
+ * не ответила, скрипта нет — не видна. Прячем, а не показываем — как пункты гостя и вошедшего выше.
+ *
+ * Правило метки — копия правила сайта (src/g/g.css, «Входы в лабораторию»). У сайта оно стоит вне блока
+ * общей шапки, поэтому и здесь — не в договоре. `--g-mono` шапка статей несёт сама: каркаса `.g` у статей нет.
+ */
+:root:not([data-lab='open']) [data-lab-badge] {
+    display: none !important;
+}
+
+.g-head {
+    --g-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.g .g-nav .g-badge {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font: 600 11px/1.4 var(--g-mono);
+    color: var(--accent-ink, #0E1114);
+    background: var(--accent);
+    vertical-align: 1px;
+}
+
 /* ── «Г»: каркас ───────────────────────────────────────────────────── */
 
 .lg,

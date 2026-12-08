@@ -76,8 +76,15 @@ function visibleTo(role: Role, el: Element): boolean {
   return role === 'admin';
 }
 
+/** Подпись пункта — без метки «набор»: её видно, только пока идёт набор (ledgerLab.test.ts). */
+function labelOf(a: Element): string {
+  const copy = a.cloneNode(true) as Element;
+  copy.querySelectorAll('[data-lab-badge]').forEach((badge) => badge.remove());
+  return copy.textContent?.trim() ?? '';
+}
+
 function items(links: Element[]): Item[] {
-  return links.map((a) => ({ label: a.textContent?.trim() ?? '', href: a.getAttribute('href') ?? '' }));
+  return links.map((a) => ({ label: labelOf(a), href: a.getAttribute('href') ?? '' }));
 }
 
 function navOf(header: Element): Item[] {
