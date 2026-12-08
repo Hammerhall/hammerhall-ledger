@@ -19,6 +19,10 @@
  *  рубрики — плитки разделов и серии сценой, статья — колонка 880 px,
  *  код шире, «главное» двойной рамкой, «осторожно» — рамкой акцента.
  *  Размеры — концепта; подвал — как GFooter сайта (классы g-foot*).
+ *
+ *  🔑 С 08.12 масштаб и шкала шрифтов — как у сайта (web-g-49): на
+ *  компьютере всё на 10 % мельче (zoom у body), заголовки и вводные
+ *  абзацы — переменными --g-fs-*, поле — 1360, как у страниц сайта.
  * ═══════════════════════════════════════════════════════════════════════
  */
 
@@ -89,6 +93,21 @@ body {
     background: var(--bg);
 }
 
+/*
+ * 🔑 На компьютере всё на 10 % мельче — тем же способом, что у сайта (web-g-49, `.g` в src/g/g.css): владелец
+ * 08.12, 09:57: «у всего проекта должен быть один масштаб… чтобы всё было одинаково». У сайта zoom стоит на корне
+ * «Г» — шапка, страница и подвал; у статей тот же корень — body. Поэтому шапка и подвал при переходе «сайт ↔ статьи»
+ * стоят на месте. Уже 1024 (планшет, телефон) — без изменений, как у сайта.
+ * ⚠️ `100svh` внутри zoom — 90 % окна (Chrome 158): без деления короткая страница кончалась бы выше низа окна.
+ * Скрипт статей координат не считает (сцена серий — сеткой, прокрутка к серии — только на телефоне).
+ */
+@media (min-width: 1024px) {
+    body {
+        zoom: 0.9;
+        min-height: calc(100svh / 0.9);
+    }
+}
+
 a {
     color: var(--accent);
     text-underline-offset: 2px;
@@ -153,15 +172,30 @@ a {
     --g-sans: 'IBM Plex Sans', system-ui, sans-serif;
     --g-serif: 'IBM Plex Serif', Georgia, serif;
     --g-mono: 'JetBrains Mono', ui-monospace, monospace;
+    /*
+     * 🔑 Шкала шрифтов — та же, что у сайта (`.g` в src/g/g.css, web-g-49; ориентир — «Биржа менторов»):
+     * заголовок страницы 62, раздела 40, подраздела 30, карточки 22, вводный абзац 18, текст 17, кикер 12.
+     * ⚠️ Текст статьи — 18 с межстрочным 1,7, а не 17: так в концепте (ArticleG), ради длинного чтения.
+     * Код — свой размер (15), как в концепте.
+     */
+    --g-fs-h1: 62px;
+    --g-fs-h2: 40px;
+    --g-fs-h2s: 30px;
+    --g-fs-h3: 22px;
+    --g-fs-lead: 18px;
+    --g-fs-text: 17px;
+    --g-fs-kick: 12px;
 }
 
+/* Поле — 1360 и поля по 40, как у страниц сайта (`.g-page`; владелец 08.12, 08:06: «везде 1360»). До 08.12 — 1160,
+   как было у сайта. Текст статьи держит свою колонку 880 — её ширину не трогаем, как и сайт. */
 .lg {
     flex: 1;
     width: 100%;
-    max-width: 1240px;            /* 1160 текста и поля по 40, как main концепта */
+    max-width: 1440px;
     margin: 0 auto;
     padding: 0 40px 64px;
-    font: 17px/1.55 var(--g-sans);
+    font: var(--g-fs-text)/1.55 var(--g-sans);
     color: var(--text);
 }
 
@@ -174,7 +208,7 @@ a {
 .lg-kick,
 .lg-lab {
     margin: 0;
-    font: 600 12px/1.4 var(--g-mono);
+    font: 600 var(--g-fs-kick)/1.4 var(--g-mono);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent);
@@ -189,7 +223,7 @@ a {
 
 .lg-lead {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--g-fs-lead);
 }
 
 .lg-acc {
@@ -283,7 +317,7 @@ a {
 
 .lg-h1 {
     margin: 0;
-    font: 700 62px/1.0 var(--g-serif);
+    font: 700 var(--g-fs-h1)/1.0 var(--g-serif);
     letter-spacing: -0.03em;
     color: var(--strong);
 }
@@ -357,7 +391,7 @@ a.lg-tile:hover {
 .lg-sh {
     flex: 1;
     margin: 0;
-    font: 700 30px/1.1 var(--g-serif);
+    font: 700 var(--g-fs-h2s)/1.1 var(--g-serif);
 }
 
 .lg-sh .m {
@@ -554,7 +588,7 @@ a.lg-tile:hover {
 }
 
 .lg-mini .nm {
-    font: 700 22px/1.15 var(--g-serif);
+    font: 700 var(--g-fs-h3)/1.15 var(--g-serif);
     color: var(--strong);
 }
 
@@ -647,12 +681,8 @@ a.lg-tile:hover {
 
 .lg-h2 {
     margin: 0;
-    font: 700 40px/1.08 var(--g-serif);
+    font: 700 var(--g-fs-h2)/1.08 var(--g-serif);
     letter-spacing: -0.015em;
-}
-
-.lg-after .lg-lead {
-    font-size: 17px;
 }
 
 .lg-promos {
@@ -679,7 +709,7 @@ a.lg-tile:hover {
 }
 
 .lg-promo b {
-    font: 700 22px/1.15 var(--g-serif);
+    font: 700 var(--g-fs-h3)/1.15 var(--g-serif);
     color: var(--strong);
 }
 
@@ -736,7 +766,7 @@ a.lg-tile:hover {
 
 .lg-art h1 {
     max-width: 900px;
-    font: 700 56px/1.04 var(--g-serif);
+    font: 700 var(--g-fs-h1)/1.04 var(--g-serif);
     letter-spacing: -0.025em;
 }
 
@@ -780,9 +810,10 @@ a.lg-tile:hover {
     border-left: 1px solid var(--border);
 }
 
+/* Подводка — вводный абзац статьи: размер — как у вводного абзаца сайта (08.12; было 16). */
 .lg-intro p {
     margin: 6px 0 0;
-    font-size: 16px;
+    font-size: var(--g-fs-lead);
 }
 
 .lg-intro-more {
@@ -833,20 +864,21 @@ a.lg-tile:hover {
 }
 
 .lg-art > p.lg-kick {
-    font-size: 12px;
+    font-size: var(--g-fs-kick);
     line-height: 1.4;
 }
 
+/* Раздел статьи — подраздел страницы по шкале сайта (30; в концепте было 34). */
 .lg-art h2 {
     margin-top: 26px;
-    font: 700 34px/1.15 var(--g-serif);
+    font: 700 var(--g-fs-h2s)/1.15 var(--g-serif);
     letter-spacing: -0.01em;
     scroll-margin-top: 20px;
 }
 
 .lg-art h3 {
     margin-top: 8px;
-    font: 700 22px/1.2 var(--g-serif);
+    font: 700 var(--g-fs-h3)/1.2 var(--g-serif);
     scroll-margin-top: 20px;
 }
 
@@ -989,7 +1021,7 @@ h3:hover .anchor,
 }
 
 .lg-card b {
-    font: 700 22px/1.2 var(--g-serif);
+    font: 700 var(--g-fs-h3)/1.2 var(--g-serif);
     color: var(--strong);
 }
 
@@ -1204,7 +1236,7 @@ th {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
-    max-width: 1240px;
+    max-width: 1440px;            /* как подвал сайта (08.12): при переходе «сайт ↔ статьи» не прыгает */
     margin: 0 auto;
     padding: 36px 40px 24px;
 }
@@ -1222,14 +1254,14 @@ th {
 }
 
 .g-foot .g-label {
-    font: 600 11px var(--g-mono);
+    font: 600 11px/1.4 var(--g-mono);            /* как .g-label сайта: высота подвала — та же */
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
 }
 
 .g-foot-legal {
-    max-width: 1240px;
+    max-width: 1440px;
     margin: 0 auto;
     padding: 0 40px 32px;
     font-size: 13px;
@@ -1343,6 +1375,15 @@ th {
 
     .lg-art h2 {
         font-size: 28px;
+    }
+
+    /* Телефон — как до 08.12: шкала сайта — для компьютера. Только колонки подводки: у «Откуда серия» свои 15. */
+    .lg-intro-cols p {
+        font-size: 16px;
+    }
+
+    .lg-after .lg-lead {
+        font-size: 17px;
     }
 
     .lg-intro-cols > div,

@@ -686,7 +686,7 @@ T = {
                   "ser": ("серия", "серии", "серий")},
         "sections": ("Один раздел", "Два раздела", "Три раздела", "Четыре раздела", "Пять разделов", "Шесть разделов"),
         "hero_kick": "Статьи · Iron Ledger · {n} · бесплатно",
-        "hero_h1": "{sections}. Читать — бесплатно",
+        "hero_h1": "{sections}. Читать\u00a0— бесплатно",   # неразрывный: тире не начинает строку (поле 1360, 08.12)
         "hero_lead": "Тексты о Java 25 — по порядку, с задачами. Каждый текст начинается с задачи, а не с инструмента. "
                      "Читать можно без регистрации — с начала или с любой серии.",
         "hm": ("{h} ч {m} мин", "{h} ч", "{m} мин"),
@@ -716,7 +716,7 @@ T = {
         "soon_unit": "{unit} {num} · скоро",
         "chip_part": r"^Часть (\d+[а-я]?)\.\s*",
         "after_kick": "Прочитал — дальше",
-        "after_h": "Теория — здесь, руки набивают в Hammerhall",
+        "after_h": "Теория — здесь, руки набивают в\u00a0Hammerhall",   # «в» не висит в конце строки (08.12)
         "after_p": "Стримы и алгоритмы закрепляют задачами кузницы. Серии «Статьи» и «Тесты» — то, что нужно "
                    "новичку до первой задачи в буткемпе и лаборатории.",
     },
@@ -1643,7 +1643,7 @@ def site_footer(lg: str) -> str:
 <footer class="g-foot">
   <div class="g-foot-cols">
     <div><span class="g-foot-name">Hammerhall</span><span class="g-muted">Платформа задач по Java с проверкой на сервере.</span></div>
-    <div><span class="g-label">Учиться</span><a href="/paths">Пути</a><a href="/forges">Кузница</a><a href="/foundries">Литейные</a><a href="/bootcamp">Буткемп</a><a href="/mentors">Менторы</a><a href="/leaders">Таблица лидеров</a></div>
+    <div><span class="g-label">Практика</span><a href="/paths">Пути</a><a href="/forges">Кузница</a><a href="/foundries">Литейные</a><a href="/bootcamp">Буткемп</a><a href="/mentors">Менторы</a><a href="/leaders">Таблица лидеров</a></div>
     <div><span class="g-label">Читать и слушать</span><a href="{GM_URL}">«Доброе утро, Мидгард»</a><a href="{SECTION_PATH}">Статьи Iron Ledger</a></div>
     <div><span class="g-label">Документы</span><a href="/sales">Сколько стоит</a><a href="/plans">Что даёт подписка</a><a href="/legal/privacy">Политика конфиденциальности</a><a href="/legal/offer">Лицензионное соглашение</a><a href="/legal/terms">Оферта буткемпа</a><a href="mailto:support@hammerhall.io">support@hammerhall.io</a></div>
   </div>
