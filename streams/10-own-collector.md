@@ -452,7 +452,7 @@ for (int i = 1; i < orders.size(); i++) {
 
 Учебный пример — один файл. Нужен JDK 25: проверь командой
 `java -version`, первая строка должна начинаться с `openjdk version "25`
-(или `java version "25`). С JDK из курса, 17 или 21, файл
+(или `java version "25`). Со старым JDK, 17 или 21, файл
 не запустится.
 
 Устроен файл, как в [статье 1](https://hammerhall.io/ledger/streams/1-stream-instead-of-loop):
