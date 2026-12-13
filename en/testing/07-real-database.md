@@ -16,8 +16,8 @@
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Red to Green" series is about working
 > with tests on a project: writing them, reading a red build, and trusting
-> a green test only if you've seen it red. The examples are for learning:
-> you can reproduce them yourself.
+> a green test only if you've seen it red. You can reproduce every example
+> yourself.
 
 ---
 
@@ -129,7 +129,7 @@ to whoever needs it.
 
 **`JdbcTemplate`** is a Spring helper that runs SQL passed as a string.
 It takes a database connection itself, sends the query, and reads the
-answer. In courses, every query takes a dozen lines: open a connection,
+answer. In first programs, every query takes a dozen lines: open a connection,
 run the query, read the result, don't forget to close it. Here it's one
 line.
 
@@ -168,7 +168,7 @@ reason to read scores, but the test does.
 there.** Everything that lives in SQL and in the table can be checked
 only by a test against a real database.
 
-Old tutorials use H2 for such tests, a database that lives in Java's
+Old guides use H2 for such tests, a database that lives in Java's
 memory. We use the same Postgres as in production: a different database
 has different errors.
 
@@ -186,7 +186,7 @@ like an installation disc, and a container is like a program run from
 it that you don't mind throwing away. The `postgres:17-alpine` image is
 Postgres 17 on a tiny Linux (Alpine).
 
-**Why.** In courses, people install Postgres on their own machines, and
+**Why.** For their own programs, people install Postgres on their machines, and
 everyone has a different version plus leftovers from earlier runs.
 A container is the same for everyone and clean every time.
 
@@ -552,10 +552,10 @@ with the rows that reference it.
 
 ### The rows that broke other tests
 
-In one real project, there's also one container per run, and two lessons
+In one real project, there's also one container per run, and two takeaways
 about cleanup were written down there.
 
-The first lesson. A new test cleaned "its own" tables, but a neighboring
+The first one. A new test cleaned "its own" tables, but a neighboring
 class had left a row in a table the new test "barely touched." The test
 failed on its own insert with the error "this key already exists." On
 its own, it was green.
@@ -564,7 +564,7 @@ The failure depended on what had run before it and looked like chance,
 like the flaky test from Article 3. The conclusion: clean everything the
 test touches.
 
-The second lesson was louder. A test cleaned the database only before
+The second one was louder. A test cleaned the database only before
 itself. Its rows outlived it and referenced a shared table. That table's
 rows could no longer be deleted.
 
@@ -692,7 +692,7 @@ read the tests of your own project and the documentation from the
 
 ## The full example, with imports
 
-The learning example lives in the `testy` sandbox from Article 1. By this
+The example lives in the `testy` sandbox from Article 1. By this
 article, it has everything from Articles 1–6: the deadline scoring and
 its tests, the `ScoreService` service with the `ScoreBoard` interface,
 and the JaCoCo plugin in `pom.xml`.

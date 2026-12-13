@@ -493,7 +493,7 @@ public class ReminderProbe {
         return "обработаны " + done;
     }
 
-    /** Обход с паузой между людьми; флаг прерывания поднят до вызова — как в учебном тесте. */
+    /** Обход с паузой между людьми; флаг прерывания поднят до вызова — как в тесте из примера. */
     static String sweep(boolean restore) {
         List<String> done = new ArrayList<>();
         Thread.currentThread().interrupt();
@@ -735,14 +735,14 @@ import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
 
 // Проба для checks.sh статьи 15: @Scheduled, @EnableScheduling, «-», ошибки старта, настройки-классы
-// и YAML — в настоящем контексте Spring и загрузчиком Boot. Классы — как куски учебной CRM статьи,
+// и YAML — в настоящем контексте Spring и загрузчиком Boot. Классы — как куски CRM клуба статьи,
 // геттеры и сеттеры написаны руками: Lombok в песочнице нет. В статью не идёт.
 public class ContextProbe {
 
     static final AtomicInteger TICKS = new AtomicInteger();
     static String failure = "";
 
-    /** Обход продлений учебной CRM: расписание и пояс — из настроек, с умолчаниями. */
+    /** Обход продлений CRM клуба: расписание и пояс — из настроек, с умолчаниями. */
     public static class RenewalsSweep {
         @Scheduled(cron = "${club.sales.renewals.poll-cron:0 0 2 * * *}",
                 zone = "${club.sales.renewals.poll-zone:Europe/Moscow}")
@@ -1065,16 +1065,16 @@ if [ -f "$ARTICLE" ]; then
     for v in quoted-dash dash star plain; do
         expect_changed "$PROBE/$v.yml" "$PROBE/article.yml" "YAML $v" && pass "YAML-вариант $v: poll-cron продлений переписан"
     done
-    settings=$(article_block_from "// учебная CRM клуба: настройки продления")
+    settings=$(article_block_from "// CRM клуба: настройки продления")
     for line in "@ConfigurationProperties(prefix = \"club.sales.renewals\")" "@Max(90)" "private int daysBefore = 7;" \
         "private int pollWindowDays = 14;"; do
         expect_contains "$settings" "$line" "класс настроек продления в статье: $line — как в пробе"
     done
-    holds=$(article_block_from "// учебная CRM клуба: настройки броней — сокращено")
+    holds=$(article_block_from "// CRM клуба: настройки броней — сокращено")
     for line in "@Min(24)" "@Max(48)" "private int pollWindowHours = 48;"; do
         expect_contains "$holds" "$line" "настройки броней в статье: $line — как в пробе"
     done
-    sweep=$(article_block_from "// учебная служба обхода продлений — сокращено")
+    sweep=$(article_block_from "// служба обхода продлений из примера — сокращено")
     expect_contains "$sweep" '@Scheduled(cron = "${club.sales.renewals.poll-cron:0 0 2 * * *}",' "@Scheduled в статье — как в пробе: cron…"
     expect_contains "$sweep" 'zone = "${club.sales.renewals.poll-zone:Europe/Moscow}")' "…и zone"
 fi

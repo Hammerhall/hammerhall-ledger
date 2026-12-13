@@ -16,8 +16,8 @@
 > **Where it comes from.** The "Bootcamp / Lab" section is about how
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Java to Spring Boot" series covers
-> what a newcomer needs before their first task on Spring Boot 4. The
-> examples are for learning: you can reproduce them yourself.
+> what a newcomer needs before their first task on Spring Boot 4. You can
+> reproduce every example yourself.
 
 ---
 
@@ -47,7 +47,7 @@ Four concerns, and each one has to be tested. Take a single rule:
 to start Spring, log in as `admin`, and send an HTTP request. If the test goes red, what broke: the path, the login, or the rule? A class like that
 is hard to read and even harder to test.
 
-The Game Day journal is a learning example. But in the real project,
+The Game Day journal is an example. But in the real project,
 almost every list endpoint is built this way: pages, a role, tests on
 every layer, and a live demo. This article brings everything from the
 series together in one endpoint.
@@ -362,7 +362,7 @@ will answer them.
 **Spring Security** is a library that checks every request before it
 reaches the controller: who's there, and are they allowed in.
 
-**Why.** In courses, the check is written right in the method:
+**Why.** In first programs, the check is written right in the method:
 `if (!isAdmin(…))`. Ten endpoints means ten such `if`s, and one of them
 is bound to be forgotten. A guard in front of all endpoints at once also
 covers the ones somebody forgot. It's like the front desk of an office
@@ -497,7 +497,7 @@ Read it from top to bottom.
   is, not encoded": Spring Security requires you to say how a password is
   encoded.
 
-🔴 Passwords in code belong only in a learning sandbox. Anyone who can see
+🔴 Passwords in code belong only in a sandbox for experiments. Anyone who can see
 the repository reads the code, and `{noop}` keeps the password in plain
 text. In the real project there are no application passwords in code at
 all: login there works with a cookie.
@@ -1267,7 +1267,7 @@ environment."
 
 ## The full example, with imports
 
-A learning example. Run it in the `game-day` sandbox after Article 4.
+An example. Run it in the `game-day` sandbox after Article 4.
 Everything already there stays unchanged: `GameDayApplication`,
 `GameDayProperties` with its test, `application.yml` and
 `application-stand.yml`, the `V1__game_day_incident.sql` migration,

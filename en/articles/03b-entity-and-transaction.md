@@ -15,8 +15,8 @@
 > **Where it comes from.** The "Bootcamp / Lab" section is about how
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Java to Spring Boot" series covers
-> what a newcomer needs before their first task on Spring Boot 4. The
-> examples are for learning: you can reproduce them yourself.
+> what a newcomer needs before their first task on Spring Boot 4. You can
+> reproduce every example yourself.
 
 ---
 
@@ -35,7 +35,7 @@ and closing several incidents at once runs as a single transaction.
 Restarting the application will no longer wipe the journal: that's the
 problem the "Data" topic started with.
 
-The Game Day journal is a learning example. But juniors write entities
+The Game Day journal is an example. But juniors write entities
 and repositories in the real project too, so everything in it will come
 up again in your tasks.
 
@@ -90,7 +90,7 @@ startup log.
 and earlier. Boot 4 uses `jakarta.persistence`; Spring Framework 7
 doesn't support `javax.*` at all.
 
-⚠️ A common mistake is the `ddl-auto: update` setting from tutorials:
+⚠️ A common mistake is the `ddl-auto: update` setting from old guides:
 Hibernate creates and alters tables from the classes by itself. Then two
 parties would be changing the tables, Flyway from migrations and
 Hibernate from classes, and the databases would drift apart again, as at
@@ -762,7 +762,7 @@ or, if there's no such incident, a clear error.
 
 ## The full example, with imports
 
-A learning example. Run it in the `game-day` sandbox after Article 3a.
+An example. Run it in the `game-day` sandbox after Article 3a.
 These stay unchanged: the `V1__game_day_incident.sql` migration,
 `TestcontainersConfiguration`, `IncidentTableIT`,
 `GameDayApplicationTests` with `@Import`, `GameDayApplication`,

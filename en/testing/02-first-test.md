@@ -16,8 +16,8 @@
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Red to Green" series is about working
 > with tests on a project: writing them, reading a red build, and trusting
-> a green test only if you've seen it red. The examples are for learning:
-> you can reproduce them yourself.
+> a green test only if you've seen it red. You can reproduce every example
+> yourself.
 
 ---
 
@@ -88,7 +88,7 @@ class DeadlineScoreTest {
 ```
 
 This is already a real test class; it just has zero tests so far.
-Notice: there's no `public` before `class`. In courses, classes are
+Notice: there's no `public` before `class`. In beginner books, classes are
 almost always public, and your hand reaches for the word.
 
 A test class doesn't need `public`. JUnit 5 and 6 find and run classes
@@ -574,7 +574,7 @@ own line in them.
 
 ## The full example, with imports
 
-The learning example lives in the `testy` sandbox from Article 1. How to
+The example lives in the `testy` sandbox from Article 1. How to
 build it is described there, in "The full example". `DeadlineScore` and
 `ManualCheck` stay as they were in Article 1, so they aren't here.
 `DeadlineScoreTest` fully replaces the one-test version from Article 1,

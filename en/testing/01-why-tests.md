@@ -2,7 +2,7 @@
 
 > "From Red to Green" · Article 1 · 30 min read
 >
-> **Who it's for.** You know Java from a course: classes, methods, `if`,
+> **Who it's for.** You know the basics of Java: classes, methods, `if`,
 > loops, lists. You've written a test once or twice, or never. Your first
 > project is ahead, and with it your first pull request with a red X.
 >
@@ -14,8 +14,8 @@
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Red to Green" series is about working
 > with tests on a project: writing them, reading a red build, and trusting
-> a green test only if you've seen it red. The examples are for learning:
-> you can reproduce them yourself.
+> a green test only if you've seen it red. You can reproduce every example
+> yourself.
 
 ---
 
@@ -30,7 +30,7 @@ Inside are a few hundred lines of build log. And the **reviewer**, the
 colleague who reads the code before it's merged, asks just one thing in
 a comment: "Where are the tests?"
 
-In courses, tests usually come in the last chapter: "and there are also
+In beginner books, tests usually come in the last chapter: "and there are also
 tests." On a project it's the other way around. Tests are the first thing
 a reviewer looks at and the last thing the build lets through. On the
 team it's a written rule: a task without tests isn't accepted, no matter
@@ -60,7 +60,7 @@ and its score depends on when it was submitted:
 | later than that | 0 |
 | no deadline or no submission time | an error with a clear message |
 
-The rule is a learning one, and you can check it yourself: the full code
+The rule is made up for the example, and you can check it yourself: the full code
 is at the end of the article. Alongside it, you'll see how the real
 project works with tests: which rules are written down there and what
 happens when people forget them.
@@ -104,7 +104,7 @@ public final class DeadlineScore {
 later," that is, earlier **or exactly at**. The short examples have no
 `import` lines; the complete files are at the end of the article.
 
-How do you check that the rule works? In courses, it's usually like this:
+How do you check that the rule works? In first programs, it's usually like this:
 you write a `main`, run it, and eyeball the output.
 
 ```java
@@ -120,7 +120,7 @@ class ManualCheck {
 }
 ```
 
-⚠️ In courses you saw `public static void main(String[] args)`
+⚠️ In beginner books you saw `public static void main(String[] args)`
 and `System.out.println`. That still works. Since Java 25 you can write
 it shorter: Java runs `void main()` without `static` or parameters on its
 own, and `IO` is a class from `java.lang`, so there's nothing to import.
@@ -619,7 +619,7 @@ itself what broke.
 
 ## The full example, with imports
 
-A learning example. It lives in its own sandbox, a small project where
+An example. It lives in its own sandbox, a small project where
 everything runs right away. You'll need the sandbox in the next articles
 of the series too.
 
@@ -639,7 +639,7 @@ generates a skeleton project in a minute. The fields:
 Don't add any dependencies: without them, Initializr includes
 `spring-boot-starter-test` on its own. It already brings JUnit, AssertJ,
 and Mockito, a library for mocks covered later in the series. You need
-JDK 25: with the JDK from your course, 17 or 21, the build fails with
+JDK 25: with an older JDK, 17 or 21, the build fails with
 `release version 25 not supported`.
 
 Generate downloads an archive; unzip it and open the folder with
@@ -660,7 +660,7 @@ import java.time.Instant;
 
 /**
  * Deadline scoring: how many points a task gets, depending on when it was submitted.
- * A learning rule from the "From Red to Green" series.
+ * An example rule from the "From Red to Green" series.
  */
 public final class DeadlineScore {
 
