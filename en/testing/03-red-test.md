@@ -17,8 +17,8 @@
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Red to Green" series is about working
 > with tests on a project: writing them, reading a red build, and trusting
-> a green test only if you've seen it red. The examples are for learning:
-> you can reproduce them yourself.
+> a green test only if you've seen it red. You can reproduce every example
+> yourself.
 
 ---
 
@@ -447,7 +447,7 @@ the project earlier, the "simplification" wouldn't have passed the build.
 
 ⚠️ A common mistake: `LocalDate.now()` and `ZoneId.systemDefault()` in
 code where time matters, that is, the date and time zone "of this
-machine." You've seen them in courses, and for a learning program they're
+machine." You've seen them in beginner books, and for a first program they're
 fine. In the real project, time in code is an `Instant`, and the clock is
 shared, on UTC. In the sandbox, the deadline is an `Instant` too, and
 where a time zone can't be avoided, it's named explicitly. Otherwise the
@@ -676,7 +676,7 @@ cases in one test.
 
 ## The full example, with imports
 
-The learning example lives in the `testy` sandbox from Article 1. There
+The example lives in the `testy` sandbox from Article 1. There
 are two files here. `DeadlineScore` after the fix is the same as in
 Article 1: it's here so you can see line 24 and have something to restore
 after the experiments. `DeadlineScoreTest` fully replaces the test from
@@ -692,7 +692,7 @@ import java.time.Instant;
 
 /**
  * Deadline scoring: how many points a task gets, depending on when it was submitted.
- * A learning rule from the "From Red to Green" series.
+ * An example rule from the "From Red to Green" series.
  */
 public final class DeadlineScore {
 

@@ -12,8 +12,8 @@
 > **Where it comes from.** The "Bootcamp / Lab" section is about how
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Java to Spring Boot" series covers
-> what a newcomer needs before their first task on Spring Boot 4. The
-> examples are for learning: you can reproduce them yourself.
+> what a newcomer needs before their first task on Spring Boot 4. You can
+> reproduce every example yourself.
 
 ---
 
@@ -757,7 +757,7 @@ have an interface. For the repository in Article 3b it didn't work at
 all: `JpaRepository` has dozens of methods.
 
 **Mockito** is a library that makes such a stand-in, a **mock**, from any
-class or interface in one line. Courses don't cover it, but at work it's
+class or interface in one line. Beginner books don't cover it, but at work it's
 in nearly every service or endpoint test. You don't need to install it:
 it's part of `spring-boot-starter-test`. It works inside the test: you
 tell the mock what to answer, then check how it was called; if it was
@@ -960,7 +960,7 @@ without Spring.
 
 ## The full example, with imports
 
-A learning example. Run it in the `game-day` sandbox after Article 3b.
+An example. Run it in the `game-day` sandbox after Article 3b.
 Everything already there stays unchanged: `GameDayApplication`,
 `GameDayProperties` with its test, `application.yml` and
 `application-stand.yml`, the `V1__game_day_incident.sql` migration,

@@ -15,8 +15,8 @@
 > **Where it comes from.** The "Bootcamp / Lab" section is about how
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Java to Spring Boot" series covers
-> what a newcomer needs before their first task on Spring Boot 4. The
-> examples are for learning: you can reproduce them yourself.
+> what a newcomer needs before their first task on Spring Boot 4. You can
+> reproduce every example yourself.
 
 ---
 
@@ -51,7 +51,7 @@ transaction.
 **PostgreSQL** (Postgres for short) is a database server program: it
 stores tables and runs SQL queries.
 
-**What it's for.** In courses, you install a database for one evening.
+**What it's for.** For your own programs, you install a database for one evening.
 A real service needs a database that's set up the same way everywhere
 the service runs.
 
@@ -123,7 +123,7 @@ having your own room in a shared apartment and a key to that room only.
 The role has exactly the permissions the work needs, and no more.
 
 In the sandbox, the application does get its own schema, `game_day`, but no role of its own: the container has one user with all permissions, which is
-enough for a learning database.
+enough for a database for experiments.
 
 Rule: write the schema name explicitly, `game_day.incident`, not
 `incident`. Otherwise the table ends up wherever the connection settings
@@ -260,7 +260,7 @@ order, and you get the same database on any machine. A program runs them.
 
 **Flyway** is a library that applies migrations to a database.
 
-**What it's for.** In courses, tables are created by hand in a database
+**What it's for.** In your own programs, tables are created by hand in a database
 client, the way you just did in `psql`: while there's one database and
 just you, that'll do. At work there are many databases and many people,
 and only a machine can keep the databases identical. Flyway looks at
@@ -436,7 +436,7 @@ merges second renames their file before merging.
 ### Why not an "in-memory database"
 
 The migration needs testing: did it apply, and do the checks hold? Old
-tutorials use H2 for tests like this, a database that lives right in
+guides use H2 for tests like this, a database that lives right in
 Java's memory and starts in an instant.
 
 But H2 isn't Postgres: different SQL, different types, schemas, and
@@ -733,7 +733,7 @@ changes at once on an "all or nothing" basis.
 
 ## The full example, with imports
 
-A learning example. Run it in the `game-day` sandbox after Article 2:
+An example. Run it in the `game-day` sandbox after Article 2:
 the journal in `example.gameday.journal`, `GameDayApplication`,
 `GameDayProperties`, `application-stand.yml`, `IncidentLogTest`, and
 `GameDayPropertiesTest` stay unchanged. What to add: the dependencies and

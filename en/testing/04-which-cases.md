@@ -16,8 +16,8 @@
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Red to Green" series is about working
 > with tests on a project: writing them, reading a red build, and trusting
-> a green test only if you've seen it red. The examples are for learning:
-> you can reproduce them yourself.
+> a green test only if you've seen it red. You can reproduce every example
+> yourself.
 
 ---
 
@@ -662,7 +662,7 @@ time, and look at what coverage tells you and what it keeps quiet about.
 
 ## The full example, with imports
 
-The learning example lives in the `testy` sandbox from Article 1. No new
+The example lives in the `testy` sandbox from Article 1. No new
 dependencies are needed: parameterized tests come with
 `spring-boot-starter-test`. `DeadlineScore` is the same as in Article 1:
 it's here so you have something to restore after the breaks.
@@ -679,7 +679,7 @@ import java.time.Instant;
 
 /**
  * Deadline scoring: how many points a task gets, depending on when it was submitted.
- * A learning rule from the "From Red to Green" series.
+ * An example rule from the "From Red to Green" series.
  */
 public final class DeadlineScore {
 

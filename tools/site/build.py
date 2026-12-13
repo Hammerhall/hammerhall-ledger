@@ -149,7 +149,7 @@ ARTICLES = {
             "name": "От Java к Spring Boot",
             "id": "java-to-spring-boot",
             "lead": "Что нужно знать до Spring, зачем он вообще нужен, как устроен Spring Boot 4, как приложение хранит данные и отвечает по HTTP.",
-            "example": "учебный проект «Игровой день»",
+            "example": "проект-пример «Игровой день»",
             "blurb": "Первый цикл: от основ Java до первого приложения "
                      "на Spring Boot 4 — с базой, ручками и тестами.",
             "items": [
@@ -179,7 +179,7 @@ ARTICLES = {
             "name": "От Spring к системе",
             "id": "spring-to-system",
             "lead": "Следующий шаг: как приложение живёт среди других программ — стенд, события, метрики и тесты, которые сторожат правила проекта.",
-            "example": "учебный проект «Игровой день»",
+            "example": "проект-пример «Игровой день»",
             "blurb": "Второй цикл — для тех, кто прошёл первый: стенд на Docker, "
                      "события и JSON всерьёз, объекты-значения, данные посложнее, "
                      "метрики и тесты, которые стерегут правила проекта.",
@@ -202,7 +202,7 @@ ARTICLES = {
             "name": "От системы к делу",
             "id": "system-to-business",
             "lead": "Как правила дела — сроки, деньги, обещания людям — живут в коде.",
-            "example": "учебная CRM спортивного клуба",
+            "example": "CRM спортивного клуба",
             "blurb": "Третий цикл — код, за которым стоит работа живого бизнеса: "
                      "следующий шаг с датой, статусы, которые ставит только система, "
                      "деньги в копейках, правила в настройках, оплата, о которой "
@@ -421,30 +421,30 @@ EN = {
         "next_word": "next",
         "order": "in order, from zero",
         "back": "All articles",
-        "card": "A course from textbook Java to a service on Spring Boot 4: three series, in order, from zero.",
+        "card": "From the basics of Java to a service on Spring Boot 4: three series, in order, from zero.",
         "title": "Articles on Java and Spring Boot 4 — Iron Ledger",
-        "desc": "A course from textbook Java to a service on Spring Boot 4: records, Maven, tests, "
+        "desc": "A series from the basics of Java to a service on Spring Boot 4: records, Maven, tests, "
                 "the Spring container, configuration. In order, from zero.",
         "og": "Articles on Java and Spring Boot 4",
         "intro": [
-            "A course on writing a service in Java and Spring Boot 4. Every article "
+            "Articles on writing a service in Java and Spring Boot 4. Every article "
             "starts with a task, not a tool, and explains each new word where it "
-            "first appears. The examples are for learning: you can reproduce them yourself.",
+            "first appears. You can reproduce every example yourself.",
             "Read in order, from zero: each article builds on the ones before it. "
             "Numbering runs through all the cycles.",
         ],
         "cycles": {
             "java-to-spring-boot": {
                 "lead": "What to know before Spring, why it exists at all, how Spring Boot 4 is built, how an application stores data and answers over HTTP.",
-                "example": "the learning project \"Game Day\"",
+                "example": "the example project \"Game Day\"",
                 "released": True,
                 "name": "From Java to Spring Boot",
-                "blurb": "The first cycle: from the Java of a course to your first application "
+                "blurb": "The first cycle: from the basics of Java to your first application "
                          "on Spring Boot 4, with a database, endpoints, and tests.",
             },
             "spring-to-system": {
                 "lead": "The next step: how an application lives among other programs. A staging environment, events, metrics, and tests that guard the project's rules.",
-                "example": "the learning project \"Game Day\"",
+                "example": "the example project \"Game Day\"",
                 "name": "From Spring to a System",
                 "blurb": "The second cycle, for those who finished the first: a staging environment "
                          "on Docker, events and JSON done properly, value objects, harder data, "
@@ -452,7 +452,7 @@ EN = {
             },
             "system-to-business": {
                 "lead": "How the rules of a business (deadlines, money, promises to people) live in code.",
-                "example": "a learning CRM for a sports club",
+                "example": "the CRM of a sports club",
                 "name": "From a System to the Business",
                 "blurb": "The third cycle: code with a real business behind it. A next step with "
                          "a date, statuses only the system can set, money in code, rules in settings, "

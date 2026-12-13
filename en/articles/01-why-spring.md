@@ -15,14 +15,14 @@
 > **Where it comes from.** The "Bootcamp / Lab" section is about how
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Java to Spring Boot" series covers
-> what a newcomer needs before their first task on Spring Boot 4. The
-> examples are for learning: you can reproduce them yourself.
+> what a newcomer needs before their first task on Spring Boot 4. You can
+> reproduce every example yourself.
 
 ---
 
 ## Why Spring
 
-In courses, `main` creates all of a program's objects: a couple of lines
+In first programs, `main` creates all of a program's objects: a couple of lines
 with `new`, and you're done. A real project has hundreds of classes, and
 many of them need each other. Take the clock, an object you ask for the
 time (more on it below). Retry logic, the scheduler, and metrics will all need it,
@@ -38,7 +38,7 @@ a team drill: the team lead attacks the **staging environment**, a copy
 of the service used for testing and drills. On-call engineers spot
 incidents, and mid-level developers fix them. The journal accepts an
 incident, say "broker is not responding," and notifies whoever is on call
-right now. It's a learning example. Later the journal will learn to store
+right now. It's an example. Later the journal will learn to store
 incidents in a database and serve them over the network.
 
 ---
@@ -58,7 +58,7 @@ public class DutyRoster {
     private final String dutyName;      // final: the field is set once, in the constructor, and never changes
 
     public DutyRoster(String dutyName) {
-        this.dutyName = dutyName;       // in this learning example, one person is on call for the whole game
+        this.dutyName = dutyName;       // in this example, one person is on call for the whole game
     }
 
     public String currentDuty() {
@@ -202,7 +202,7 @@ The technique where an object doesn't create its dependencies but receives
 them in its constructor is called **constructor injection**. Like your
 first day on a team: your laptop, access, and the key to the staging
 environment are handed to you; you don't buy them yourself. Whoever hands
-them out decides whether it's the training environment or the real one,
+them out decides whether it's a test environment or the real one,
 and you work the same either way.
 
 Why the constructor and not a field (more on that at the end of the
@@ -343,7 +343,7 @@ settings are still `main`'s job. That's a job for Spring.
 **Spring Framework** (usually just called Spring) is a library that
 creates an application's objects and wires them together. You describe
 which objects you need and what they require, and Spring takes care of
-the creation order and of passing dependencies. In course projects,
+the creation order and of passing dependencies. In first projects,
 objects are wired in `main` by hand, because there are only a few. In real
 ones there are hundreds, and nobody writes a `main` hundreds of lines
 long.
@@ -377,7 +377,7 @@ need to install anything. Fill in the fields:
 | Java | 25 |
 
 You need JDK 25 on your machine, the same one the real project builds
-with. With the JDK 17 or 21 from your course, the build fails with
+with. With an older JDK, 17 or 21, the build fails with
 `release version 25 not supported`; make sure your IDE picked JDK 25 for
 the project.
 
@@ -702,7 +702,7 @@ word) from a file. That's Article 2, in the same sandbox:
 
 ## The full example, with imports
 
-A learning example. Run it in the `game-day` sandbox from
+An example. Run it in the `game-day` sandbox from
 start.spring.io; how to create it and where to put the files is in
 Part 3. Leave Initializr's `GameDayApplication` and
 `GameDayApplicationTests` alone.

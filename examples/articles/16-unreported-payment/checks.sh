@@ -199,8 +199,8 @@ done
 expect_regex "$(find src/main/java/example/gameday/journal -name '*.java' | grep -c '')" '^18$' \
     "в папке журнала по-прежнему 18 файлов — их и обходит сторож статьи 11"
 expect_regex "$(find src/main/resources/db/migration -name '*.sql' | grep -c '')" '^2$' \
-    "миграций по-прежнему две: миграция учебной CRM — для чтения"
-expect_regex "$(grep -rlE 'HoldRow|closePaid|holdNote' src | grep -c '')" '^0$' "куски учебной CRM в песочницу не попали"
+    "миграций по-прежнему две: миграция CRM клуба — для чтения"
+expect_regex "$(grep -rlE 'HoldRow|closePaid|holdNote' src | grep -c '')" '^0$' "куски CRM клуба в песочницу не попали"
 if [ ! -f "$ARTICLE" ]; then
     fail "нет текста статьи: $ARTICLE"
 else

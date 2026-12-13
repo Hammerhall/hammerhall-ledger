@@ -16,8 +16,8 @@
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Red to Green" series is about working
 > with tests on a project: writing them, reading a red build, and trusting
-> a green test only if you've seen it red. The examples are for learning:
-> you can reproduce them yourself.
+> a green test only if you've seen it red. You can reproduce every example
+> yourself.
 
 ---
 
@@ -48,7 +48,7 @@ in the shared list that Article 4 promised.
 
 ## Part 1. Four ways to always be green
 
-Here are four tests of `DeadlineScore` from the learning file `EmptyTest`.
+Here are four tests of `DeadlineScore` from the example file `EmptyTest`.
 All of them are green, and you shouldn't write tests like this; the whole
 file is at the end of the article. `DEADLINE` is the same constant as in
 Article 2: midnight, October 13, Moscow time. As always, the short
@@ -206,7 +206,7 @@ marks the lines that ran and the branches taken, that is, the paths of an
 tests passed through: after the run, you can see where the tests went and
 where they never did.
 
-You'll hardly ever see JaCoCo in course projects, but at work people
+You'll hardly ever see JaCoCo in first projects, but at work people
 rarely do without it. There are hundreds of tests, and nobody remembers
 where each one goes. JaCoCo is covered in [Article 0, "What to know before Spring"](https://hammerhall.io/en/ledger/articles/0-before-spring)
 of the "From Java to Spring Boot" cycle. Articles 1 and 4 promised to come
@@ -285,7 +285,7 @@ never came here".
 
 ### A hundred percent without a single assertion
 
-Here's the second learning file, `HollowTest`. Its test is written this
+Here's the second example file, `HollowTest`. Its test is written this
 way on purpose. It goes into every branch of `score`: on time, half,
 zero, no deadline, no submission time. And it checks nothing.
 
@@ -338,7 +338,7 @@ the kind the made-up responses didn't include: some tasks don't have the
 information the screen needed at all. The screen took "no information"
 to mean "nothing solved".
 
-The lesson was written down like this: coverage measures how many lines
+The takeaway was written down like this: coverage measures how many lines
 ran, not how many states the data can be in.
 
 ### An uncovered branch is a question
@@ -545,7 +545,7 @@ application into the database already in the right status, bypassing the
 code.
 
 In real life, that state only appears after other code has done its
-work; the test planted it by hand. The lesson is the same as with the screen
+work; the test planted it by hand. The takeaway is the same as with the screen
 from Part 2. And so is the rule from Article 1: a green test answers
 exactly the question it was asked. A test asking the business question
 would have been red from day one: "a person made it to sign-up; did they
@@ -602,7 +602,7 @@ write the same test that agrees with itself.
 
 ## The full example, with imports
 
-The learning example lives in the `testy` sandbox from Article 1. By this
+The example lives in the `testy` sandbox from Article 1. By this
 article, it has everything from Articles 1–4: `DeadlineScore` and
 `Attempts`, plus the final `DeadlineScoreTest` and `AttemptsTest`. There
 are no new dependencies; only the JaCoCo plugin is added to `pom.xml`,
@@ -644,7 +644,7 @@ import java.time.Instant;
 
 /**
  * Deadline scoring: how many points a task gets, depending on when it was submitted.
- * A learning rule from the "From Red to Green" series.
+ * An example rule from the "From Red to Green" series.
  */
 public final class DeadlineScore {
 
@@ -675,13 +675,13 @@ public final class DeadlineScore {
 }
 ```
 
-The two files for experiments are for learning only: tests aren't written
+The two files for experiments are examples only: tests aren't written
 this way, and their first lines say so. Put them in the
 `src/test/java/example/testy/score/` folder as `EmptyTest.java` and
 `HollowTest.java`, and delete them after the experiments.
 
 ```java
-// fragment, for learning: DON'T write tests like this — four tests, green whatever breaks
+// fragment, an example: DON'T write tests like this — four tests, green whatever breaks
 package example.testy.score;
 
 import org.junit.jupiter.api.Test;
@@ -725,7 +725,7 @@ class EmptyTest {
 ```
 
 ```java
-// fragment, for learning: DON'T write tests like this — 100% coverage and not a single check
+// fragment, an example: DON'T write tests like this — 100% coverage and not a single check
 package example.testy.score;
 
 import org.junit.jupiter.api.Test;
@@ -760,7 +760,7 @@ Try it yourself:
    `Tests run: 18`, everything green. Open `target/site/jacoco/index.html`,
    the `example.testy.score` package, the `DeadlineScore` class: 100% of
    instructions and branches, 0 missed lines out of 10.
-2. Add both learning files and run `./mvnw clean verify` again:
+2. Add both example files and run `./mvnw clean verify` again:
    `Tests run: 23`, everything green. Empty tests don't break the build.
 3. `./mvnw clean verify -Dtest=HollowTest` gives `Tests run: 1`, and
    `-Dtest=DeadlineScoreTest` gives `Tests run: 12`. In both reports,

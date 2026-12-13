@@ -29,9 +29,9 @@ PLAN_SQL="EXPLAIN SELECT id FROM game_day.incident
 WHERE fixed_at IS NULL AND detected_at < '2026-10-05T09:30:00Z'
 ORDER BY detected_at;"
 
-# 200 000 учебных строк — как в статье, без комментариев в концах строк.
+# 200 000 тестовых строк — как в статье, без комментариев в концах строк.
 FILL_SQL="INSERT INTO game_day.incident (title, detected_at, fixed_at, duty_name)
-SELECT 'учебное ' || n,
+SELECT 'тестовое ' || n,
        TIMESTAMPTZ '2026-01-01 00:00:00Z' + n * INTERVAL '1 minute',
        CASE WHEN n % 200 = 0 THEN NULL
             ELSE TIMESTAMPTZ '2026-01-01 00:00:00Z' + n * INTERVAL '1 minute' + INTERVAL '5 minutes' END,
@@ -293,7 +293,7 @@ expect_contains "$out" "Sort" "…и над ним Sort: сортировала 
 show "$out"
 
 out=$(printf '%s\n' "$FILL_SQL" "$PLAN_SQL" | psql_in fresh)
-expect_contains "$out" "INSERT 0 200000" "вставлено 200 000 учебных строк, CHECK миграции их пропустили"
+expect_contains "$out" "INSERT 0 200000" "вставлено 200 000 тестовых строк, CHECK миграции их пропустили"
 expect_contains "$out" "Index Scan using ix_incident_open_detected on incident" "план статьи — Index Scan по частичному индексу"
 expect_contains "$out" "Index Cond: (detected_at < '2026-10-05 09:30:00+00'::timestamp with time zone)" "Index Cond — как в статье"
 expect_not_contains "$out" "Sort" "у Index Scan сортировки нет"
