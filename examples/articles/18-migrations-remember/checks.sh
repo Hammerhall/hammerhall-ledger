@@ -3,12 +3,12 @@
 #
 # Песочница — после статьи 17: журнал в example.gameday.journal (18 файлов, 2 миграции), сторожа GameDayRulesTest
 # (43 запуска), модель статей 12–17 в example.crm и её тесты. Java статья не добавляет; её код — пять SQL-файлов
-# в open-day/ в корне песочницы: три учебные миграции схемы example, data.sql и check.sql. В mvn verify они не
+# в open-day/ в корне песочницы: три миграции-примера схемы example, data.sql и check.sql. В mvn verify они не
 # участвуют. Здесь — то, что статья обещает словами: песочница зелёная, как после статьи 17, миграций журнала
 # по-прежнему две, open-day/ не видят ни Flyway, ни сторож; файлы «Пример целиком» подряд в postgres:17-alpine
 # командами из статьи — что встаёт, что падает и с какой ошибкой, сколько строк осталось после чистки повторов;
 # «что будет, если» — опыты 3 и 4 из статьи и V2 без умолчания; куски части 4 — те же, что в файлах; 💡 об
-# умолчании-функции; ключ задач учебной CRM из части 2 — V6 из текста статьи на таблице задач (столбцы — из статей
+# умолчании-функции; ключ задач CRM клуба из части 2 — V6 из текста статьи на таблице задач (столбцы — из статей
 # 12, 16 и 17): что пропускал ключ V4, что не пускает ключ без срока, пять случаев таблицы и \d; ⚠️ части 3 о
 # validate — на .jar песочницы: лишнее в базе старт не роняет, пропавший столбец роняет; git log --follow; ссылки.
 
@@ -123,7 +123,7 @@ done
 suite_green example.gameday.PerimeterTest "тест периметра из статьи 5"
 suite_green example.gameday.GameDayApplicationTests "контекст поднялся — папка open-day ему не мешает"
 
-section "Учебные миграции — в open-day, мимо Flyway и сторожа"
+section "Миграции-примеры — в open-day, мимо Flyway и сторожа"
 for file in $FILES; do expect_file "$SQL/$file"; done
 expect_regex "$(find src/main/resources/db/migration -name '*.sql' | grep -c '')" '^2$' \
     "миграций журнала по-прежнему две"
@@ -271,12 +271,12 @@ EOF
         show "$out"
     fi
 
-    section "Часть 2: ключ задач учебной CRM — V6 из текста статьи"
+    section "Часть 2: ключ задач CRM клуба — V6 из текста статьи"
     key_v4='    CONSTRAINT task_dedup UNIQUE (kind, person_id, due_at)'
     index_v4='CREATE INDEX ix_task_open_due ON sales.task (due_at) WHERE done_at IS NULL;'
     expect_contains "$(cat "$ARTICLE")" "$key_v4" "в статье — ключ V4"
     expect_contains "$(cat "$ARTICLE")" "$index_v4" "в статье — частичный индекс V4"
-    v6=$(awk '/^-- учебная CRM клуба: V6__/ { on = 1 } on && /^```$/ { exit } on' "$ARTICLE")
+    v6=$(awk '/^-- CRM клуба: V6__/ { on = 1 } on && /^```$/ { exit } on' "$ARTICLE")
     expect_contains "$v6" "ADD CONSTRAINT task_dedup UNIQUE (kind, person_id, group_id, until_at);" "V6 взят из статьи"
     # Таблица задач: столбцы — из статей 12, 16 и 17; ключ и индекс — строки V4 из статьи.
     out=$(psql_in <<EOF

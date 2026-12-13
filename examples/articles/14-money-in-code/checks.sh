@@ -377,7 +377,7 @@ public class MoneyProbe {
         System.out.println("--- конец");
     }
 
-    // Условие учебной службы из части 2 — как в статье.
+    // Условие службы примера из части 2 — как в статье.
     static boolean active(LocalDate today, LocalDate validFrom, LocalDate validTo) {
         return (validFrom == null || !today.isBefore(validFrom))
                 && (validTo == null || !today.isAfter(validTo));

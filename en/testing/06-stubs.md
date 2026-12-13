@@ -15,8 +15,8 @@
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Red to Green" series is about working
 > with tests on a project: writing them, reading a red build, and trusting
-> a green test only if you've seen it red. The examples are for learning:
-> you can reproduce them yourself.
+> a green test only if you've seen it red. You can reproduce every example
+> yourself.
 
 ---
 
@@ -306,7 +306,7 @@ and each test needs its own answers.
 
 **Mockito** is a library that makes a stand-in for any interface or class
 in one line: a mock. You tell the mock what to answer, and afterward you
-check how it was called. If it's called the wrong way, the test is red. Courses
+check how it was called. If it's called the wrong way, the test is red. Beginner books
 usually skip Mockito, but at work it's in almost every service test.
 
 Article 1 promised to cover it: Mockito comes into the sandbox with
@@ -693,7 +693,7 @@ database catches: a repeated score, a score outside the rules, a bug in the SQL.
 
 ## The full example, with imports
 
-The learning example lives in the `testy` sandbox from Article 1. By this
+The example lives in the `testy` sandbox from Article 1. By this
 article, the sandbox has everything from Articles 1–5: `DeadlineScore` and `Attempts`,
 their tests, and the JaCoCo plugin in `pom.xml`. The new files go in the
 `example.testy.score` package, next to `DeadlineScore`, which doesn't change.

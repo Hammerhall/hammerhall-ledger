@@ -21,7 +21,7 @@ Russian edition → [README.md](../README.md).
 How Hammerhall teams write code: the bootcamp works in public repositories,
 the lab in private ones. The "From … to …" series cover what a newcomer
 needs before their first task. Read the articles in order: they share one
-example that grows from article to article, the learning project "Game Day".
+example that grows from article to article, the example project "Game Day".
 
 ## From Java to Spring Boot
 

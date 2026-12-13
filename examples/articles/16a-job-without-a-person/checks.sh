@@ -139,11 +139,11 @@ expect_lines_in() {
     if [ -n "$1" ] && [ -z "$missing" ]; then pass "$3"; else fail "$3: строк нет в файле"; show "$missing"; fi
 }
 
-# Кусок учебной CRM — дословно как в статье 15: каждая строка, кроме подписи «// учебная…» и «// …», без учёта
+# Кусок CRM клуба — дословно как в статье 15: каждая строка, кроме подписи «// … из примера…» и «// …», без учёта
 # отступа. Аргументы: кусок, пояснение.
 expect_lines_in_15() {
     local missing
-    missing=$(grep -v '^$' <<<"$1" | sed -E 's/^ +//' | grep -vE '^// (учебн|…)' \
+    missing=$(grep -v '^$' <<<"$1" | sed -E 's/^ +//' | grep -vE '^// (.* из примера|…)' \
         | grep -vxF -f <(sed -E 's/^ +//' "$ARTICLE15"))
     if [ -n "$1" ] && [ -z "$missing" ]; then pass "$2"; else fail "$2: строк нет в статье 15"; show "$missing"; fi
 }
@@ -198,7 +198,7 @@ expect_regex "$(find src/main/java/example/gameday/journal -name '*.java' | grep
     "в папке журнала по-прежнему 18 файлов — их и обходит сторож статьи 11"
 expect_regex "$(find src/main/resources/db/migration -name '*.sql' | grep -c '')" '^2$' "миграций по-прежнему две"
 expect_regex "$(grep -rlE 'ClubSystemProperties|pollEndingMemberships|notFoundInRow|EndingMembership' src | grep -c '')" \
-    '^0$' "куски учебной CRM в песочницу не попали"
+    '^0$' "куски CRM клуба в песочницу не попали"
 expect_not_contains "$(cat pom.xml)" "spring-boot-starter-restclient" "в pom.xml песочницы стартера restclient нет — ничего не добавляли"
 expect_regex "$(tr ':' '\n' <<<"$TEST_DEPS" | grep -c 'spring-boot-restclient-')" '^0$' \
     "модуля spring-boot-restclient на classpath нет: бина RestClient.Builder в контексте песочницы нет, тест строит его сам"

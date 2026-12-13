@@ -187,7 +187,7 @@ expect_regex "$(find src/main/java/example/gameday/journal -name '*.java' | grep
     "в папке журнала по-прежнему 18 файлов — их и обходит сторож статьи 11"
 expect_regex "$(find src/main/resources/db/migration -name '*.sql' | grep -c '')" '^2$' "миграций по-прежнему две"
 expect_regex "$(grep -rlE '^[[:space:]]*@(Builder|Getter|Setter|Data|Mapper)|LeadResponseMapper|LeadNote' src | grep -c '')" \
-    '^0$' "куски учебной CRM и карточка на Lombok в песочницу не попали"
+    '^0$' "куски CRM клуба и карточка на Lombok в песочницу не попали"
 expect_regex "$(grep -c '' "$CARD")" '^1(4[5-9]|5[0-5])$' "LeadCard целиком — полторы сотни строк ($(grep -c '' "$CARD"))"
 if [ ! -f "$ARTICLE" ]; then
     fail "нет текста статьи: $ARTICLE"
@@ -522,12 +522,12 @@ head_of() { printf 'package example.crm;\n\nimport java.time.Clock;\nimport java
 } >"$J/Lead.java"
 printf 'package example.crm;\n\npublic enum LeadStatus { NEW, IN_PROGRESS, CONTACTED, BECAME_MEMBER, REJECTED }\n' >"$J/LeadStatus.java"
 { head_of; printf 'import lombok.*;\n\n'; article_block "И ответ, в который он переводит" java; } >"$J/LeadResponse.java"
-{ head_of; printf 'import org.mapstruct.*;\n\n'; article_block "не трогает. Маппер лида учебной CRM" java; } >"$J/LeadResponseMapper.java"
+{ head_of; printf 'import org.mapstruct.*;\n\n'; article_block "не трогает. Маппер лида CRM клуба" java; } >"$J/LeadResponseMapper.java"
 { head_of; printf 'import org.mapstruct.*;\n\n'; article_block "* разные имена — аннотацией" java; } >"$J/LeadNoteMapper.java"
 {
     head_of
     printf 'import org.springframework.stereotype.Service;\nimport lombok.*;\nimport lombok.extern.slf4j.Slf4j;\n\n'
-    article_block "Служба лидов учебной CRM, начало класса:" java | perl -pe 's/^\@Service$/\@Slf4j\n\@Service/'
+    article_block "Служба лидов CRM клуба, начало класса:" java | perl -pe 's/^\@Service$/\@Slf4j\n\@Service/'
     printf '    private int handled;                     // не final — в конструктор не попадёт\n}\n'
 } >"$J/LeadService.java"
 cat >"$J/LeadNote.java" <<'EOF'

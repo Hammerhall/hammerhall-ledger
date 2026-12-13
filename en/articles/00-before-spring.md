@@ -2,20 +2,20 @@
 
 > "From Java to Spring Boot" · Article 0 · 20–25 min read
 >
-> **Who it's for.** You know Java from a course: classes, methods, `if`,
+> **Who it's for.** You know the basics of Java: classes, methods, `if`,
 > loops, lists. You've never seen a Spring application. That's enough:
 > this article starts right there.
 >
 > **What's inside.** Three things you'll run into on your very first task
-> at work: a bit of Java your course may have skipped; Maven, the tool that
+> at work: a bit of Java your first books may have skipped; Maven, the tool that
 > builds the project; and table-driven tests, a way to check ten cases with
 > one test.
 >
 > **Where it comes from.** The "Bootcamp / Lab" section is about how
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Java to Spring Boot" series covers
-> what a newcomer needs before their first task on Spring Boot 4. The
-> examples are for learning: you can reproduce them yourself.
+> what a newcomer needs before their first task on Spring Boot 4. You can
+> reproduce every example yourself.
 
 ---
 
@@ -32,7 +32,7 @@ a newcomer's first tasks on the team involve no Spring at all: records,
 enums, validation, and tests for them.
 
 The running example is parsing a task key. On the task board, every task
-has a key: the project's letters and a number. In the learning project
+has a key: the project's letters and a number. In the example project
 "Game Day", which runs through the whole series, keys look like `GD-130`.
 
 ---
@@ -62,7 +62,7 @@ One line, and here's what you get for free:
 * `toString`: prints as `TaskKey[number=130]`.
 
 ⚠️ The accessor has the same name as the field: `number()`, not
-`getNumber()`. Older tutorials use `get…` everywhere; records don't have it.
+`getNumber()`. Older guides use `get…` everywhere; records don't have it.
 
 A record is **immutable**: once created, its field can't change. That
 sounds like a limitation, but it's really protection. You can pass an object like that anywhere without worrying: nobody along the way can change it.
@@ -337,7 +337,7 @@ A **unit test** is a small method that calls your code with known data and
 compares the result to what's expected. A "unit" here is a small piece of
 the program: one class or one method.
 
-In courses, you often check code by hand: write a `main`, run it, eyeball the
+In first programs, you often check code by hand: write a `main`, run it, eyeball the
 output. At work nobody does that: there are hundreds of checks, and they
 have to run after every change. Two tools handle this. Both are already in
 the project, brought in by the `spring-boot-starter-test` starter from
@@ -494,7 +494,7 @@ and marks every line of your code that execution passed through. Like
 a highlighter running over a text: after the run, you can see which lines
 the tests went through and which they never touched.
 
-JaCoCo rarely shows up in course projects, but at work you'll seldom do
+JaCoCo rarely shows up in first projects, but at work you'll seldom do
 without it. The team agrees on a threshold, say "at least 80% of lines
 covered," and a build that falls short isn't accepted. That keeps code
 nobody has ever run from sneaking into the project. Why coverage alone isn't proof is explained in
@@ -605,7 +605,7 @@ other, wire them up by hand, and see what work Spring takes over.
 
 ## The full example, with imports
 
-A learning example. You can build it in any Maven project that has JUnit
+An example. You can build it in any Maven project that has JUnit
 and AssertJ. The easiest is a skeleton project generated at start.spring.io;
 Article 1 shows how to create one. These are the complete files: what goes
 in `src/main/java`, what goes in `src/test/java`, and where `@Test` and

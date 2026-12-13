@@ -14,8 +14,8 @@
 > **Where it comes from.** The "Bootcamp / Lab" section is about how
 > Hammerhall teams write code: the bootcamp works in public repositories,
 > the lab in private ones. The "From Java to Spring Boot" series covers
-> what a newcomer needs before their first task on Spring Boot 4. The
-> examples are for learning: you can reproduce them yourself.
+> what a newcomer needs before their first task on Spring Boot 4. You can
+> reproduce every example yourself.
 
 ---
 
@@ -162,7 +162,7 @@ server lives inside the application, not the application inside the
 server.** The server is just one more library in the `.jar`; the
 application starts it and stays up, waiting for requests.
 
-**Tomcat** is the web server Boot embeds by default. Course projects don't
+**Tomcat** is the web server Boot embeds by default. First projects don't
 have one: their programs run in the console. At work, a service answers
 over the network, so it always needs a server. You don't install Tomcat:
 it arrives with the `spring-boot-starter-webmvc` starter and starts on its
@@ -202,7 +202,7 @@ application; slices are covered later in the series. In the real project, nobody
 against a real database.
 
 **Actuator** is a set of built-in endpoints where the application reports
-on itself. You start a program from a course yourself and can see that
+on itself. You start your first program yourself and can see that
 it's running; a service on staging runs without you, and something has to
 keep asking it "are you alive?" **Probes** are two such checks: "the
 process is alive" (liveness) and "ready to accept requests" (readiness).
@@ -224,7 +224,7 @@ All of them have the `groupId` `org.springframework.boot`, except Flyway
 for Postgres; `<parent>` fills in the versions, as in Article 0.
 
 In the real project, a mid-level developer adds dependencies (Article 0);
-in the sandbox, you do it yourself. If a tutorial or an LLM suggests
+in the sandbox, you do it yourself. If a guide or an LLM suggests
 a starter, check its name against the table.
 
 ---
@@ -441,11 +441,11 @@ public record GameDayProperties(
 * ⚠️ `@DurationMin` isn't part of the standard: it comes from Hibernate
   Validator, package `org.hibernate.validator.constraints.time`. An import
   from `jakarta` won't find it.
-* ⚠️ In old tutorials, the same annotations come from `javax.validation`.
+* ⚠️ In old guides, the same annotations come from `javax.validation`.
   That's Boot 2. Boot 4 doesn't support `javax.*`, only `jakarta.*`.
 
 **Hibernate Validator** is the library that actually runs these checks:
-the annotations only describe the rules. In course projects, checks are
+the annotations only describe the rules. In first projects, checks are
 written with `if`s; at work there are dozens of rules, and it's handier
 to declare each one with an annotation next to the field. The library
 comes with the starter above, and Boot calls it on startup for every
@@ -588,7 +588,7 @@ section.
 4. "The server lives inside the application, not the application inside
    the server": what does that mean, and what does it give you when you
    deploy?
-5. A tutorial tells you to add `flyway-core` and `spring-boot-starter-web`.
+5. A guide tells you to add `flyway-core` and `spring-boot-starter-web`.
    What's wrong with that in Boot 4, and who adds dependencies in the real
    project?
 6. The `attackers` key is in `application.yml`, in `application-stand.yml`,
@@ -617,13 +617,13 @@ a repository, and a transaction.
   how to turn profiles on;
 * [Spring Boot 4.0 Migration Guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide):
   modules, new starter names, what moved where. The best answer to "why
-  won't this tutorial build?"
+  won't the guide's example build?"
 
 ---
 
 ## The full example, with imports
 
-A learning example. Run it in the `game-day` sandbox from Article 1. In
+An example. Run it in the `game-day` sandbox from Article 1. In
 `example.gameday.journal`, `DutyRoster`, `Notifier`, `ConsoleNotifier`,
 and `IncidentLog` are from Article 1, unchanged; `GameDayApp`,
 `HandMadeApp`, and `application.properties` are deleted; `pom.xml` has
