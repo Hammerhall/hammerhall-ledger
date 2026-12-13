@@ -36,7 +36,7 @@ bean."
 **The series' running example is the Game Day journal.** Game Day is
 a team drill: the team lead attacks the **staging environment**, a copy
 of the service used for testing and drills. On-call engineers spot
-incidents, and mid-level developers fix them. The journal accepts an
+incidents, and experienced developers fix them. The journal accepts an
 incident, say "broker is not responding," and notifies whoever is on call
 right now. It's an example. Later the journal will learn to store
 incidents in a database and serve them over the network.

@@ -2,7 +2,7 @@
 
 [![Сборка и примеры статей](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
-Статьи для Java-джунов от Hammerhall: Stream API шаг за шагом,
+Статьи для начинающих Java-разработчиков от Hammerhall: Stream API шаг за шагом,
 алгоритмы на стримах, дорога к Spring Boot, тесты.
 
 **Читать удобнее на сайте → [hammerhall.io/ledger](https://hammerhall.io/ledger)**

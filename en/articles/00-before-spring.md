@@ -320,12 +320,12 @@ everything Maven produced: compiled classes, reports, the finished `.jar`.
 It's **build output, not source code**: it doesn't go into git, and
 `./mvnw clean` deletes it, so the next build starts from a clean slate.
 
-### Team rule: a mid-level developer adds dependencies
+### Team rule: an experienced developer adds dependencies
 
 If a task needs a library, either it's already in `pom.xml` or the task
 description says so explicitly. A new dependency is a decision: application
-size, security, version compatibility. A mid-level developer, someone with
-experience, makes it and writes down the reason.
+size, security, version compatibility. An experienced developer
+makes it and writes down the reason.
 
 ---
 
@@ -467,7 +467,7 @@ void rejectsNull() {
 
 `null` gets its own test because `@ValueSource` doesn't accept it.
 
-🔑 **This is how every junior task in the real project works:** the task
+🔑 **This is how every newcomer's task in the real project works:** the task
 description contains an "input → result" table. Each row of the table is
 a separate case in the tests: a row in `@CsvSource` or `@ValueSource`, or,
 if it doesn't fit there (like `null`), a separate test. Our table has nine
