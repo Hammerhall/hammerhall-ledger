@@ -1652,7 +1652,7 @@ def site_footer(lg: str) -> str:
     <div><span class="g-foot-name">Hammerhall</span><span class="g-muted">Платформа задач по Java с проверкой на сервере.</span></div>
     <div><span class="g-label">Практика</span><a href="/paths">Пути</a><a href="/forges">Кузница</a><a href="/foundries">Литейные</a><a href="/bootcamp">Буткемп</a><a href="/mentors">Менторы</a><a href="/leaders">Таблица лидеров</a></div>
     <div><span class="g-label">Читать и слушать</span><a href="{GM_URL}">«Доброе утро, Мидгард»</a><a href="{SECTION_PATH}">Статьи Iron Ledger</a></div>
-    <div><span class="g-label">Документы</span><a href="/sales">Сколько стоит</a><a href="/plans">Что даёт подписка</a><a href="/legal/privacy">Политика конфиденциальности</a><a href="/legal/offer">Лицензионное соглашение</a><a href="/legal/terms">Оферта буткемпа</a><a href="mailto:support@hammerhall.io">support@hammerhall.io</a></div>
+    <div><span class="g-label">Документы</span><a href="/sales">Сколько стоит</a><a href="/plans">Что даёт подписка</a><a href="/legal/privacy">Политика конфиденциальности</a><a href="/legal/offer">Лицензионное соглашение</a><a href="/legal/terms">Оферта буткемпа</a><a href="/legal/profile">Согласие на открытый профиль</a><a href="mailto:support@hammerhall.io">support@hammerhall.io</a></div>
   </div>
   <p class="g-foot-legal">{legal_line()}</p>
 </footer>
