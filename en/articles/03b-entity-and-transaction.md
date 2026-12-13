@@ -35,7 +35,7 @@ and closing several incidents at once runs as a single transaction.
 Restarting the application will no longer wipe the journal: that's the
 problem the "Data" topic started with.
 
-The Game Day journal is an example. But juniors write entities
+The Game Day journal is an example. But newcomers write entities
 and repositories in the real project too, so everything in it will come
 up again in your tasks.
 
@@ -415,7 +415,7 @@ was in before the start, as if nothing had happened.
 
 Here's what it looks like in the journal. An attack took down the broker
 on staging, and the on-call engineers opened five incidents because of
-it. A mid-level developer fixed the cause, and all five are closed at
+it. An experienced developer fixed the cause, and all five are closed at
 once:
 
 ```java

@@ -10,6 +10,9 @@ import { describe, it, expect } from 'vitest';
  * так же: ни «course», ни «tutorial», ни «lesson», ни «learning example». Правка ledger-slova и ledger-slova-2
  * вычистила тексты; тест держит, чтобы новая статья не принесла слово обратно.
  *
+ * <p>И уровни людей — правило владельца «без Junior/Middle» (ledger-slova-3): не «джун» и «мидл», а «новичок»
+ * и «опытный разработчик»; в английской — не «junior», «mid-level», «senior», а «newcomer», «experienced developer».
+ *
  * <h3>🔑 Исключения — списком, с причиной</h3>
  *
  * Слово в другом смысле или чужое имя: «курс валюты», «Экскурсия в киномузей» (задача кузницы), «курса CS246»
@@ -25,8 +28,8 @@ const pages = import.meta.glob(['../public/ledger/**/index.html', '../public/*/l
 }) as Record<string, string>;
 
 /** Запретные слова: начало слова, любой регистр первой буквы. */
-const RU = /(?<![а-яё])(?:[Кк]урс|[Уу]чебн|[Уу]чебник|[Уу]рок|[Оо]бучени|[Зз]аняти)[а-яё]*/g;
-const EN = /\b(?:courses?|tutorials?|lessons?|learning|curriculum|syllabus)\b/gi;
+const RU = /(?<![а-яё])(?:[Кк]урс|[Уу]чебн|[Уу]чебник|[Уу]рок|[Оо]бучени|[Зз]аняти|[Дд]жун|[Мм]идл|[Сс]еньор|[Сс]иньор)[а-яё]*/g;
+const EN = /\b(?:courses?|tutorials?|lessons?|learning|curriculum|syllabus|juniors?|seniors?|mid-level)\b/gi;
 
 /** Слово в другом смысле — не нарушение. Ключ — найденное слово с соседями, как в тексте страницы. */
 const ALLOWED: readonly { text: string; why: string }[] = [
@@ -82,6 +85,8 @@ describe('слова обучения на страницах статей', () 
 
   it('тест видит слово, если оно есть (проверка самой проверки)', () => {
     expect(offenders('Ты знаешь Java по курсу. A learning example. Учебный пример.')).toHaveLength(3);
+    expect(offenders('Пишут джуны, решает мидл. A junior and a mid-level developer, a senior teammate.')).toHaveLength(5);
+    expect(offenders('Пишут новички, решает опытный разработчик. In the middle of the game.')).toEqual([]);
     expect(offenders('курс валюты · «Экскурсия в киномузей»')).toEqual([]);
   });
 });

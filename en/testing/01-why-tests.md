@@ -400,7 +400,7 @@ build fails: you can download them from the check's page.
 
 A pull request isn't merged there while the build is red. The merge button
 doesn't work until the "Build & Test" check is green and there are two
-approvals. One of them is from the team lead, the senior person on the
+approvals. One of them is from the team lead, the most experienced person on the
 team. That's set up in GitHub itself: required checks before merging; the
 link is in the sources.
 
@@ -523,7 +523,7 @@ in [Article 0](https://hammerhall.io/en/ledger/articles/0-before-spring);
 more comes later in the series. Your new code gets 100% coverage; the
 project as a whole, 80% and 70%.
 
-And about assistants. Under the same rules, a junior may ask
+And about assistants. Under the same rules, a newcomer may ask
 a language model only to **explain** things: a failed test, someone
 else's code. It must not **write** the test for them. The reason isn't
 a formality, and it holds for any project: a test is your understanding
@@ -532,7 +532,7 @@ understanding in a review.
 
 ### Test requirements in a task
 
-In the real project, a junior's coding tasks have a "Test requirements"
+In the real project, a newcomer's coding tasks have a "Test requirements"
 section: which tests to write, what to name them, and what each one
 checks, point by point. It's not a hint, it's part of the task. It's the
 very task table from the rules: each point is a check. Without these

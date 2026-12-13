@@ -239,11 +239,11 @@ TESTING = {
     "back": "Все статьи о тестах",
     "card": "Как работать с тестами на проекте: писать их, читать красную сборку и верить зелёному тесту, только если видел его красным.",
     "title": "Тесты в Java: серия «От красного к зелёному» — Iron Ledger",
-    "desc": "Серия для джунов о тестах: зачем они, первый модульный тест на JUnit 6 "
+    "desc": "Серия для новичков о тестах: зачем они, первый модульный тест на JUnit 6 "
             "и AssertJ, красная сборка, какие случаи проверять, заглушки, база.",
     "og": "Тесты: от красного к зелёному",
     "intro": [
-        "Отдельная серия для джунов: что такое тесты и чего от тебя ждут "
+        "Отдельная серия для новичков: что такое тесты и чего от тебя ждут "
         "на проекте, как читать красную сборку, какие случаи проверять, как "
         "понять, что тест вообще что-то проверяет, как подменять соседей "
         "и проверять код вместе с настоящей базой.",
@@ -262,7 +262,7 @@ TESTING = {
                      "верят, только если видели его красным.",
             "items": [
                 {"num": "1", "slug": "1-why-tests",
-                 "desc": "Зачем тесты и чего ждут от джуна на проекте: тест против "
+                 "desc": "Зачем тесты и чего ждут от новичка на проекте: тест против "
                          "проверки глазами, JUnit и AssertJ, Maven и Surefire, "
                          "отчёт сборки, пирамида тестов."},
                 {"num": "2", "slug": "2-first-test",
@@ -526,11 +526,11 @@ EN = {
         "back": "All articles on tests",
         "card": "How to work with tests on a project: write them, read a red build, and trust a green test only if you saw it red.",
         "title": "Tests in Java: the \"From Red to Green\" series — Iron Ledger",
-        "desc": "A series for juniors on tests: why they matter, a first unit test with JUnit 6 "
+        "desc": "A series for newcomers on tests: why they matter, a first unit test with JUnit 6 "
                 "and AssertJ, a red build, which cases to test, stubs, a database.",
         "og": "Tests: from red to green",
         "intro": [
-            "A separate series for juniors: what tests are and what a project expects "
+            "A separate series for newcomers: what tests are and what a project expects "
             "of you, how to read a red build, which cases to test, how to tell whether "
             "a test checks anything at all, how to replace neighbors, and how to test "
             "code together with a real database.",
@@ -552,7 +552,7 @@ EN = {
         "items": {
             "1-why-tests": {
                 "title": "Why tests, and what the project expects from you",
-                "desc": "Why tests matter and what a project expects from a junior: a test versus "
+                "desc": "Why tests matter and what a project expects from a newcomer: a test versus "
                         "checking by eye, JUnit and AssertJ, Maven and Surefire, the test pyramid.",
             },
             "2-first-test": {

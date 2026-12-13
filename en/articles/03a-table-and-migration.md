@@ -273,7 +273,7 @@ from the file's contents: change even a single letter, and the checksum
 is different.
 
 **How it gets into the project.** Through dependencies in `pom.xml`. In
-the sandbox you add them yourself (in the real project, a mid-level
+the sandbox you add them yourself (in the real project, an experienced
 developer does, Article 0):
 
 ```xml

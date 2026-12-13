@@ -30,7 +30,7 @@ address in the application where you ask one kind of question. The
 language of questions and answers is **HTTP**: browsers speak it, and so
 does any program.
 
-In the real project, endpoints are a common junior task. Usually there's
+In the real project, endpoints are a common task for newcomers. Usually there's
 already a sample endpoint nearby, and you model the new one on it: the
 same way, with the same error format, with the same set of tests.
 
@@ -563,7 +563,7 @@ a morning on.
 💡 The list in the `if` is for this article: the endpoint only reads. For
 endpoints that accept a body, Spring has more errors of its own, such as
 invalid JSON in the request body. In the real project, the shared handler
-is written once for the whole application, usually by a mid-level
+is written once for the whole application, usually by an experienced
 developer; it knows all of Spring's errors and answers them in the same
 format as our own. In the sandbox, Spring's errors come in Spring's own
 format: that's one of the sandbox's simplifications.

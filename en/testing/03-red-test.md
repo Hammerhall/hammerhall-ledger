@@ -490,7 +490,7 @@ Martin Fowler calls such tests an infection.
 Re-running fixes nothing. The cause stays, whether it's the time zone, the
 order, or the clock, and it will go off in someone else's pull request. If
 it turned green after a re-run, you've found a flaky test. Mention it in
-the pull request or tell a senior teammate.
+the pull request or tell an experienced teammate.
 
 ---
 
@@ -600,7 +600,7 @@ the header. The promise is what survives any rework.
 
 ### Asking a language model: fine, but about what
 
-A rule of the real project, from Article 1: a junior there asks a language
+A rule of the real project, from Article 1: a newcomer there asks a language
 model only to **explain**, never to write things for them. A red test is
 exactly the kind of legitimate question it's for. Give the model the test
 code, the message, and the stack trace, and ask "what is being checked

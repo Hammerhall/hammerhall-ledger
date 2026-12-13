@@ -455,8 +455,8 @@ makes small changes to the code, runs the tests on each one, and counts
 how many mutants were killed and how many survived. Its website says it
 plainly: traditional coverage "measures only which code is executed by
 your tests", while test quality shows in the share of killed mutants. In
-the real project, adding it is a call for a mid-level developer, someone
-with experience. It's enough for you to know that this is possible, and
+the real project, adding it is a call for an experienced developer.
+It's enough for you to know that this is possible, and
 you already know how to do it by hand.
 
 ### Negative and positive controls
