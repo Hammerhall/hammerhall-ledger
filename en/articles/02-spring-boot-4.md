@@ -223,7 +223,7 @@ the response means "alive."
 All of them have the `groupId` `org.springframework.boot`, except Flyway
 for Postgres; `<parent>` fills in the versions, as in Article 0.
 
-In the real project, a mid-level developer adds dependencies (Article 0);
+In the real project, an experienced developer adds dependencies (Article 0);
 in the sandbox, you do it yourself. If a guide or an LLM suggests
 a starter, check its name against the table.
 

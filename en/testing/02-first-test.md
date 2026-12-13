@@ -417,7 +417,7 @@ case and the outcome.
 ### Tests from the task's items
 
 Remember the "Test requirements" section from Article 1? In the real
-project, a junior's coding tasks have one, and it usually starts with
+project, a newcomer's coding tasks have one, and it usually starts with
 the class name and the note "no Spring". Then come items "Test 1: …",
 "Test 2: …": each has a phrase about a behavior and what to check.
 

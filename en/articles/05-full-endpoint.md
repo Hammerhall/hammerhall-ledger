@@ -351,9 +351,9 @@ request needs two answers:
 * **are they allowed in here** is a matter of **access** (authorization):
   it's decided by the roles of whoever logged in.
 
-In the real project, login works with a cookie (Article 4). A mid-level
-developer writes it, once for all endpoints, and a junior uses it. In
-their own endpoint, the junior only says whom to let in. In the sandbox,
+In the real project, login works with a cookie (Article 4). An experienced
+developer writes it, once for all endpoints, and a newcomer uses it. In
+their own endpoint, the newcomer only says whom to let in. In the sandbox,
 login is simpler, but the questions are the same, and a single library
 will answer them.
 
