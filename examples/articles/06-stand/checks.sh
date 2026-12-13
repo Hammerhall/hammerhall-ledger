@@ -184,7 +184,13 @@ fi
 app_stop
 
 section "Обёртка Maven — как кладёт Initializr"
-if mvn -B -q -ntp -N wrapper:wrapper -Dtype=only-script >/dev/null 2>&1 && [ -x mvnw ] && [ -d .mvn ]; then
+# 🔑 Версия Maven в обёртке — закреплена, как её закрепляет и Initializr. Без -Dmaven обёртка берёт версию Maven
+#    машины, где идёт проверка, и docker build ниже качает её архив с Central: 13.12 у раннера была 3.10.2,
+#    и Central ответил на её архив 404 — образ не собрался, весь конвейер main стал красным.
+#    3.9.11 — давний выпуск ветки 3.9, его архив лежит в Central наверняка.
+WRAPPER_MAVEN=3.9.11
+if mvn -B -q -ntp -N wrapper:wrapper -Dtype=only-script -Dmaven="$WRAPPER_MAVEN" >/dev/null 2>&1 && [ -x mvnw ] && [ -d .mvn ] \
+    && grep -qF "apache-maven-$WRAPPER_MAVEN-bin.zip" .mvn/wrapper/maven-wrapper.properties; then
     pass "mvnw и .mvn/ на месте"
 else
     fail "не удалось завести mvnw"
