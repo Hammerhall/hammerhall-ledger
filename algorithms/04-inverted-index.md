@@ -513,7 +513,7 @@ long everyList = index.values().stream().mapToLong(guests -> pairCount(guests.si
 
 Учебный пример — один файл. Нужен JDK 25: проверь командой
 `java -version`, первая строка должна начинаться с `openjdk version "25`
-(или `java version "25`). С JDK из курса, 17 или 21, файл
+(или `java version "25`). Со старым JDK, 17 или 21, файл
 не запустится.
 
 Записи, меню и генератор заказов стоят вверху файла — они одинаковые
