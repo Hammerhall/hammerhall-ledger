@@ -252,7 +252,7 @@ IO.println(empty.getCount() + " " + empty.getMax() + " " + empty.getAverage());
 ### `range` и `rangeClosed`
 
 Иногда стрим нужен не по списку, а по числам подряд. Кофейня открыта
-с 8 до 22, и приложению для предзаказа нужен список часов. На курсе
+с 8 до 22, и приложению для предзаказа нужен список часов. В первых программах
 это цикл `for (int hour = 8; hour < 22; hour++)`. Стримом:
 
 ```java
@@ -460,7 +460,7 @@ Exception in thread "main" java.lang.ArithmeticException: integer overflow
 
 Учебный пример — один файл. Нужен JDK 25: проверь командой
 `java -version`, первая строка должна начинаться с `openjdk version "25`
-(или `java version "25`). С JDK из курса, 17 или 21, файл
+(или `java version "25`). Со старым JDK, 17 или 21, файл
 не запустится.
 
 Устроен файл, как в [статье 1](https://hammerhall.io/ledger/streams/1-stream-instead-of-loop):
