@@ -1632,14 +1632,43 @@ def legal_line() -> str:
     return html.escape(line, quote=False)
 
 
+# Соцсети подвала — как social.ts и SocialLinks.tsx сайта (доска 31, владелец 17.12: «Значок с подписью»,
+# «Под описанием Hammerhall»). Новая площадка — только правкой ADR-039 и договора contract/site.json.
+SOCIAL_ICONS = {
+    "telegram": "M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 "
+                "13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z",
+    "github": "M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 "
+              "1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 "
+              "0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 "
+              "1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z",
+}
+SOCIALS = [
+    ("telegram", "Telegram", "https://t.me/CovenantCode",
+     {"ru": "Канал Hammerhall в Telegram", "en": "Hammerhall channel on Telegram"}),
+    ("github", "GitHub", "https://github.com/Hammerhall",
+     {"ru": "Открытые хранилища Hammerhall", "en": "Hammerhall open repositories"}),
+]
+
+
+def social_links(lg: str) -> str:
+    """Строка значков под описанием Hammerhall: свои SVG одним цветом с текстом, ссылка — в новой вкладке."""
+    out = []
+    for key, name, href, titles in SOCIALS:
+        title = html.escape(titles.get(lg, titles["ru"]), quote=True)
+        out.append(f'<a href="{href}" target="_blank" rel="noopener" title="{title}" aria-label="{title}">'
+                   f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+                   f'<path d="{SOCIAL_ICONS[key]}"/></svg><span>{name}</span></a>')
+    return f'<div class="g-foot-soc">{"".join(out)}</div>'
+
+
 def site_footer(lg: str) -> str:
     """Подвал — как GFooter.tsx сайта (сверяет src/ledgerConcept.test.ts). У перевода — короче:
-    приложение пока русское."""
+    приложение пока русское. Значки соцсетей — у обоих."""
     if lg != DEFAULT_LANG:
         return f"""
 <footer class="g-foot">
   <div class="g-foot-cols">
-    <div><span class="g-foot-name">Hammerhall</span><span class="g-muted">A platform of Java tasks checked on the server.</span></div>
+    <div><span class="g-foot-name">Hammerhall</span><span class="g-muted">A platform of Java tasks checked on the server.</span>{social_links(lg)}</div>
     <div><span class="g-label">Read and listen</span><a href="{GM_URL}/en">Good Morning, Midgard</a><a href="{section(lg)}">Iron Ledger articles</a></div>
     <div><span class="g-label">Contact</span><a href="mailto:support@hammerhall.io">support@hammerhall.io</a></div>
   </div>
@@ -1649,7 +1678,7 @@ def site_footer(lg: str) -> str:
     return f"""
 <footer class="g-foot">
   <div class="g-foot-cols">
-    <div><span class="g-foot-name">Hammerhall</span><span class="g-muted">Платформа задач по Java с проверкой на сервере.</span></div>
+    <div><span class="g-foot-name">Hammerhall</span><span class="g-muted">Платформа задач по Java с проверкой на сервере.</span>{social_links(lg)}</div>
     <div><span class="g-label">Практика</span><a href="/paths">Пути</a><a href="/forges">Кузница</a><a href="/foundries">Литейные</a><a href="/bootcamp">Буткемп</a><a href="/mentors">Менторы</a><a href="/leaders">Таблица лидеров</a></div>
     <div><span class="g-label">Читать и слушать</span><a href="{GM_URL}">«Доброе утро, Мидгард»</a><a href="{SECTION_PATH}">Статьи Iron Ledger</a></div>
     <div><span class="g-label">Документы</span><a href="/sales">Сколько стоит</a><a href="/plans">Что даёт подписка</a><a href="/legal/privacy">Политика конфиденциальности</a><a href="/legal/offer">Лицензионное соглашение</a><a href="/legal/terms">Оферта буткемпа</a><a href="/legal/profile">Согласие на открытый профиль</a><a href="mailto:support@hammerhall.io">support@hammerhall.io</a></div>
