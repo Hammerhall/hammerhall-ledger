@@ -65,6 +65,21 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
     }
   });
 
+  it('🔴 соцсети подвала — как у сайта: новая вкладка, подсказка, свой рисунок; Instagram, Facebook и YouTube — нет', () => {
+    for (const [file, d] of docs) {
+      const soc = [...d.querySelectorAll('.g-foot-cols > div:first-child .g-foot-soc a')];
+      expect(soc.map((a) => a.getAttribute('href')), file).toEqual(['https://t.me/CovenantCode', 'https://github.com/Hammerhall']);
+      for (const a of soc) {
+        expect(a.getAttribute('target'), file).toBe('_blank');
+        expect(a.getAttribute('rel'), file).toBe('noopener');
+        expect(a.getAttribute('aria-label'), file).toBe(a.getAttribute('title'));
+        expect(a.querySelector('svg')?.getAttribute('aria-hidden'), file).toBe('true');
+      }
+      const foot = d.querySelector('.g-foot')?.innerHTML.toLowerCase() ?? '';
+      for (const banned of ['instagram', 'facebook', 'youtube']) expect(foot, file).not.toContain(banned);
+    }
+  });
+
   it('цифры кузницы в промо — те же, что на сайте', () => {
     const index = page('');
     expect(index).toContain(`Stream Forge: ${STREAM_FACTS.tasks} задач с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
