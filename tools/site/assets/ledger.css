@@ -1286,6 +1286,37 @@ th {
     color: var(--muted);
 }
 
+.g-foot-soc {                    /* соцсети — как .g-foot-soc сайта (доска 31) */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.g-foot .g-foot-soc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: max-content;
+    padding: 5px 12px;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    color: var(--strong);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.g-foot .g-foot-soc a:hover,
+.g-foot .g-foot-soc a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.g-foot-soc svg {
+    flex: none;
+    fill: currentColor;
+}
+
 .g-foot-legal {
     max-width: 1440px;
     margin: 0 auto;
