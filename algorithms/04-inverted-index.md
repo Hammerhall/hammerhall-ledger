@@ -478,6 +478,16 @@ long everyList = index.values().stream().mapToLong(guests -> pairCount(guests.si
 
 ---
 
+## Реши в кузнице
+
+Задачи на пары внутри записи и обратный индекс — в кузнице Stream Forge
+на платформе Hammerhall, на фильмах, странах мира и рейсах:
+
+* [`MovMind0005`](https://hammerhall.io/forge/stream-forge/task/MovMind0005) · по подписке;
+* [`MovMind0007`](https://hammerhall.io/forge/stream-forge/task/MovMind0007) · по подписке;
+* [`AirMind0013`](https://hammerhall.io/forge/stream-forge/task/AirMind0013) · по подписке;
+* [`WldMind0011`](https://hammerhall.io/forge/stream-forge/task/WldMind0011) · по подписке.
+
 ## Что дальше
 
 Индекс нашёл тех, у кого есть общее. Но гость, бравший всё меню, делит

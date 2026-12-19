@@ -40,9 +40,13 @@ Java Stream API от первого `filter` до своего коллекто�
 
 ## Алгоритмы на стримах
 
-Цикл «Сравнить коллекции»: множества, пары, сходство — и сколько стоит
-каждое решение, когда данных становится вдвое больше. Пример — месяц
-заказов кофейни «Наковальня». Код прогнан на JDK 25.
+Как сравнивать коллекции, считать по порядку и судить о каждом по опоре —
+и сколько стоит каждое решение, когда данных становится вдвое больше.
+Пример — месяц заказов кофейни «Наковальня». Код прогнан на JDK 25.
+
+### Сравнить коллекции
+
+Множества, пары, сходство.
 
 | № | Статья | Текст |
 |---|---|---|
@@ -52,6 +56,33 @@ Java Stream API от первого `filter` до своего коллекто�
 | 4 | [Пары внутри записи и обратный индекс](https://hammerhall.io/ledger/algorithms/4-inverted-index) | [md](algorithms/04-inverted-index.md) |
 | 5 | [Сходство множеств: коэффициент Жаккара](https://hammerhall.io/ledger/algorithms/5-jaccard) | [md](algorithms/05-jaccard.md) |
 | 6 | [Векторы: косинус, расстояние, ближайшие соседи](https://hammerhall.io/ledger/algorithms/6-vectors) | [md](algorithms/06-vectors.md) |
+
+### Порядок и соседи
+
+Сосед слева, два указателя, серии, окна и первое появление.
+
+| № | Статья | Текст |
+|---|---|---|
+| 7 | [Отсортируй и пройди: соседи, два указателя, слияние](https://hammerhall.io/ledger/algorithms/7-sort-and-scan) | [md](algorithms/07-sort-and-scan.md) |
+| 8 | [Серии и разрывы](https://hammerhall.io/ledger/algorithms/8-runs-and-gaps) | [md](algorithms/08-runs-and-gaps.md) |
+| 9 | [Окно: наивное и инкрементальное, префиксные суммы](https://hammerhall.io/ledger/algorithms/9-sliding-window) | [md](algorithms/09-sliding-window.md) |
+| 10 | [Первое появление и накопительное объединение](https://hammerhall.io/ledger/algorithms/10-first-seen) | [md](algorithms/10-first-seen.md) |
+
+### Опора и отклонение
+
+Доли и округление, среднее, медиана, ранги, разброс, концентрация и связь двух величин.
+
+| № | Статья | Текст |
+|---|---|---|
+| 11 | [Числа без сюрпризов: проценты, округление, `double`](https://hammerhall.io/ledger/algorithms/11-numbers) | [md](algorithms/11-numbers.md) |
+| 12 | [Две фазы: опора, потом оценка](https://hammerhall.io/ledger/algorithms/12-two-passes) | [md](algorithms/12-two-passes.md) |
+| 13 | [Медиана и перцентили](https://hammerhall.io/ledger/algorithms/13-median-and-percentiles) | [md](algorithms/13-median-and-percentiles.md) |
+| 14 | [Ранги и ничьи](https://hammerhall.io/ledger/algorithms/14-ranks-and-ties) | [md](algorithms/14-ranks-and-ties.md) |
+| 15 | [Top-k: сортировка или куча](https://hammerhall.io/ledger/algorithms/15-top-k) | [md](algorithms/15-top-k.md) |
+| 16 | [Разброс и z-оценка](https://hammerhall.io/ledger/algorithms/16-spread-and-z-score) | [md](algorithms/16-spread-and-z-score.md) |
+| 17 | [Концентрация: доля лидеров, HHI, Джини, энтропия](https://hammerhall.io/ledger/algorithms/17-concentration) | [md](algorithms/17-concentration.md) |
+| 18 | [Исключение по одному](https://hammerhall.io/ledger/algorithms/18-leave-one-out) | [md](algorithms/18-leave-one-out.md) |
+| 19 | [Корреляция и регрессия](https://hammerhall.io/ledger/algorithms/19-correlation) | [md](algorithms/19-correlation.md) |
 
 ---
 

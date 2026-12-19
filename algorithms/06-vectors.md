@@ -583,11 +583,22 @@ IO.println(all.subList(all.size() - 8, all.size()).stream()
 
 ---
 
+## Реши в кузнице
+
+Задачи на векторы и ближайших соседей — в кузнице Stream Forge на платформе
+Hammerhall, на фильмах, странах мира и рейсах:
+
+* [`AirMind0017`](https://hammerhall.io/forge/stream-forge/task/AirMind0017) · по подписке;
+* [`WldMind0009`](https://hammerhall.io/forge/stream-forge/task/WldMind0009) · по подписке;
+* [`MovMind0020`](https://hammerhall.io/forge/stream-forge/task/MovMind0020) · по подписке;
+* [`MovMind0021`](https://hammerhall.io/forge/stream-forge/task/MovMind0021) · по подписке.
+
 ## Что дальше
 
 Это последняя статья цикла А «Сравнить коллекции»: множества, ключи,
 пары, индекс, Жаккар — и векторы. Следующий цикл — «Порядок и соседи»:
-сортировка и сканирование, серии, окна. Он готовится.
+сортировка и сканирование, серии, окна. Он начинается
+[статьёй 7](https://hammerhall.io/ledger/algorithms/7-sort-and-scan): соседи, два указателя, слияние.
 
 ## Первоисточники
 

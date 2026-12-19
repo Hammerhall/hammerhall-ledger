@@ -465,6 +465,16 @@ IO.println("группировка: обращений к карте " + lookups
 
 ---
 
+## Реши в кузнице
+
+Задачи на множество как ключ — в кузнице Stream Forge на платформе Hammerhall,
+на фильмах, странах мира и рейсах:
+
+* [`AirMind0006`](https://hammerhall.io/forge/stream-forge/task/AirMind0006) · по подписке;
+* [`MovMind0004`](https://hammerhall.io/forge/stream-forge/task/MovMind0004) · по подписке;
+* [`MovMind0015`](https://hammerhall.io/forge/stream-forge/task/MovMind0015) · по подписке;
+* [`WldMind0007`](https://hammerhall.io/forge/stream-forge/task/WldMind0007) · по подписке.
+
 ## Что дальше
 
 Статья 3 — [пары «все со всеми»](https://hammerhall.io/ledger/algorithms/3-all-pairs): как
