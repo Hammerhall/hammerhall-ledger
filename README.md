@@ -110,7 +110,8 @@ Maven на Spring Boot 4.2, который растёт от статьи к с�
 ### Первый раз в Spring
 
 Для тех, кто Spring-приложение ещё не видел: запрос и ответ, контроллер,
-JSON, адрес и параметры, тело запроса и статусы.
+JSON, адрес и параметры, тело запроса и статусы, методы одного адреса
+и первый тест.
 
 | № | Статья | Текст | Код |
 |---|---|---|---|
@@ -119,6 +120,8 @@ JSON, адрес и параметры, тело запроса и статус�
 | 2 | [Как запись становится JSON](https://hammerhall.io/ledger/spring/2-json) | [md](spring/02-json.md) | [пример](examples/spring/02-json) |
 | 3 | [Что говорит адрес](https://hammerhall.io/ledger/spring/3-address) | [md](spring/03-address.md) | [пример](examples/spring/03-address) |
 | 4 | [Заказ с телефона](https://hammerhall.io/ledger/spring/4-order) | [md](spring/04-order.md) | [пример](examples/spring/04-order) |
+| 5 | [Один заказ — разные действия](https://hammerhall.io/ledger/spring/5-methods) | [md](spring/05-methods.md) | [пример](examples/spring/05-methods) |
+| 6 | [Проверь свой сервис тестом](https://hammerhall.io/ledger/spring/6-test) | [md](spring/06-test.md) | [пример](examples/spring/06-test) |
 
 ---
 
