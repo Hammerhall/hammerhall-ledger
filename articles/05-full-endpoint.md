@@ -96,12 +96,12 @@ public class IncidentListController {
 
     // доступ: только admin — в настройке охраны SecurityConfig (часть 3)
     @GetMapping("/game-day/incidents")
-    public PageBody<IncidentResponse> list(                             // страница ответов — часть 2
+    public PageBody<IncidentResponse> list(                                 // страница ответов — часть 2
             @RequestParam(name = "page", required = false) Integer page,    // не пришёл — null
             @RequestParam(name = "size", required = false) Integer size,
             @RequestParam(name = "open", defaultValue = "false") boolean open) {
-        PageRequest pageRequest = Pages.request(page, size);            // умолчания и 400 — там
-        return service.list(pageRequest, open);                         // остальное — служба
+        PageRequest pageRequest = Pages.request(page, size);                // умолчания и 400 — там
+        return service.list(pageRequest, open);                             // остальное — служба
     }
 }
 ```
@@ -136,14 +136,14 @@ public class IncidentListService {
 
     public PageBody<IncidentResponse> list(Pageable pageable, boolean openOnly) {   // «какая страница»
         Page<Incident> found;
-        if (openOnly) {                                                // правило журнала
+        if (openOnly) {                                                             // правило журнала
             found = repository.findByFixedAtIsNullOrderByDetectedAtDesc(pageable);
         } else {
             found = repository.findAllByOrderByDetectedAtDesc(pageable);
         }
-        Page<IncidentResponse> responses = found.map(IncidentResponse::of);   // сущность → ответ
+        Page<IncidentResponse> responses = found.map(IncidentResponse::of);         // сущность → ответ
         return new PageBody<>(responses.getContent(), pageable.getPageNumber(), pageable.getPageSize(),
-                responses.getTotalElements());                         // страница в нашей форме
+                responses.getTotalElements());                                      // страница в нашей форме
     }
 }
 ```
@@ -337,8 +337,11 @@ IDE может первым предложить `java.awt.print.Pageable` из 
 
 В рабочем проекте вход — по куке (статья 4). Пишет его опытный разработчик, один раз
 на все ручки, а новичок им пользуется. В своей ручке он только говорит,
-кого пускать. В песочнице вход попроще, но вопросы те же, и отвечать
-на них будет одна библиотека.
+кого пускать, а охрана отвечает за всех одинаково: `401`, если не вошёл,
+`403`, если вошёл, но нельзя, и `503`, если вход сейчас не проверить. Ручкам,
+которые меняют данные, нужен ещё и заголовок с токеном от подделки запроса.
+Как устроен вход по куке — отдельная большая тема. В песочнице вход
+попроще, но вопросы те же, и отвечать на них будет одна библиотека.
 
 ### Spring Security — охрана перед контроллером
 
@@ -421,15 +424,15 @@ HTTPS, шифрованного HTTP, годится только для сво�
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain security(HttpSecurity http) {             // правила охраны
-        http.authorizeHttpRequests(access -> access                         // кого куда пускать
-                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()   // тело ошибки — Boot
+    public SecurityFilterChain security(HttpSecurity http) {                 // правила охраны
+        http.authorizeHttpRequests(access -> access                          // кого куда пускать
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()  // тело ошибки — Boot
                         .requestMatchers(HttpMethod.GET, "/game-day/incidents").hasRole("admin")
                         .requestMatchers(HttpMethod.GET, "/game-day/incidents/{id}").hasRole("admin")
                         .anyRequest().denyAll())                             // остальное — никому
                 .httpBasic(Customizer.withDefaults())                        // вход: имя и пароль в запросе
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS));   // без сеанса и кук
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS));  // без сеанса и кук
         return http.build();
     }
 
@@ -551,7 +554,7 @@ class PerimeterTest {
     void everyEndpointIsDeclared() {
         List<String> found = new ArrayList<>();
         mappings.getHandlerMethods().forEach((mapping, handler) -> {
-            if (handler.getBeanType().getPackageName().startsWith("example.gameday")) {   // только наши
+            if (handler.getBeanType().getPackageName().startsWith("example.gameday")) {  // только наши
                 for (RequestMethod method : mapping.getMethodsCondition().getMethods()) {
                     for (String path : mapping.getPatternValues()) {
                         found.add(method + " " + path);                    // «GET /game-day/incidents»
@@ -734,7 +737,7 @@ class IncidentLogTest {
 
     @Test
     void addNotifiesDutyWithDetectionTime() {
-        when(incidents.save(any(Incident.class))).thenAnswer(call -> call.getArgument(0));   // что дали
+        when(incidents.save(any(Incident.class))).thenAnswer(call -> call.getArgument(0));  // что дали
         IncidentLog log = new IncidentLog(new DutyRoster("duty-1"), notifier,
                 Clock.fixed(T0, ZoneOffset.UTC), incidents);          // часы и дежурный — как в статье 1
 
@@ -779,7 +782,7 @@ class IncidentPagesIT {
     void fillJournal() {
         incidents.save(new Incident("брокер молчит", T0, "duty-1"));
         incidents.save(new Incident("лента стоит", T0.plusSeconds(120), "duty-2"));
-        Incident fixed = new Incident("письма копятся", T0.plusSeconds(240), "duty-1");   // самое новое…
+        Incident fixed = new Incident("письма копятся", T0.plusSeconds(240), "duty-1");    // самое новое…
         fixed.fix(T0.plusSeconds(600));                                                    // …но закрыто
         incidents.save(fixed);
     }
@@ -932,7 +935,7 @@ class IncidentListIT {
     void adminGetsOpenIncidentsNewestFirst() {
         Incident older = incidents.save(new Incident("брокер молчит", T0, "duty-1"));
         Incident newer = incidents.save(new Incident("лента стоит", T0.plusSeconds(120), "duty-2"));
-        Incident fixed = new Incident("письма копятся", T0.plusSeconds(240), "duty-1");   // самое новое…
+        Incident fixed = new Incident("письма копятся", T0.plusSeconds(240), "duty-1");    // самое новое…
         fixed.fix(T0.plusSeconds(600));                                                    // …но закрыто
         incidents.save(fixed);
 
@@ -1203,7 +1206,8 @@ Tomcat, вход приложен к запросу из кода. Запуск 
 
 ## Пример целиком — с импортами
 
-Пример. Запускай в песочнице `game-day` после статьи 4: всё,
+Пример. Запускай в песочнице `game-day` после статьи 4 (ручек
+статьи 4а здесь нет — их держи в своей ветке): всё,
 что в ней есть, остаётся без изменений — `GameDayApplication`,
 `GameDayProperties` с тестом, `application.yml` и `application-stand.yml`,
 миграция `V1__game_day_incident.sql`, `TestcontainersConfiguration`,
