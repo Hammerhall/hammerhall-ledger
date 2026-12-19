@@ -95,7 +95,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
       expect.stringMatching(/^Статьи21 статья · 3 серии · ≈ .* → \/ledger\/articles$/),
       expect.stringMatching(/^Тесты7 статей · ≈ .* → \/ledger\/testing$/),
       expect.stringMatching(/^Стримы10 статей · ≈ .* → \/ledger\/streams$/),
-      expect.stringMatching(/^Алгоритмы6 статей · ≈ .* → \/ledger\/algorithms$/),
+      expect.stringMatching(/^Алгоритмы19 статей · 3 серии · ≈ .* → \/ledger\/algorithms$/),
     ]);
     expect(d.querySelector('.lg-tile.on b')?.textContent).toBe('Статьи');
     const stage = d.querySelector('.lg-stage');

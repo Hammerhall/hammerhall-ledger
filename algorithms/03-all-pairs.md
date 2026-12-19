@@ -471,6 +471,16 @@ IO.println("гостей: " + spending.size() + ", разных сумм: " + su
 
 ---
 
+## Реши в кузнице
+
+Задачи на пары «все со всеми» — в кузнице Stream Forge на платформе
+Hammerhall, на фильмах, странах мира и рейсах:
+
+* [`AirMind0009`](https://hammerhall.io/forge/stream-forge/task/AirMind0009) · по подписке;
+* [`MovMind0132`](https://hammerhall.io/forge/stream-forge/task/MovMind0132) · по подписке;
+* [`MovMind0016`](https://hammerhall.io/forge/stream-forge/task/MovMind0016) · по подписке;
+* [`WldMind0010`](https://hammerhall.io/forge/stream-forge/task/WldMind0010) · по подписке.
+
 ## Что дальше
 
 [Статья 4](https://hammerhall.io/ledger/algorithms/4-inverted-index) — пары внутри записи
