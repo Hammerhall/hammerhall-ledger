@@ -378,9 +378,9 @@ List<String> noCard = orders.stream()
 ## Реши в кузнице
 
 Задачи на две коллекции — страны и их города — в кузнице Stream Forge
-на платформе Hammerhall. Первые задачи бесплатны, нужен только вход:
+на платформе Hammerhall:
 
-* [«Час пик»](https://hammerhall.io/forge/stream-forge/task/WldCode0015);
+* [`WldCode0015`](https://hammerhall.io/forge/stream-forge/task/WldCode0015) · по подписке;
 * [«Конверты в посольства»](https://hammerhall.io/forge/stream-forge/task/WldCode0026);
 * [«Жалоба губернатора»](https://hammerhall.io/forge/stream-forge/task/WldMind0020);
 * [«Спор двух городов»](https://hammerhall.io/forge/stream-forge/task/WldMind0021).

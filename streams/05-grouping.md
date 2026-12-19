@@ -427,12 +427,12 @@ groupingBy:     {false=10}
 
 Задачи на то же самое — `groupingBy`, `counting`, `toMap`, `TreeMap` —
 в кузнице Stream Forge на платформе Hammerhall, на фильмах и странах
-мира. Задачи бесплатны, нужен только вход:
+мира:
 
-* [«Ящики прокатной конторы»](https://hammerhall.io/forge/stream-forge/task/MovCode0016);
-* [«Анфилада залов»](https://hammerhall.io/forge/stream-forge/task/MovCode0021);
-* [«Летопись студии»](https://hammerhall.io/forge/stream-forge/task/MovCode0023);
-* [«Багажные бирки»](https://hammerhall.io/forge/stream-forge/task/WldCode0008).
+* [`MovCode0016`](https://hammerhall.io/forge/stream-forge/task/MovCode0016) · по подписке;
+* [`MovCode0021`](https://hammerhall.io/forge/stream-forge/task/MovCode0021) · по подписке;
+* [`MovCode0023`](https://hammerhall.io/forge/stream-forge/task/MovCode0023) · по подписке;
+* [`WldCode0008`](https://hammerhall.io/forge/stream-forge/task/WldCode0008) · по подписке.
 
 ## Что дальше
 

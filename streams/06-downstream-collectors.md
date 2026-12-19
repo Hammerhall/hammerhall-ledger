@@ -381,10 +381,10 @@ IO.println("крупные заказы дали " + bigShare + "% выручк�
 
 Задачи на то же самое — `filtering`, `flatMapping`, `averagingInt`,
 `maxBy` внутри группы — в кузнице Stream Forge на платформе Hammerhall,
-на странах мира. Задачи бесплатны, нужен только вход:
+на странах мира:
 
 * [«Региональные саммиты»](https://hammerhall.io/forge/stream-forge/task/WldCode0038);
-* [«Заметки урбаниста»](https://hammerhall.io/forge/stream-forge/task/WldCode0044);
+* [`WldCode0044`](https://hammerhall.io/forge/stream-forge/task/WldCode0044) · по подписке;
 * [«Открытки туриста»](https://hammerhall.io/forge/stream-forge/task/WldCode0053).
 
 ## Что дальше

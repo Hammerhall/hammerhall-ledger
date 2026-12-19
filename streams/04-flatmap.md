@@ -382,12 +382,11 @@ true
 ## Реши в кузнице
 
 Задачи на то же самое — `flatMap`, `distinct`, множество — в кузнице
-Stream Forge на платформе Hammerhall, на фильмах и странах мира. Первые
-задачи бесплатны, нужен только вход:
+Stream Forge на платформе Hammerhall, на фильмах и странах мира:
 
 * [«Справочник почтальона»](https://hammerhall.io/forge/stream-forge/task/WldCode0005);
-* [«Свиток дипломата»](https://hammerhall.io/forge/stream-forge/task/WldCode0014);
-* [«Пригласительные на фестиваль»](https://hammerhall.io/forge/stream-forge/task/MovCode0019);
+* [`WldCode0014`](https://hammerhall.io/forge/stream-forge/task/WldCode0014) · по подписке;
+* [`MovCode0019`](https://hammerhall.io/forge/stream-forge/task/MovCode0019) · по подписке;
 * [«Атлас для первоклассника»](https://hammerhall.io/forge/stream-forge/task/WldCode0002).
 
 ## Что дальше
