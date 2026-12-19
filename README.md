@@ -3,7 +3,7 @@
 [![Сборка и примеры статей](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
 Статьи для начинающих Java-разработчиков от Hammerhall: Stream API шаг за шагом,
-алгоритмы на стримах, дорога к Spring Boot, тесты.
+алгоритмы на стримах, Spring Web с нуля, дорога к Spring Boot, тесты.
 
 **Читать удобнее на сайте → [hammerhall.io/ledger](https://hammerhall.io/ledger)**
 
@@ -17,13 +17,20 @@
 
 # Кузни
 
-Теория к задачам кузницы Stream Forge. Пример во всех статьях —
-кофейня «Наковальня» и её заказы.
+Теория к задачам кузниц Stream Forge и Spring Web Forge. Пример во всех
+статьях — кофейня «Наковальня»: её заказы, а в «Spring по шагам» —
+её приложение.
 
-## Стримы по шагам
+## Стримы в Java
 
-Java Stream API от первого `filter` до своего коллектора. Сквозной пример —
-заказы кофейни. Код каждого примера прогнан на JDK 25.
+Java Stream API от первого `filter` до своего коллектора и сборщиков —
+шагов конвейера с памятью. Сквозной пример — заказы кофейни. Код каждого
+примера прогнан на JDK 25.
+
+### Стримы по шагам
+
+Конвейер и ленивость, `Optional`, сортировка, `flatMap`, группировки
+и коллекторы, числа, две коллекции.
 
 | № | Статья | Текст |
 |---|---|---|
@@ -37,6 +44,15 @@ Java Stream API от первого `filter` до своего коллекто�
 | 8 | [Числа: `IntStream`, суммы и переполнение](https://hammerhall.io/ledger/streams/8-number-streams) | [md](streams/08-number-streams.md) |
 | 9 | [Две коллекции: индекс вместо стрима в стриме](https://hammerhall.io/ledger/streams/9-two-collections) | [md](streams/09-two-collections.md) |
 | 10 | [Свой коллектор и когда цикл лучше](https://hammerhall.io/ledger/streams/10-own-collector) | [md](streams/10-own-collector.md) |
+
+### Gatherers: новый шаг конвейера
+
+Шаг конвейера с памятью: готовые и свои сборщики, медленный сервис,
+параллельный стрим и время в стриме.
+
+| № | Статья | Текст |
+|---|---|---|
+| 11 | [`gather`: окна, нарастающий итог и свёртка](https://hammerhall.io/ledger/streams/11-gather) | [md](streams/11-gather.md) |
 
 ## Алгоритмы на стримах
 
@@ -84,6 +100,26 @@ Java Stream API от первого `filter` до своего коллекто�
 | 18 | [Исключение по одному](https://hammerhall.io/ledger/algorithms/18-leave-one-out) | [md](algorithms/18-leave-one-out.md) |
 | 19 | [Корреляция и регрессия](https://hammerhall.io/ledger/algorithms/19-correlation) | [md](algorithms/19-correlation.md) |
 
+## Spring по шагам
+
+Веб-сервис на Spring Boot 4 с нуля — теория к задачам кузницы
+Spring Web Forge. Пример — приложение кофейни «Наковальня»: проект
+Maven на Spring Boot 4.2, который растёт от статьи к статье; его код
+собирает и проверяет каждый прогон.
+
+### Первый раз в Spring
+
+Для тех, кто Spring-приложение ещё не видел: запрос и ответ, контроллер,
+JSON, адрес и параметры, тело запроса и статусы.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| 0 | [Что происходит, когда гость открывает меню](https://hammerhall.io/ledger/spring/0-what-happens) | [md](spring/00-what-happens.md) | [пример](examples/spring/00-what-happens) |
+| 1 | [Меню по адресу](https://hammerhall.io/ledger/spring/1-menu) | [md](spring/01-menu.md) | [пример](examples/spring/01-menu) |
+| 2 | [Как запись становится JSON](https://hammerhall.io/ledger/spring/2-json) | [md](spring/02-json.md) | [пример](examples/spring/02-json) |
+| 3 | [Что говорит адрес](https://hammerhall.io/ledger/spring/3-address) | [md](spring/03-address.md) | [пример](examples/spring/03-address) |
+| 4 | [Заказ с телефона](https://hammerhall.io/ledger/spring/4-order) | [md](spring/04-order.md) | [пример](examples/spring/04-order) |
+
 ---
 
 # Буткемп / Лаборатория
@@ -108,6 +144,7 @@ Spring Boot 4, как приложение хранит данные и отве
 | 3а | [Данные, часть 1: таблица и миграция](https://hammerhall.io/ledger/articles/3a-table-and-migration) | [md](articles/03a-table-and-migration.md) | [пример](examples/articles/03a-table-and-migration) |
 | 3б | [Данные, часть 2: сущность, хранилище, транзакция](https://hammerhall.io/ledger/articles/3b-entity-and-transaction) | [md](articles/03b-entity-and-transaction.md) | [пример](examples/articles/03b-entity-and-transaction) |
 | 4 | [Первая ручка: как приложение отвечает по HTTP](https://hammerhall.io/ledger/articles/4-web) | [md](articles/04-web.md) | [пример](examples/articles/04-web) |
+| 4а | [Ручка, которая принимает: тело запроса, проверка, `201` и `409`](https://hammerhall.io/ledger/articles/4a-write-endpoint) | [md](articles/04a-write-endpoint.md) | [пример](examples/articles/04a-write-endpoint) |
 | 5 | [Ручка целиком: слои, доступ, страницы, тесты всех слоёв](https://hammerhall.io/ledger/articles/5-full-endpoint) | [md](articles/05-full-endpoint.md) | [пример](examples/articles/05-full-endpoint) |
 
 ## От Spring к системе
@@ -158,8 +195,9 @@ Spring Boot 4, как приложение хранит данные и отве
 
 ## Прочитал — закрепи
 
-К статьям о стримах и алгоритмах есть задачи в кузнице **Stream Forge**.
-Ссылки на задачи — в конце статей.
+К статьям о стримах и алгоритмах есть задачи в кузнице **Stream Forge**,
+к «Spring по шагам» — в кузнице **Spring Web Forge**. Ссылки на задачи —
+в конце статей.
 → **[Начать бесплатно на hammerhall.io](https://hammerhall.io/register)**
 
 Хочешь учиться в команде, на настоящем проекте, —

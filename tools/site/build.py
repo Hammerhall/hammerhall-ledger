@@ -2,7 +2,7 @@
 """
 Iron Ledger — сборка раздела hammerhall.io/ledger. Живёт в hammerhall-ledger, рядом с текстами (с 03.12).
 
-Тексты пишутся в Markdown — <рубрика>/<NN>-<слово>.md (articles/, testing/, streams/, algorithms/),
+Тексты пишутся в Markdown — <рубрика>/<NN>-<слово>.md (articles/, testing/, streams/, algorithms/, spring/),
 переводы — en/<рубрика>/…, — а на сайт уходят готовыми HTML-страницами: сборка кладёт их в
 tools/site/public/ (ledger/ и en/ledger/), конвейер Ledger выкладывает эту папку на сайт.
 Сайт их только показывает: React и зависимости сайта в сборке не участвуют.
@@ -21,7 +21,7 @@ Ledger; выпуск циклом, пары hreflang, переключатель
 en/ — собирается только русский. Как устроено — «Языки» в README.md рядом.
 
 🔴 С 09.10 раздел — библиотека из рубрик: «Статьи», «Тесты», «Стримы»,
-«Алгоритмы». «Истории слов» с 14.11 — в газете gm.hammerhall.io/words, из раздела
+«Алгоритмы», с 19.12 — «Spring по шагам». «Истории слов» с 14.11 — в газете gm.hammerhall.io/words, из раздела
 убраны полностью (16.11); старые адреса уводит в газету сам сайт. Адреса — /ledger/<рубрика>/<номер>-<слово>,
 по-английски; подписи на сайте — по-русски.
 
@@ -171,6 +171,8 @@ ARTICLES = {
                  "title": "Данные, часть 2: сущность, хранилище, транзакция", "desc": "Сущность и хранилище: как Java-объект становится строкой таблицы, транзакция «всё или ничего» и тест на настоящей базе."},
                 {"num": "4", "slug": "4-web",
                  "title": "Первая ручка: как приложение отвечает по HTTP", "desc": "Первая ручка: HTTP и curl, контроллер и JSON, ошибки как ответы, тест веб-слоя с заглушкой Mockito — без базы."},
+                {"num": "4а", "slug": "4a-write-endpoint",
+                 "title": "Ручка, которая принимает: тело запроса, проверка, `201` и `409`", "desc": "Ручка, которая принимает: тело в записи-запросе, проверка @Valid и 400 в общей форме, 201 и Location, 409 и срез с JSON-телом."},
                 {"num": "5", "slug": "5-full-endpoint",
                  "title": "Ручка целиком: слои, доступ, страницы, тесты всех слоёв", "desc": "Ручка целиком: слои и записи вместо сущностей, страницы списка, вход и роли на Spring Security, тесты каждого слоя."},
             ],
@@ -289,17 +291,19 @@ STREAMS = {
     "next_word": "следующая",
     "order": "по порядку",
     "back": "Все статьи о стримах",
-    "card": "Java Stream API от первого filter до своего коллектора. Теория к задачам кузницы Stream Forge.",
+    "card": "Java Stream API от первого filter до своего коллектора и сборщиков — шагов конвейера с памятью. "
+            "Теория к задачам кузницы Stream Forge.",
     "title": "Стримы в Java: Stream API по шагам — Iron Ledger",
     "desc": "Серия о Java Stream API: конвейер и ленивость, filter и map, Optional, "
-            "сортировка, flatMap, groupingBy и коллекторы. С задачами в кузнице.",
+            "сортировка, flatMap, groupingBy, коллекторы и сборщики gather. С задачами в кузнице.",
     "og": "Стримы в Java: Stream API по шагам",
     "intro": [
         "Серия о том, как работать со стримами в Java: от первого конвейера "
-        "вместо цикла до группировок и своего коллектора. Каждая статья "
-        "начинается с задачи, а пример запускается одним файлом на Java 25.",
+        "вместо цикла до группировок, своего коллектора и сборщиков — шагов "
+        "конвейера с памятью. Каждая статья начинается с задачи, а пример "
+        "запускается одним файлом на Java 25.",
         "Читай по порядку: каждая статья опирается на прошлые. После каждой — "
-        "бесплатные задачи на ту же тему в кузнице Stream Forge.",
+        "задачи на ту же тему в кузнице Stream Forge.",
     ],
     "cycles": [
         {
@@ -332,6 +336,19 @@ STREAMS = {
                  "desc": "Заказы и гости с картами лояльности: почему стрим внутри стрима тонет на больших данных и как построить индекс через toMap за один проход."},
                 {"num": "10", "slug": "10-own-collector",
                  "desc": "Collector.of: из чего состоит коллектор; peek для отладки; когда цикл честнее стрима — состояние, ранний выход, исключения, индексы."},
+            ],
+        },
+        {
+            "name": "Gatherers: новый шаг конвейера",
+            "id": "gatherers",
+            "lead": "Шаг конвейера с памятью: готовые и свои сборщики, медленный сервис, параллельный стрим и время в стриме.",
+            "example": "кофейня «Наковальня» и её заказы",
+            "blurb": "Те же заказы кофейни: окна, нарастающий итог и свёртка в самом конвейере, свой сборщик "
+                     "и шаги, которые ждут медленный сервис.",
+            "items": [
+                {"num": "11", "slug": "11-gather",
+                 "desc": "gather — шаг конвейера с памятью: окна windowFixed и windowSliding, "
+                         "нарастающий итог scan, свёртка fold и их края — на заказах кофейни."},
             ],
         },
     ],
@@ -451,10 +468,65 @@ ALGORITHMS = {
     ],
 }
 
+# Серия к кузнице Spring Web Forge (19.12): одна редакция, сразу для сайта — spring/ в Ledger.
+# Нумерация с 0, сквозная через все циклы; циклы — части плана серии (часть 1 «Первый раз в Spring» —
+# 0–6). Пример — приложение кофейни «Наковальня»: проект Maven песочницы nakovalnya на Spring Boot 4.2,
+# растёт от статьи к статье; CI собирает его из «Примера целиком» (examples/spring/). Решения кузницы
+# не раскрываются, на неё — ссылки «Реши в кузнице».
+SPRING = {
+    "key": "spring",
+    "label": "Spring по шагам",
+    "unit": "Статья",
+    "next_word": "следующая",
+    "order": "по порядку, с нуля",
+    "back": "Все статьи о Spring",
+    "card": "Веб-сервис на Spring Boot 4 с нуля: запрос и ответ, контроллер, JSON, адрес и тело запроса, статусы. "
+            "Теория к задачам кузницы Spring Web Forge.",
+    "title": "Spring по шагам: веб на Spring Boot 4 с нуля — Iron Ledger",
+    "desc": "Серия о Spring Web на Spring Boot 4: HTTP и curl, контроллер, JSON и Jackson 3, адрес "
+            "и параметры, тело запроса и статусы. С задачами в кузнице.",
+    "og": "Spring по шагам: Spring Web с нуля",
+    "intro": [
+        "Серия о том, как писать веб-сервис на Spring: от первого запроса и ответа до заказа "
+        "с телефона. Каждая статья начинается с задачи; пример — приложение кофейни «Наковальня» "
+        "на Spring Boot 4.2 — растёт от статьи к статье, и каждый шаг можно повторить у себя.",
+        "Читай по порядку, с нуля: каждая статья опирается на прошлые. После каждой — "
+        "задачи на ту же тему в кузнице Spring Web Forge.",
+    ],
+    "cycles": [
+        {
+            "name": "Первый раз в Spring",
+            "id": "first-time-in-spring",
+            "lead": "Для тех, кто Spring-приложение ещё не видел: запрос и ответ, контроллер, JSON, "
+                    "адрес и параметры, тело запроса и статусы.",
+            "example": "приложение кофейни «Наковальня»",
+            "blurb": "Марта хочет, чтобы гости видели меню и заказывали с телефона: сервис отдаёт меню, "
+                     "пишет заказ в JSON, читает адрес и принимает заказ телом запроса.",
+            "items": [
+                {"num": "0", "slug": "0-what-happens",
+                 "desc": "Запрос и ответ — это текст: метод, адрес, статус, заголовки, JSON; что делает "
+                         "Spring Boot и первый ответ песочницы на curl."},
+                {"num": "1", "slug": "1-menu",
+                 "desc": "Контроллер изнутри: @RestController и @GetMapping, кто его создаёт, почему строка "
+                         "уходит текстом, а запись и список — JSON, и при чём тут Accept."},
+                {"num": "2", "slug": "2-json",
+                 "desc": "Jackson 3 пишет JSON: вложенные записи, словари, деньги в BigDecimal и даты; имя, "
+                         "вид и скрытое поле — @JsonProperty, @JsonFormat, @JsonIgnore."},
+                {"num": "3", "slug": "3-address",
+                 "desc": "Переменная пути, общее начало адреса, параметры запроса и заголовки; что Spring "
+                         "отвечает сам, когда значения нет или оно кривое."},
+                {"num": "4", "slug": "4-order",
+                 "desc": "Заказ телом запроса POST: @RequestBody, 201 и Location, отмена — 204, 404 для "
+                         "заказа, которого нет, и что Spring отвечает на кривое тело."},
+            ],
+        },
+    ],
+}
+
 # 🧊 «Книга решений» (/ledger/decisions) — скрыта до разморозки записей
 # (IronLedger/kniga-reshenij/README.md): ни карточки, ни страниц. Появится —
 # рубрикой с unit «Запись», адреса 1-…, по порядку.
-RUBRICS = [ARTICLES, TESTING, STREAMS, ALGORITHMS]
+RUBRICS = [ARTICLES, TESTING, STREAMS, ALGORITHMS, SPRING]
 
 # ═══════════════════════════════════════════════════════════════════════
 #  Английская редакция (25.10) — ОВЕРЛЕЙ, а не второй манифест
@@ -466,7 +538,9 @@ RUBRICS = [ARTICLES, TESTING, STREAMS, ALGORITHMS]
 #  🔴 Выпуск — ЦИКЛОМ (решение владельца 24.10): "released": True у цикла.
 #  Тексты выпущенного цикла выходят вместе; нет файла хоть одного — сборка
 #  стоит. Файл из невыпущенного цикла лежит в Ledger и ждёт — на сайт
-#  не выходит, сборка об этом говорит.
+#  не выходит, сборка об этом говорит. Исключение (08.12) — "untranslated":
+#  новый текст выпущенного цикла, вышедший по-русски раньше перевода, на этом
+#  языке «скоро»; перевод лёг — строку из списка убрать.
 #
 #  Рубрика без выпущенного цикла — без своей страницы: на главной раздела
 #  её карточка без ссылки, «In the works».
@@ -498,6 +572,9 @@ EN = {
                 "lead": "What to know before Spring, why it exists at all, how Spring Boot 4 is built, how an application stores data and answers over HTTP.",
                 "example": "the example project \"Game Day\"",
                 "released": True,
+                # 08.12: 4а вышла по-русски, перевода ещё нет — в выпущенном цикле она «скоро»,
+                # остальные тексты цикла выходят как прежде. Перевод лёг — строку убрать.
+                "untranslated": ["4a-write-endpoint"],
                 "name": "From Java to Spring Boot",
                 "blurb": "The first cycle: from the basics of Java to your first application "
                          "on Spring Boot 4, with a database, endpoints, and tests.",
@@ -551,6 +628,8 @@ EN = {
                 "desc": "HTTP and curl, a controller and JSON, errors as responses, and a web layer "
                         "test with a Mockito mock, no database needed.",
             },
+            "4a-write-endpoint": {"title": "An endpoint that accepts: a request body, validation, "
+                                          "`201` and `409`"},
             "5-full-endpoint": {
                 "title": "The full endpoint: layers, access, paging, tests on every layer",
                 "desc": "Layers and records instead of entities, paged lists, sign-in and roles "
@@ -670,6 +749,14 @@ EN = {
                 "blurb": "The running example is the orders of a coffee shop: we filter, "
                          "transform, sort, group, and count.",
             },
+            "gatherers": {
+                "lead": "A pipeline step with memory: built-in and custom gatherers, a slow service, "
+                        "a parallel stream, and time in a stream.",
+                "example": "the orders of a coffee shop",
+                "name": "Gatherers: A New Pipeline Step",
+                "blurb": "The same coffee-shop orders: windows, a running total, and a fold inside "
+                         "the pipeline itself, a gatherer of your own, and steps that wait for a slow service.",
+            },
         },
         "items": {},
     },
@@ -710,6 +797,36 @@ EN = {
                 "name": "Baseline and Deviation",
                 "blurb": "Numbers without surprises, two passes, the median and percentiles, ranks, "
                          "top-k, spread, concentration, leave-one-out and correlation.",
+            },
+        },
+        "items": {},
+    },
+    # На английский рубрика не выпущена (как «Алгоритмы»): тексты — чтобы генератор знал цикл.
+    "spring": {
+        "label": "Spring, Step by Step",
+        "unit": "Article",
+        "next_word": "next",
+        "order": "in order, from zero",
+        "back": "All articles on Spring",
+        "card": "A web service on Spring Boot 4 from zero: requests, a controller, JSON, the address, "
+                "the request body. The theory behind the Spring Web Forge tasks.",
+        "title": "Spring, Step by Step: the web on Spring Boot 4 from zero — Iron Ledger",
+        "desc": "A series on Spring Web with Spring Boot 4: HTTP and curl, a controller, JSON and Jackson 3, "
+                "the address and parameters, the request body and status codes.",
+        "og": "Spring, Step by Step: a web service from zero",
+        "intro": [
+            "A series on writing a web service with Spring, from the first request and response "
+            "to an order sent from a phone.",
+        ],
+        "cycles": {
+            "first-time-in-spring": {
+                "lead": "For those who have never seen a Spring application: request and response, "
+                        "a controller, JSON, the address and parameters, the request body and status codes.",
+                "example": "the app of a coffee shop",
+                "name": "Spring for the First Time",
+                "blurb": "Marta wants guests to see the menu and order from their phones: the service "
+                         "serves the menu, writes an order as JSON, reads the address and takes an order "
+                         "in the request body.",
             },
         },
         "items": {},
@@ -793,7 +910,7 @@ T = {
         "chip_part": r"^Часть (\d+[а-я]?)\.\s*",
         "after_kick": "Прочитал — дальше",
         "after_h": "Теория — здесь, руки набивают в\u00a0Hammerhall",   # «в» не висит в конце строки (08.12)
-        "after_p": "Стримы и алгоритмы закрепляют задачами кузницы. Серии «Статьи» и «Тесты» — то, что нужно "
+        "after_p": "Стримы, алгоритмы и «Spring по шагам» закрепляют задачами кузниц. Серии «Статьи» и «Тесты» — то, что нужно "
                    "новичку до первой задачи в буткемпе и лаборатории.",
     },
     "en": {
@@ -1155,6 +1272,9 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
     🔑 Манифест не хранит имён файлов: файл берётся по адресу (4-web ↔ 04-web.md).
     Файл есть — текст вышел (it["src"]), нет — «скоро».
 
+    Исключение — "untranslated" у цикла в оверлее: новый текст вышел по-русски раньше перевода,
+    на этом языке он «скоро», а цикл не снимается с выпуска (08.12, статья 4а).
+
     🔴 Страница уже на сайте, а файла в Ledger нет — стоп, а не тихое «скоро»:
     снять вышедший текст с адреса — отдельное решение, а не опечатка в имени файла.
     «Уже на сайте» — страница в папке сборки или адрес из live (--published: в конвейере
@@ -1180,6 +1300,9 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
                 elif it["slug"] in names:
                     print(f"  {lg}/{r['key']}/{names[it['slug']]}: цикл «{c['name']}» ещё не выпущен "
                           f"на {lg} — на сайт не выйдет")
+                elif released and gated and it["slug"] in c.get("untranslated", ()):
+                    print(f"  {lg}/{r['key']}/{it['slug']}: цикл «{c['name']}» выпущен на {lg}, "
+                          f"а перевода ещё нет (\"untranslated\") — на {lg} «скоро»")
                 elif released and gated:
                     num = re.match(r"(\d+)([ab]?)", it["slug"])
                     expect = f"{int(num.group(1)):02d}{num.group(2)}{it['slug'][num.end():]}.md"
@@ -1289,7 +1412,8 @@ def localize(lg: str) -> list[dict]:
             if oc is None or "name" not in oc or ("blurb" in c and "blurb" not in oc):
                 sys.exit(f"{lg}/{r['key']}: у цикла {c['id']} в оверлее нужны name"
                          + (" и blurb" if "blurb" in c else ""))
-            lc = {"id": c["id"], "name": oc["name"], "released": bool(oc.get("released"))}
+            lc = {"id": c["id"], "name": oc["name"], "released": bool(oc.get("released")),
+                  "untranslated": list(oc.get("untranslated", ()))}
             if "blurb" in c:
                 lc["blurb"] = oc["blurb"]
             lc.update({k: oc[k] for k in ("lead", "example") if k in oc})
@@ -1546,6 +1670,7 @@ ICONS = {
     "streams": [("M3 8c3-3 6 3 9 0s6 3 9 0", "k-flow"), ("M3 13c3-3 6 3 9 0s6 3 9 0", "k-flow"),
                 ("M3 18c3-3 6 3 9 0s6 3 9 0", "k-flow")],
     "algorithms": [("M9.5 12a5 5 0 1 1 0 .01", "k-outl"), ("M14.5 12a5 5 0 1 1 0 .01", "k-outr")],
+    "spring": [("M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z", ""), ("M5 19l8.5-8.5", "k-flow")],
     "forge": [("M3 9h11l5-2v4l-5 2h-2v3h3v3H7v-3h3v-3H6C4.3 13 3 11.3 3 9z", ""),
               ("M17 2l1 2M21 3l-2 2M22 6h-2", "k-blink")],
     "foundries": [("M4 9h13l-1.6 7.2A3 3 0 0 1 12.5 19h-4a3 3 0 0 1-2.9-2.8zM17 11l4-3", ""),
@@ -1584,10 +1709,18 @@ SIDE = {
     "algorithms": ("forge", "Задачи — в Stream Forge",
                    f"Алгоритмы на стримах закрепляются задачами кузницы: {FORGE_FREE} — бесплатно.",
                    "/forges", "В Stream Forge"),
+    # У кузен Цеха весны бесплатных задач нет (ADR-047 § 5): ни цены, ни числа задач — только кузница.
+    "spring": ("forge", "Задачи — в Spring Web Forge",
+               "Прочитал статью — реши задачи на ту же тему в кузнице: проверка на сервере.",
+               "/forges", "В Spring Web Forge"),
 }
 # Рядом с «Реши в кузнице» и «Что дальше» в статье (концепт ArticleG, ArticleG2).
 ASIDE_FORGE = ("streams", f"{FORGE_TASKS} задач на стримы", f"Проверка на сервере, {FORGE_FREE} задач — бесплатно.",
                "/forges", "Решить первую")
+# Рубрика со своей кузницей — своя врезка у «Реши в кузнице»: цифры Stream Forge там были бы неправдой.
+ASIDE_FORGE_OF = {
+    "spring": ("forge", "Spring Web Forge", "Задачи на Spring Web с проверкой на сервере.", "/forges", "В кузницу"),
+}
 ASIDE_BOOT = ("bootcamp", "Буткемп и лаборатория", "Настоящий проект в команде. Лаборатория идёт сейчас.",
               "/bootcamp", "О форматах")
 
@@ -1932,7 +2065,8 @@ def article_body(ctx: dict, r: dict, a: dict, nxt: dict | None) -> tuple[str, st
         if name == t["next_h"] and nxt:
             part += f'<p class="lg-nextlink"><a href="{page(lg, r["key"], nxt["slug"])}">{t["next_link"].format(title=html.escape(plain(nxt["title"])))}</a></p>'
         if lg == DEFAULT_LANG and (name == t["forge_h"] or (name == t["next_h"] and not has_forge)):
-            part = f'<section class="lg-with-aside"><div>{part}</div>{aside(ASIDE_FORGE if name == t["forge_h"] else ASIDE_BOOT)}</section>'
+            forge = ASIDE_FORGE_OF.get(r["key"], ASIDE_FORGE)
+            part = f'<section class="lg-with-aside"><div>{part}</div>{aside(forge if name == t["forge_h"] else ASIDE_BOOT)}</section>'
         body = body[:start] + part + body[end:]
     return body, toc
 

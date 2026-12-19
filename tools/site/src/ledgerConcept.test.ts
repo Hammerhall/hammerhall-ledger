@@ -83,19 +83,38 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
   it('цифры кузницы в промо — те же, что на сайте', () => {
     const index = page('');
     expect(index).toContain(`Stream Forge: ${STREAM_FACTS.tasks} задач с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
-    expect(page('streams/')).toContain(`${STREAM_FACTS.tasks} задач на стримы`);
+    // У «Стримов» с 11-й две серии: блока справа на странице рубрики больше нет, цифры — в промо и у статей.
+    expect(page('streams/')).toContain(`Stream Forge: ${STREAM_FACTS.tasks} задач с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
     const article = page('streams/1-stream-instead-of-loop/');
+    expect(article).toContain(`${STREAM_FACTS.tasks} задач на стримы`);
     expect(article).toContain(`Проверка на сервере, ${STREAM_FACTS.free} задач — бесплатно.`);
+  });
+
+  it('«Spring по шагам»: у «Реши в кузнице» — Spring Web Forge, без цифр и цены Stream Forge; задачи — по подписке', () => {
+    const articles = [...docs].filter(([file]) => /\/ledger\/spring\/[^/]+\/index\.html$/.test(file));
+    expect(articles.length).toBeGreaterThanOrEqual(5);
+    for (const [file, d] of articles) {
+      const card = d.querySelector('.lg-with-aside .lg-card')?.textContent ?? '';
+      expect(card, file).toContain('Spring Web Forge');
+      expect(card, file).not.toMatch(/стрим|бесплатн|подписк|\d/);
+      const tasks = [...d.querySelectorAll('.lg-art a[href*="/forge/"]')];
+      expect(tasks.length, file).toBeGreaterThan(1);
+      for (const a of tasks) {
+        expect(a.getAttribute('href'), file).toMatch(/^https:\/\/hammerhall\.io\/forge\/spring-web-forge\/task\/[A-Z][a-z]{2}Code\d{4}$/);
+        expect(a.parentElement?.textContent?.replace(/\s+/g, ' '), file).toContain(`${a.textContent} · по подписке`);
+      }
+    }
   });
 
   it('главная раздела: плитки рубрик ведут на рубрики, выбрана первая; серии — сценой', () => {
     const d = parsed('');
-    expect(d.querySelector('h1')?.textContent).toBe('Четыре раздела. Читать\u00a0— бесплатно');
+    expect(d.querySelector('h1')?.textContent).toBe('Пять разделов. Читать\u00a0— бесплатно');
     expect(links(d, '.lg-tiles a')).toEqual([
-      expect.stringMatching(/^Статьи21 статья · 3 серии · ≈ .* → \/ledger\/articles$/),
+      expect.stringMatching(/^Статьи22 статьи · 3 серии · ≈ .* → \/ledger\/articles$/),
       expect.stringMatching(/^Тесты7 статей · ≈ .* → \/ledger\/testing$/),
-      expect.stringMatching(/^Стримы10 статей · ≈ .* → \/ledger\/streams$/),
+      expect.stringMatching(/^Стримы11 статей · 2 серии · ≈ .* → \/ledger\/streams$/),
       expect.stringMatching(/^Алгоритмы19 статей · 3 серии · ≈ .* → \/ledger\/algorithms$/),
+      expect.stringMatching(/^Spring по шагам5 статей · ≈ .* → \/ledger\/spring$/),
     ]);
     expect(d.querySelector('.lg-tile.on b')?.textContent).toBe('Статьи');
     const stage = d.querySelector('.lg-stage');
@@ -119,7 +138,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
 
   it('статья: путь, оглавление по разделам, «Проверь себя» флажками, соседи', () => {
     const d = parsed('articles/0-before-spring/');
-    expect(d.querySelector('.lg-where [aria-current]')?.textContent).toBe('статья 0 из 7');
+    expect(d.querySelector('.lg-where [aria-current]')?.textContent).toBe('статья 0 из 8');
     const toc = [...d.querySelectorAll('.lg-toc a')].map((a) => a.textContent);
     expect(toc.slice(0, 4)).toEqual(['Зачем начинать не со Spring', '1. Java', '2. Maven', '3. Тесты по таблице']);
     for (const a of d.querySelectorAll('.lg-toc a')) {
