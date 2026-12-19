@@ -428,11 +428,10 @@ Exception in thread "main" java.lang.ArithmeticException: integer overflow
 ## Реши в кузнице
 
 Задачи на суммы, средние и сводки — в кузнице Stream Forge
-на платформе Hammerhall, на странах и городах мира. Первые задачи
-бесплатны, нужен только вход:
+на платформе Hammerhall, на странах и городах мира:
 
-* [«Ночные огни планеты»](https://hammerhall.io/forge/stream-forge/task/WldCode0009);
-* [«Отчёт для министра»](https://hammerhall.io/forge/stream-forge/task/WldCode0021);
+* [`WldCode0009`](https://hammerhall.io/forge/stream-forge/task/WldCode0009) · по подписке;
+* [`WldCode0021`](https://hammerhall.io/forge/stream-forge/task/WldCode0021) · по подписке;
 * [«Ошибка переписчика»](https://hammerhall.io/forge/stream-forge/task/WldMind0019).
 
 ## Что дальше

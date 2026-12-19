@@ -439,8 +439,7 @@ editable.add("Егор");
 ## Реши в кузнице
 
 Задачи на то же самое — `filter`, `map`, `count`, `toList` — в кузнице
-Stream Forge на платформе Hammerhall, на фильмах и странах мира. Первые
-задачи бесплатны, нужен только вход:
+Stream Forge на платформе Hammerhall, на фильмах и странах мира:
 
 * [«Программка для зрителей»](https://hammerhall.io/forge/stream-forge/task/MovCode0001);
 * [«Новинки проката»](https://hammerhall.io/forge/stream-forge/task/MovCode0002);

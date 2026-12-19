@@ -574,13 +574,13 @@ orElseGet: Егор
 
 Задачи на то же самое — `findFirst`, `anyMatch`, `limit`, лямбды
 и ссылки на методы — в кузнице Stream Forge на платформе Hammerhall,
-на фильмах. Первые задачи бесплатны, нужен только вход:
+на фильмах:
 
 * [«Витрина видеосалона»](https://hammerhall.io/forge/stream-forge/task/MovCode0003);
 * [«Долгожданная премьера»](https://hammerhall.io/forge/stream-forge/task/MovCode0005);
 * [«Ни рыба ни мясо»](https://hammerhall.io/forge/stream-forge/task/MovCode0007);
-* [«Тематическая неделя»](https://hammerhall.io/forge/stream-forge/task/MovCode0014);
-* [«Вопрос у билетной кассы»](https://hammerhall.io/forge/stream-forge/task/MovCode0013).
+* [`MovCode0014`](https://hammerhall.io/forge/stream-forge/task/MovCode0014) · по подписке;
+* [`MovCode0013`](https://hammerhall.io/forge/stream-forge/task/MovCode0013) · по подписке.
 
 ## Что дальше
 
