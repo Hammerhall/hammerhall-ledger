@@ -434,12 +434,11 @@ List<ItemShare> shares = top3.stream()
 
 Задачи на то же самое — `entrySet`, `comparingByValue`, `max`,
 «топ-N» и правила ничьей — в кузнице Stream Forge на платформе
-Hammerhall, на фильмах и странах мира. Задачи бесплатны, нужен только
-вход:
+Hammerhall, на фильмах и странах мира:
 
 * [«Спор старых киноманов»](https://hammerhall.io/forge/stream-forge/task/MovCode0031);
-* [«Вкус публики»](https://hammerhall.io/forge/stream-forge/task/MovCode0032);
-* [«Обложка глянцевого журнала»](https://hammerhall.io/forge/stream-forge/task/WldCode0043).
+* [`MovCode0032`](https://hammerhall.io/forge/stream-forge/task/MovCode0032) · по подписке;
+* [`WldCode0043`](https://hammerhall.io/forge/stream-forge/task/WldCode0043) · по подписке.
 
 ## Что дальше
 

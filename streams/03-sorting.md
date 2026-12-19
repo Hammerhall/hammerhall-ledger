@@ -455,12 +455,11 @@ Optional[8] Optional.empty
 
 Задачи на то же самое — `sorted`, компараторы, `thenComparing`,
 `reversed`, `min` и `max` — в кузнице Stream Forge на платформе
-Hammerhall, на фильмах и странах мира. Первые задачи бесплатны, нужен
-только вход:
+Hammerhall, на фильмах и странах мира:
 
 * [«Флаги вдоль набережной»](https://hammerhall.io/forge/stream-forge/task/WldCode0003);
 * [«Пыльные коробки архива»](https://hammerhall.io/forge/stream-forge/task/MovCode0009);
-* [«Экскурсия в киномузей»](https://hammerhall.io/forge/stream-forge/task/MovCode0011);
+* [`MovCode0011`](https://hammerhall.io/forge/stream-forge/task/MovCode0011) · по подписке;
 * [«Стенд в школьном коридоре»](https://hammerhall.io/forge/stream-forge/task/WldCode0013);
 * [«Спор у глобуса»](https://hammerhall.io/forge/stream-forge/task/WldCode0006).
 
