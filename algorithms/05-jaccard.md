@@ -520,6 +520,16 @@ double weightedJaccard(Map<String, Integer> a, Map<String, Integer> b) {
 
 ---
 
+## Реши в кузнице
+
+Задачи на сходство множеств — в кузнице Stream Forge на платформе
+Hammerhall, на фильмах, странах мира и рейсах:
+
+* [`MovMind0010`](https://hammerhall.io/forge/stream-forge/task/MovMind0010) · по подписке;
+* [`AirMind0012`](https://hammerhall.io/forge/stream-forge/task/AirMind0012) · по подписке;
+* [`MovMind0017`](https://hammerhall.io/forge/stream-forge/task/MovMind0017) · по подписке;
+* [`WldMind0013`](https://hammerhall.io/forge/stream-forge/task/WldMind0013) · по подписке.
+
 ## Что дальше
 
 Жаккар видит «брал или не брал», а сколько раз — нет; взвешенный —
