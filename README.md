@@ -123,6 +123,16 @@ JSON, адрес и параметры, тело запроса и статус�
 | 5 | [Один заказ — разные действия](https://hammerhall.io/ledger/spring/5-methods) | [md](spring/05-methods.md) | [пример](examples/spring/05-methods) |
 | 6 | [Проверь свой сервис тестом](https://hammerhall.io/ledger/spring/6-test) | [md](spring/06-test.md) | [пример](examples/spring/06-test) |
 
+### Ручка всерьёз
+
+Сервисом пользуются всерьёз: приходят странные заказы, отказов становится больше. Как проверить
+тело запроса и отказать внятно — одним видом на всех адресах.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| 7 | [Плохой заказ — внятный отказ](https://hammerhall.io/ledger/spring/7-validation) | [md](spring/07-validation.md) | [пример](examples/spring/07-validation) |
+| 8 | [Ошибки одним языком](https://hammerhall.io/ledger/spring/8-errors) | [md](spring/08-errors.md) | [пример](examples/spring/08-errors) |
+
 ---
 
 # Буткемп / Лаборатория

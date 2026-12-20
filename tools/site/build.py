@@ -526,6 +526,23 @@ SPRING = {
                          "службы; статус, JSON и заголовок ответа и как читать красный тест."},
             ],
         },
+        {
+            "name": "Ручка всерьёз",
+            "id": "handle-for-real",
+            "lead": "Сервисом пользуются всерьёз: приходят странные заказы, отказов становится больше. "
+                    "Как проверить тело запроса и отказать внятно — одним видом на всех адресах.",
+            "example": "приложение кофейни «Наковальня»",
+            "blurb": "Бариста жалуется на заказы без позиций и с гостем из одних пробелов: сервис "
+                     "проверяет тело заказа, называет, что не так, и отвечает отказом одного вида.",
+            "items": [
+                {"num": "7", "slug": "7-validation",
+                 "desc": "Проверка тела заказа: @Valid и ограничения полей, вложенные записи и списки, "
+                         "400 с перечнем полей, проверка параметров метода и @Validated."},
+                {"num": "8", "slug": "8-errors",
+                 "desc": "Ошибки одним языком: @ExceptionHandler и общий обработчик, ProblemDetail "
+                         "по RFC 9457, свои поля отказа, 404, 409 и 400 одного вида."},
+            ],
+        },
     ],
 }
 
@@ -833,6 +850,14 @@ EN = {
                 "blurb": "Marta wants guests to see the menu and order from their phones: the service "
                          "serves the menu, writes an order as JSON, reads the address and takes an order "
                          "in the request body.",
+            },
+            "handle-for-real": {
+                "lead": "The service is used for real: odd orders arrive and refusals multiply. How to "
+                        "check the request body and refuse clearly, in one shape on every address.",
+                "example": "the app of a coffee shop",
+                "name": "The Handle, for Real",
+                "blurb": "The barista complains about orders with no items and guests made of spaces: the "
+                         "service checks the order body, says what is wrong and refuses in one shape.",
             },
         },
         "items": {},
