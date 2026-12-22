@@ -90,7 +90,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
     expect(article).toContain(`Проверка на сервере, ${STREAM_FACTS.free} задач — бесплатно.`);
   });
 
-  it('«Spring по шагам»: у «Реши в кузнице» — Spring Web Forge, без цифр и цены Stream Forge; задачи — по подписке', () => {
+  it('«Spring шаг за шагом»: у «Реши в кузнице» — Spring Web Forge, без цифр и цены Stream Forge; задачи — по подписке', () => {
     const articles = [...docs].filter(([file]) => /\/ledger\/spring\/[^/]+\/index\.html$/.test(file));
     expect(articles.length).toBeGreaterThanOrEqual(5);
     for (const [file, d] of articles) {
@@ -114,7 +114,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
       expect.stringMatching(/^Тесты7 статей · ≈ .* → \/ledger\/testing$/),
       expect.stringMatching(/^Стримы11 статей · 2 серии · ≈ .* → \/ledger\/streams$/),
       expect.stringMatching(/^Алгоритмы19 статей · 3 серии · ≈ .* → \/ledger\/algorithms$/),
-      expect.stringMatching(/^Spring по шагам9 статей · 2 серии · ≈ .* → \/ledger\/spring$/),
+      expect.stringMatching(/^Spring шаг за шагом9 статей · 2 серии · ≈ .* → \/ledger\/spring$/),
     ]);
     expect(d.querySelector('.lg-tile.on b')?.textContent).toBe('Статьи');
     const stage = d.querySelector('.lg-stage');
