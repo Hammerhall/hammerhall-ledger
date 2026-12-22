@@ -1,6 +1,6 @@
 # Как запись становится JSON
 
-> «Первый раз в Spring» · статья 2 · читать минут 15
+> «Сервис отвечает» · статья 2 · читать минут 15
 >
 > **Для кого.** Ты прочитал [статьи 0](https://hammerhall.io/ledger/spring/0-what-happens)
 > и [1](https://hammerhall.io/ledger/spring/1-menu): у тебя есть песочница
