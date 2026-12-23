@@ -50,6 +50,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 
 import tries
+from icons import ICONS
 
 HERE = Path(__file__).resolve().parent
 SITE = "https://hammerhall.io"
@@ -1693,30 +1694,12 @@ def breadcrumbs_ld(trail: list[tuple[str, str]]) -> dict:
 # ───────────────────────────────────────────────────────────────────────
 FORGE_TASKS, FORGE_FREE = 638, 35
 
-# Значки концепта (pics.py, те же, что у дверей газеты и сайта): штрихи 24×24.
-ICONS = {
-    "articles": [("M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5", ""), ("M8 7h7", "k-blink"),
-                 ("M8 10h7", "k-blink2"), ("M8 13h4", "k-blink")],
-    "testing": [("M5 4h14v16H5z", ""), ("M8 12l3 3 5-6", "k-flow")],
-    "streams": [("M3 8c3-3 6 3 9 0s6 3 9 0", "k-flow"), ("M3 13c3-3 6 3 9 0s6 3 9 0", "k-flow"),
-                ("M3 18c3-3 6 3 9 0s6 3 9 0", "k-flow")],
-    "algorithms": [("M9.5 12a5 5 0 1 1 0 .01", "k-outl"), ("M14.5 12a5 5 0 1 1 0 .01", "k-outr")],
-    "spring": [("M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z", ""), ("M5 19l8.5-8.5", "k-flow")],
-    "forge": [("M3 9h11l5-2v4l-5 2h-2v3h3v3H7v-3h3v-3H6C4.3 13 3 11.3 3 9z", ""),
-              ("M17 2l1 2M21 3l-2 2M22 6h-2", "k-blink")],
-    "foundries": [("M4 9h13l-1.6 7.2A3 3 0 0 1 12.5 19h-4a3 3 0 0 1-2.9-2.8zM17 11l4-3", ""),
-                  ("M9 6c0-1 1-1.5 1-2.5M12.5 6c0-1 1-1.5 1-2.5", "k-rise")],
-    "bootcamp": [("M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6", ""),
-                 ("M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM15 14.1c.3 0 .7-.1 1-.1 3.3 0 6 2.7 6 6", "k-bob")],
-    "mentors": [("M4 5h16v10H9l-5 4z", ""), ("M8 9h8", "k-blink"), ("M8 12h5", "k-blink2")],
-    "key": [("M8 6 3 12l5 6", "k-outl"), ("M16 6l5 6-5 6", "k-outr"), ("M13.5 5l-3 14", "k-blink")],
-}
-
-
-def icon(key: str, size: int = 28) -> str:
-    paths = "".join(f'<path{f" class={chr(34)}{c}{chr(34)}" if c else ""} d="{d}"/>' for d, c in ICONS[key])
-    return (f'<svg class="lg-ic" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true">'
-            f'{paths}</svg>')
+def icon(key: str, size: int = 44) -> str:
+    """Живой значок плашкой — одним видом с сайтом (владелец 23.12). Рисунки — icons.py, движение — assets/icons.css.
+    Плашка — украшение: имя рядом, поэтому вслух она молчит."""
+    color, svg = ICONS[key]
+    return (f'<span class="lg-acc" style="--c:{color};width:{size}px" aria-hidden="true">'
+            f'<svg class="lg-ic" viewBox="0 0 64 64">{svg}</svg></span>')
 
 
 # Промо Hammerhall — только по-русски: приложение пока русское (как «Попробовать руками» раньше).
@@ -1843,13 +1826,13 @@ def side_block(ctx: dict, r: dict) -> str:
     promo = ""
     if lg == DEFAULT_LANG and r["key"] in SIDE:
         ic, title, text, href, cta = SIDE[r["key"]]
-        promo = (f'<span class="lg-grow"></span><span class="lg-acc">{icon(ic, 34)}</span><b>{html.escape(title)}</b>'
+        promo = (f'<span class="lg-grow"></span>{icon(ic, 52)}<b>{html.escape(title)}</b>'
                  f'<span>{html.escape(text)}</span><a class="lg-btn" href="{href}">{html.escape(cta)} →</a>')
     return f'<aside class="lg-side hov">{head}{promo}</aside>'
 
 
 def promo_cards() -> str:
-    return "".join(f'<a class="lg-promo hov" href="{href}"><span class="lg-acc">{icon(ic, 34)}</span><b>{html.escape(name)}</b>'
+    return "".join(f'<a class="lg-promo hov" href="{href}">{icon(ic, 52)}<b>{html.escape(name)}</b>'
                    f'<span>{html.escape(text)}</span><span class="go">{cta} →</span></a>'
                    for ic, name, text, href, cta in PROMOS)
 
@@ -1938,14 +1921,14 @@ def library_page(ctx: dict, rubrics: list[dict], active: dict | None) -> str:
     tiles = []
     for r in rubrics:
         if not has_page(r):
-            tiles.append(f'<span class="lg-tile off"><span class="lg-acc">{icon(r["key"])}</span>'
+            tiles.append(f'<span class="lg-tile off">{icon(r["key"])}'
                          f'<b>{html.escape(r["label"])}</b><span class="m">{t["planned"]}</span></span>')
             continue
         # Выбранный раздел — рамкой; на странице рубрики её плитка ещё и «текущая страница».
         cls = "lg-tile on" if r is cur else "lg-tile"
         here = ' aria-current="page"' if r is cur and active is not None else ""
         tiles.append(f'<a class="{cls} hov" href="{page(lg, r["key"])}"{here}>'
-                     f'<span class="lg-acc">{icon(r["key"])}</span><b>{html.escape(r["label"])}</b>'
+                     f'{icon(r["key"])}<b>{html.escape(r["label"])}</b>'
                      f'<span class="m">{rubric_meta(lg, r)}</span></a>')
     n = len(cur["cycles"])
     stage = "".join(series_card(ctx, cur, k) for k in range(n))
@@ -1979,7 +1962,7 @@ def library_page(ctx: dict, rubrics: list[dict], active: dict | None) -> str:
   </section>
   <nav class="lg-tiles" aria-label="{t['tiles_aria']}">{''.join(tiles)}</nav>
   <div class="lg-shead hov">
-    <span class="lg-acc">{icon(cur['key'], 46)}</span>
+    {icon(cur['key'], 64)}
     <{h_sec} class="lg-sh">{html.escape(cur['label'])} <span class="m">· {rubric_meta(lg, cur, reading=True)}</span></{h_sec}>
     <p>{html.escape(cur['card'])}</p>
   </div>
@@ -2043,7 +2026,7 @@ def callouts(lg: str, body: str) -> str:
         before, after = m.group(1).strip(), m.group(2).strip()
         after = re.sub(r"^(?:Это\s+)?главн(?:ая|ое)(?:\s+мысль)?:\s*", "", after, flags=re.I)
         after = re.sub(r"^(<strong>)?(\w)", lambda x: (x.group(1) or "") + x.group(2).upper(), after)
-        box = (f'<div class="lg-key hov"><span class="lg-acc">{icon("key", 26)}</span>'
+        box = (f'<div class="lg-key hov">{icon("key", 40)}'
                f'<div><span class="lg-lab">{T[lg]["key_label"]}</span><p>{after}</p></div></div>')
         return (f"<p>{before}</p>" if before else "") + box
     return re.sub(r"<p>((?:(?!</p>).)*?)🔑\s*(.*?)</p>", key, body, flags=re.S)
@@ -2058,7 +2041,7 @@ def sections_of(body: str) -> list[tuple[int, int, str, str]]:
 
 def aside(item: tuple) -> str:
     ic, title, text, href, cta = item
-    return (f'<aside class="lg-card hov"><span class="lg-acc">{icon(ic, 32)}</span><b>{html.escape(title)}</b>'
+    return (f'<aside class="lg-card hov">{icon(ic, 52)}<b>{html.escape(title)}</b>'
             f'<span>{html.escape(text)}</span><a class="lg-btn" href="{href}">{html.escape(cta)}</a></aside>')
 
 
@@ -2351,9 +2334,10 @@ def main() -> None:
         pub[lg] = rels
 
     css = (HERE / "assets" / "ledger.css").read_text(encoding="utf-8")
-    for mark in ("/* @tokens */", "/* @fonts */", "/* @header */"):
+    for mark in ("/* @tokens */", "/* @fonts */", "/* @header */", "/* @icons */"):
         if css.count(mark) != 1:
             sys.exit(f"в assets/ledger.css нет ровно одной метки {mark}")
+    css = css.replace("/* @icons */", (HERE / "assets" / "icons.css").read_text(encoding="utf-8").strip())
     css = css.replace("/* @tokens */", contract_tokens())
     css = css.replace("/* @fonts */", header_fonts(out))
     css = css.replace("/* @header */", contract_header())
