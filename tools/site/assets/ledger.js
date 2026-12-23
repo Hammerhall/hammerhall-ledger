@@ -574,6 +574,62 @@
         });
     }
 
+    /*
+     * Дочитанная статья: день и задачи, на которые она ссылается, остаются в этом
+     * браузере — сайт на том же адресе читает их сам. Дочитана — виден конец текста,
+     * и страница открыта хотя бы сорок секунд. Прошлый день стирается новым.
+     */
+    var READ_KEY = 'hammerhall-read';
+    var READ_MS = 40000;
+    var READ_MOST = 30;
+
+    function readTasks(article) {
+        var found = [];
+        Array.prototype.forEach.call(article.querySelectorAll('a[href*="/task/"]'), function (link) {
+            var m = /\/forge\/([a-z0-9-]+)\/task\/([A-Za-z0-9]+)/.exec(link.getAttribute('href'));
+            if (m && found.indexOf(m[1] + '/' + m[2]) < 0) {
+                found.push(m[1] + '/' + m[2]);
+            }
+        });
+        return found;
+    }
+
+    function saveRead(tasks) {
+        var now = new Date();
+        var day = [now.getFullYear(), ('0' + (now.getMonth() + 1)).slice(-2), ('0' + now.getDate()).slice(-2)].join('-');
+        var kept = null;
+        try {
+            kept = JSON.parse(localStorage.getItem(READ_KEY) || 'null');
+        } catch (e) {
+            // Записано не то — начнём заново.
+        }
+        try {
+            var old = kept && kept.day === day && Array.isArray(kept.tasks) ? kept.tasks : [];
+            var all = tasks.concat(old.filter(function (one) { return tasks.indexOf(one) < 0; }));
+            localStorage.setItem(READ_KEY, JSON.stringify({ day: day, tasks: all.slice(0, READ_MOST) }));
+        } catch (e) {
+            // Хранилища нет — не беда: статья прочитана и так.
+        }
+    }
+
+    function wireRead() {
+        var article = document.querySelector('.lg-art');
+        var tasks = article ? readTasks(article) : [];
+        var end = article ? article.lastElementChild : null;
+        if (!tasks.length || !end || !window.IntersectionObserver) {
+            return;
+        }
+        var from = Date.now();
+        var watch = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) {
+                return;
+            }
+            watch.disconnect();
+            setTimeout(function () { saveRead(tasks); }, Math.max(0, READ_MS - (Date.now() - from)));
+        });
+        watch.observe(end);
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         wireTheme();
         wireCopy();
@@ -584,5 +640,6 @@
         wireStage();
         wireCheck();
         wireTry();
+        wireRead();
     });
 })();
