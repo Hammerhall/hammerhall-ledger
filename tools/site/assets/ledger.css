@@ -252,24 +252,6 @@ a {
     font-size: var(--g-fs-lead);
 }
 
-.lg-acc {
-    display: grid;
-    color: var(--accent);
-}
-
-.lg-ic {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    overflow: visible;
-}
-
-.lg-ic * {
-    transform-box: view-box;
-}
-
 .lg-btn,
 .lg-btn2 {
     display: inline-flex;
@@ -307,24 +289,8 @@ a {
     color: var(--strong);
 }
 
-/* Живые значки — как на сайте: двигаются, пока на плитку наведена мышь. */
-@keyframes iFlow { to { stroke-dashoffset: -14; } }
-@keyframes iBlink { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
-@keyframes iOutL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
-@keyframes iOutR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
-@keyframes iRise { 0% { transform: translateY(2px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-3px); opacity: 0; } }
-@keyframes iBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-.hov:hover .k-flow { stroke-dasharray: 4 3; animation: iFlow 1s linear infinite; }
-.hov:hover .k-blink { animation: iBlink 1.2s steps(2, end) infinite; }
-.hov:hover .k-blink2 { animation: iBlink 1.2s steps(2, end) .6s infinite; }
-.hov:hover .k-outl { animation: iOutL 1.4s ease-in-out infinite; }
-.hov:hover .k-outr { animation: iOutR 1.4s ease-in-out infinite; }
-.hov:hover .k-rise { animation: iRise 1.8s ease-out infinite; }
-.hov:hover .k-bob { animation: iBob 1.8s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-    .lg-ic * { animation: none !important; }
-}
+/* Живые значки: плашка и движение — assets/icons.css. */
+/* @icons */
 
 /* ── Главная раздела и рубрика (LedgerG) ───────────────────────────── */
 
@@ -371,10 +337,6 @@ a {
     transition: border-color .25s, background-color .25s;
 }
 
-.lg-tile .lg-acc {
-    color: var(--muted);
-}
-
 .lg-tile b {
     font: 700 20px/1.15 var(--g-serif);
     color: var(--strong);
@@ -394,10 +356,6 @@ a.lg-tile:hover {
     padding: 15px 13px;
     border: 2px solid var(--accent);
     background: var(--panel);
-}
-
-.lg-tile.on .lg-acc {
-    color: var(--accent);
 }
 
 .lg-tile.off {
@@ -934,8 +892,8 @@ h3:hover .anchor,
 
 .lg-key {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 14px;
     padding: 18px 20px;
     border: 3px double var(--rule);
 }

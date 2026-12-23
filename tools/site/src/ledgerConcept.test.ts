@@ -1,5 +1,6 @@
 import { beforeAll, describe, it, expect } from 'vitest';
 import site from '../contract/site.json';
+import ledgerCss from '../public/ledger/ledger.css?raw';
 
 const STREAM_FACTS = site.streamFacts;
 
@@ -127,6 +128,27 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
     }
     // Публично — без имён сервисов лаборатории.
     expect(page('')).not.toMatch(/Gateway|Storage/);
+  });
+
+  it('живые значки — плашками, как на сайте: у каждой свой цвет и рисунок, вслух молчат; прежних линий 24×24 нет', () => {
+    const d = parsed('');
+    expect(d.querySelectorAll('.lg-tile > .lg-acc').length).toBe(d.querySelectorAll('.lg-tile').length);
+    expect(d.querySelectorAll('.lg-promo > .lg-acc').length).toBe(d.querySelectorAll('.lg-promo').length);
+    expect(d.querySelectorAll('.lg-shead > .lg-acc').length).toBe(1);
+    for (const [file, page] of docs) {
+      for (const plate of page.querySelectorAll('.lg-acc')) {
+        expect(plate.getAttribute('style'), file).toMatch(/^--c:#[0-9A-F]{6};width:\d+px$/i);
+        expect(plate.getAttribute('aria-hidden'), file).toBe('true');
+        const svg = plate.querySelector(':scope > svg.lg-ic');
+        expect(svg?.getAttribute('viewBox'), file).toBe('0 0 64 64');
+        expect(svg?.children.length, file).toBeGreaterThan(0);
+        // Каждый класс рисунка есть в стилях: опечатка молча оставила бы чёрную заливку или мёртвую деталь.
+        for (const name of new Set([...svg!.querySelectorAll('[class]')].flatMap((e) => [...e.classList]))) {
+          expect(ledgerCss, `${file}: ${name}`).toContain(`.${name}`);
+        }
+      }
+    }
+    expect(ledgerCss).not.toMatch(/\.k-(flow|blink|outl)/);
   });
 
   it('рубрика — та же страница со своим разделом; из одной серии — с блоком справа', () => {
