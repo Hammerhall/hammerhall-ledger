@@ -134,12 +134,13 @@ answers `cannot find symbol`. It does find the `org.junit` package:
 JUnit 6 lives inside it, in `org.junit.jupiter`. But there's no `Test`
 class there.
 
-It's worse if JUnit 4 sneaks into the project along with someone else's
-library. Then the test compiles, but the build most likely won't run it,
-while the IDE might. "Green only in the IDE" again, as in Article 1.
-JUnit 3 and 4 tests are run by a separate JUnit engine for old tests,
-Vintage, and the sandbox doesn't have it. The check is the same: you
-added a test, and the number of tests in the report grew by exactly
+But JUnit 4 can sneak into the project along with someone else's
+library. Then the test compiles, and whether the build runs it depends
+on Surefire. Old tests are run by a separate JUnit engine, Vintage.
+Surefire 3.6, which comes with Boot 4.2, adds it by itself. Surefire 3.5
+in an older project silently skips such a test, while the IDE runs it:
+"green only in the IDE" again, as in Article 1. The check is the same:
+you added a test, and the number of tests in the report grew by exactly
 that much.
 
 ### The DEADLINE constant
@@ -558,12 +559,12 @@ own line in them.
 
 ## Sources
 
-* [JUnit 6: Test Classes and Methods](https://docs.junit.org/6.0.3/writing-tests/test-classes-and-methods.html):
+* [JUnit 6: Test Classes and Methods](https://docs.junit.org/6.1.3/writing-tests/test-classes-and-methods.html):
   what JUnit considers a test class and a test method, and why `public`
   isn't needed.
-* [JUnit 6: Display Names](https://docs.junit.org/6.0.3/writing-tests/display-names.html):
+* [JUnit 6: Display Names](https://docs.junit.org/6.1.3/writing-tests/display-names.html):
   `@DisplayName` and what you can put in it.
-* [JUnit 6: Migrating from JUnit 4](https://docs.junit.org/6.0.3/migrating-from-junit4.html):
+* [JUnit 6: Migrating from JUnit 4](https://docs.junit.org/6.1.3/migrating-from-junit4.html):
   how JUnit 4 from online examples differs.
 * [AssertJ: documentation](https://assertj.github.io/doc/): the Quick
   start section, with `import static` and the first checks.

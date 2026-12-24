@@ -338,7 +338,7 @@ fi
 unchecked=0
 section "Первоисточники открываются"
 for link in https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html \
-    https://docs.hibernate.org/orm/7.0/userguide/html_single/ \
+    https://docs.hibernate.org/orm/7.4/userguide/html_single/ \
     https://docs.spring.io/spring-boot/api/java/org/springframework/boot/autoconfigure/condition/ConditionalOnProperty.html \
     'https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#round(double)'; do
     status=$(curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$link" 2>/dev/null); code=$?

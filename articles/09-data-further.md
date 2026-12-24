@@ -681,7 +681,7 @@ ALTER TABLE game_day.incident
 
 ## Первоисточники
 
-* [Hibernate ORM 7: User Guide](https://docs.hibernate.org/orm/7.0/userguide/html_single/) —
+* [Hibernate ORM 7: User Guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/) —
   разделы Enums, AttributeConverters и JSON mapping: `@Enumerated`,
   преобразователи, `@JdbcTypeCode(SqlTypes.JSON)`;
 * [Spring Data JPA: Repository query keywords](https://docs.spring.io/spring-data/jpa/reference/repositories/query-keywords-reference.html) —

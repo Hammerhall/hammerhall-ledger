@@ -726,7 +726,7 @@ Expected size: 3 but was: 0 in:
   прокси и почему вызов изнутри класса идёт мимо транзакции;
 * [Spring Framework: Rolling Back a Declarative Transaction](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html) —
   на каких исключениях откат, а на каких фиксация;
-* [Introduction to Hibernate 7](https://github.com/hibernate/hibernate-orm/tree/7.4.1/documentation/src/main/asciidoc/introduction) —
+* [Introduction to Hibernate 7](https://github.com/hibernate/hibernate-orm/tree/7.4.18/documentation/src/main/asciidoc/introduction) —
   требования к сущности: конструктор без аргументов, не `final`,
   способы создать ключ;
 * [Spring Boot: Testing Spring Boot Applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html) —

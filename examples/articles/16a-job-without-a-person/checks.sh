@@ -385,7 +385,7 @@ fi
 
 unchecked=0
 section "Первоисточники открываются"
-for link in https://docs.spring.io/spring-boot/4.0/reference/io/rest-client.html \
+for link in https://docs.spring.io/spring-boot/4.2/reference/io/rest-client.html \
     https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/client/RestClient.html \
     https://www.rfc-editor.org/rfc/rfc6750 \
     https://wiremock.org/docs/request-matching/ \

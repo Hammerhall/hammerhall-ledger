@@ -194,7 +194,7 @@ section "Ссылки статьи открываются"
 # Ссылки на hammerhall.io — английские адреса, как в статье. Пока английской страницы нет, на сайте открывается
 # русская — тогда проверяется она.
 http_status() { curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$1" 2>/dev/null; }
-for link in https://docs.junit.org/6.0.3/writing-tests/annotations.html \
+for link in https://docs.junit.org/6.1.3/writing-tests/annotations.html \
     https://assertj.github.io/doc/ \
     https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html \
     https://martinfowler.com/bliki/TestPyramid.html \

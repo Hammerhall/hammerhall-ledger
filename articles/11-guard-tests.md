@@ -597,9 +597,9 @@ void findsPlantedViolator(@TempDir Path dir) throws IOException {
   что такое ресурс и когда его закрывают;
 * [Java SE 25: Pattern](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html) —
   `\b`, `\s`, нежадные повторы, удвоенные `\` в строках Java;
-* [JUnit 6: Parameterized Classes and Tests](https://docs.junit.org/6.0.3/writing-tests/parameterized-classes-and-tests.html) —
+* [JUnit 6: Parameterized Classes and Tests](https://docs.junit.org/6.1.3/writing-tests/parameterized-classes-and-tests.html) —
   `@MethodSource`, `Named`, подписи запусков;
-* [JUnit 6: Built-in Extensions](https://docs.junit.org/6.0.3/writing-tests/built-in-extensions.html) —
+* [JUnit 6: Built-in Extensions](https://docs.junit.org/6.1.3/writing-tests/built-in-extensions.html) —
   `@TempDir`: когда папку создают и удаляют.
 
 ---

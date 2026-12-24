@@ -228,7 +228,7 @@ the important part:
 <parent>                                      <!-- "parent": where versions come from -->
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.0</version>
+    <version>4.2.1</version>
 </parent>
 
 <groupId>example</groupId>                   <!-- who owns the project -->
@@ -594,7 +594,7 @@ other, wire them up by hand, and see what work Spring takes over.
   authors of Java designed them;
 * [Maven: Introduction to the Build Lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html):
   build phases;
-* [JUnit: Parameterized Classes and Tests](https://docs.junit.org/6.0.3/writing-tests/parameterized-classes-and-tests.html):
+* [JUnit: Parameterized Classes and Tests](https://docs.junit.org/6.1.3/writing-tests/parameterized-classes-and-tests.html):
   `@CsvSource`, `@ValueSource`, and the other data sources;
 * [AssertJ](https://assertj.github.io/doc/): every assertion there is;
 * [JaCoCo: Coverage Counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html):

@@ -365,7 +365,7 @@ section "Ссылки статьи открываются"
 # Ссылки на hammerhall.io — английские адреса, как в статье. Пока английской страницы нет, на сайте открывается
 # русская — тогда проверяется она.
 http_status() { curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$1" 2>/dev/null; }
-for link in https://docs.junit.org/6.0.3/writing-tests/parameterized-classes-and-tests.html \
+for link in https://docs.junit.org/6.1.3/writing-tests/parameterized-classes-and-tests.html \
     https://assertj.github.io/doc/ \
     "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" \
     https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html \

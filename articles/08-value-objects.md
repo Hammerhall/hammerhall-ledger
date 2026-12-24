@@ -617,7 +617,7 @@ void readsExitCode(int exitCode, AttackOutcome expected) {
   `strip`, `trim` и примечание к `toLowerCase()` про турецкую локаль;
 * [JEP 361: Switch Expressions](https://openjdk.org/jeps/361) —
   `switch` со стрелками и почему нужен `default`;
-* [JUnit: Parameterized Classes and Tests](https://docs.junit.org/6.0.3/writing-tests/parameterized-classes-and-tests.html) —
+* [JUnit: Parameterized Classes and Tests](https://docs.junit.org/6.1.3/writing-tests/parameterized-classes-and-tests.html) —
   как строка из таблицы превращается в число и в константу перечисления.
 
 ---

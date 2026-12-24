@@ -624,9 +624,9 @@ Surefire запускает в отдельной программе Java, по�
 
 ## Первоисточники
 
-* [JUnit 6 — Disabling Tests](https://docs.junit.org/6.0.3/writing-tests/disabling-tests.html) —
+* [JUnit 6 — Disabling Tests](https://docs.junit.org/6.1.3/writing-tests/disabling-tests.html) —
   `@Disabled`; документация советует указывать причину.
-* [JUnit 6 — Stack Trace Pruning](https://docs.junit.org/6.0.3/running-tests/stack-trace-pruning.html) —
+* [JUnit 6 — Stack Trace Pruning](https://docs.junit.org/6.1.3/running-tests/stack-trace-pruning.html) —
   почему в стеке так мало строк самого JUnit.
 * [Maven Surefire Plugin](https://maven.apache.org/surefire/maven-surefire-plugin/) —
   отчёты `*.txt` и `*.xml` в `target/surefire-reports`.

@@ -681,7 +681,7 @@ expected: "Bearer test-service-key"
 
 ## Первоисточники
 
-* [Spring Boot 4.0: Calling REST Services](https://docs.spring.io/spring-boot/4.0/reference/io/rest-client.html) —
+* [Spring Boot 4.2: Calling REST Services](https://docs.spring.io/spring-boot/4.2/reference/io/rest-client.html) —
   строитель `RestClient.Builder` от Boot: `prototype` и почему строитель
   хранит состояние;
 * [Spring Framework: RestClient](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/client/RestClient.html) —

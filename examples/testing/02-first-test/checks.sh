@@ -9,7 +9,7 @@
 # каждый тест хоть раз красный на своей поломке (таблица части 4 и isBefore из статьи 1), сутки в 23 часа
 # не видит никто; FULL = 10 роняет тесты с числом, а тест с DeadlineScore.FULL зелёный; import org.junit.Test
 # и assertThat из Hamcrest не компилируются; русское имя Maven по умолчанию не показывает, а с настройкой
-# Surefire оно в отчёте; JUnit 4 без Vintage сборка не запускает («скорее всего» — смотрим); ссылки открываются.
+# Surefire оно в отчёте; JUnit 4 без Vintage в pom Surefire 3.6 запускает сам; ссылки открываются.
 
 PKG=example.testy.score
 CLS=$PKG.DeadlineScoreTest
@@ -281,19 +281,19 @@ if expect_changed "$v/pom.xml" pom.xml "в pom.xml junit:junit:4.13.2, без Vi
     out=$(cd "$v" && mvn -B -ntp test 2>&1); code=$?
     expect_ok "$code" "mvn test: тест JUnit 4 компилируется"
     if grep -qs '<testcase name="onDeadline' "$v/target/surefire-reports/TEST-$PKG.OldStyleTest.xml"; then
-        note "Surefire запустил тест JUnit 4 без Vintage в pom — «скорее всего, не запустит» в части 1 поправить"
+        pass "OldStyleTest запущен: Vintage добавил сам Surefire"
     else
-        pass "OldStyleTest не запущен: сборка его не видит"
-        expect_line "$out" "[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0" "Tests run: 5 — тестов не прибавилось"
+        fail "OldStyleTest не запущен, а статья говорит, что Surefire 3.6 запустит его сам"
     fi
+    expect_line "$out" "[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0" "Tests run: 6 — было 5, прибавился один"
     show "$(summary_lines "$out")"
 fi
 
 unchecked=0
 section "Ссылки статьи открываются"
-for link in https://docs.junit.org/6.0.3/writing-tests/test-classes-and-methods.html \
-    https://docs.junit.org/6.0.3/writing-tests/display-names.html \
-    https://docs.junit.org/6.0.3/migrating-from-junit4.html \
+for link in https://docs.junit.org/6.1.3/writing-tests/test-classes-and-methods.html \
+    https://docs.junit.org/6.1.3/writing-tests/display-names.html \
+    https://docs.junit.org/6.1.3/migrating-from-junit4.html \
     https://assertj.github.io/doc/ \
     https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html \
     https://hammerhall.io/ledger/testing/1-why-tests \

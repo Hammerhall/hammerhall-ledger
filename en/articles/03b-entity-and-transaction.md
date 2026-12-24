@@ -752,7 +752,7 @@ or, if there's no such incident, a clear error.
   proxies, and why a call from inside the class bypasses the transaction;
 * [Spring Framework: Rolling Back a Declarative Transaction](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html):
   which exceptions cause a rollback and which a commit;
-* [Introduction to Hibernate 7](https://github.com/hibernate/hibernate-orm/tree/7.4.1/documentation/src/main/asciidoc/introduction):
+* [Introduction to Hibernate 7](https://github.com/hibernate/hibernate-orm/tree/7.4.18/documentation/src/main/asciidoc/introduction):
   the requirements for an entity (a no-argument constructor, not `final`) and the
   ways to generate a key;
 * [Spring Boot: Testing Spring Boot Applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html):

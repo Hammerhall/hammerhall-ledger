@@ -7,7 +7,7 @@
 # ScoreServiceTest (заглушки руками) и ScoreServiceMockitoTest в example.testy.score. В mvn verify песочница уже прошла.
 # Здесь — то, что статья обещает словами: куски кода в тексте — строки «Пример целиком»; Tests run: 24, и тесты
 # Mockito действительно запускаются; строки WARNING про агента — что напечатано на JDK 25 (статья говорит
-# «скорее всего»); Boot 4.1 агента Mockito сам не подключает — в effective-pom нет -javaagent; поломки ScoreService
+# «скорее всего»); Boot 4.2 агента Mockito сам не подключает — в effective-pom нет -javaagent; поломки ScoreService
 # краснеют и в тестах с заглушками руками, и в тестах Mockito; с Instant.now() красный тест выбирает календарь,
 # а с Clock.fixed итог от календаря не зависит — срок в 2026 и в 2099 году; verifyNoInteractions и never()
 # краснеют, если доску тронули; ArgumentCaptor видит переданное; лишний when — UnnecessaryStubbingException;
@@ -175,7 +175,7 @@ for t in $M1 $M2 $M3; do
     fi
 done
 
-section "Строки WARNING про агента: на JDK 25 — только предупреждение; Boot 4.1 агента не подключает"
+section "Строки WARNING про агента: на JDK 25 — только предупреждение; Boot 4.2 агента не подключает"
 note "$(java -version 2>&1 | grep -v '^Picked up' | head -n 1)"
 warn=$({ echo "$out"; cat target/surefire-reports/* 2>/dev/null; } \
     | grep -E 'Mockito is currently self-attaching|agent has been loaded dynamically|Dynamic loading of agents' \
@@ -194,7 +194,7 @@ elif grep -qE -- '-javaagent|EnableDynamicAgentLoading' target/effective-pom.xml
     fail "в effective-pom есть -javaagent или EnableDynamicAgentLoading: сборка настроена — поправь часть 3 статьи"
     show "$(grep -nE -- '-javaagent|EnableDynamicAgentLoading' target/effective-pom.xml)"
 else
-    pass "в effective-pom нет ни -javaagent, ни EnableDynamicAgentLoading: Boot 4.1 и песочница агента не подключают"
+    pass "в effective-pom нет ни -javaagent, ни EnableDynamicAgentLoading: Boot 4.2 и песочница агента не подключают"
 fi
 
 mvn -B -q -ntp dependency:build-classpath -Dmdep.outputFile=target/cp-test.txt -Dmdep.includeScope=test >/dev/null

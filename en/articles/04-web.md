@@ -581,7 +581,7 @@ request ID: there's one client, and the log is short.
 
 ⚠️ A common mistake is expecting Spring to return errors in the
 `ProblemDetail` format (the fields `type`, `title`, `status`, `detail`):
-advice online claims it does that on its own. In Boot 4.1, this format is
+advice online claims it does that on its own. In Boot 4.2, this format is
 off by default for Spring MVC errors
 (`spring.mvc.problemdetails.enabled=false`).
 And the sandbox, like the real project, has its own format: clients

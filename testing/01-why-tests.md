@@ -575,7 +575,7 @@ git не путай. JaCoCo проверяет порог на `./mvnw verify`, 
 
 ## Первоисточники
 
-* [JUnit 6 — Annotations](https://docs.junit.org/6.0.3/writing-tests/annotations.html) —
+* [JUnit 6 — Annotations](https://docs.junit.org/6.1.3/writing-tests/annotations.html) —
   `@Test` и другие пометки JUnit.
 * [AssertJ — документация](https://assertj.github.io/doc/) — начни
   с Quick Start.
@@ -600,7 +600,7 @@ git не путай. JaCoCo проверяет порог на `./mvnw verify`, 
 |---|---|
 | Project | Maven |
 | Language | Java |
-| Spring Boot | 4.1.x — последняя 4.1 |
+| Spring Boot | 4.2.x — последняя 4.2 |
 | Group | `example` |
 | Artifact | `testy` |
 | Package name | `example.testy` |

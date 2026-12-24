@@ -356,7 +356,7 @@ Spring — его зависимость, то есть зависимость �
 |---|---|
 | Project | Maven |
 | Language | Java |
-| Spring Boot | 4.1.x — последняя 4.1 |
+| Spring Boot | 4.2.x — последняя 4.2 |
 | Group | `example` |
 | Artifact | `game-day` |
 | Package name | `example.gameday` — проверь и при необходимости впиши руками |

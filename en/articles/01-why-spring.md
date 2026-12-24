@@ -370,7 +370,7 @@ need to install anything. Fill in the fields:
 |---|---|
 | Project | Maven |
 | Language | Java |
-| Spring Boot | 4.1.x, the latest 4.1 |
+| Spring Boot | 4.2.x, the latest 4.2 |
 | Group | `example` |
 | Artifact | `game-day` |
 | Package name | `example.gameday`: check it and type it in by hand if needed |
