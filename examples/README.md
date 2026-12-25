@@ -33,6 +33,13 @@
 в [`prefetch-extras.txt`](prefetch-extras.txt). Иначе задача упадёт
 с «in offline mode … has not been downloaded».
 
+## Версии — одно место
+
+Номера версий — в [`pom.xml`](../pom.xml) в корне. Поменял там — `python3 tools/versions.py write`: он
+перепишет их в примерах, проверках и статьях. `python3 tools/versions.py` без слов только сверяет,
+так же и в прогоне на PR. Родителем примеров корневой `pom.xml` не служит: у читателя после
+start.spring.io родитель — сам Spring Boot, и в примерах так же.
+
 ## Собрать у себя
 
 Нужны JDK 25, Maven и Python 3.
