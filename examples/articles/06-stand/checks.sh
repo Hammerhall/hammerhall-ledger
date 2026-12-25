@@ -27,6 +27,7 @@ VOLUME=game-day_db-data
 COUNT_SQL='SELECT count(*) FROM game_day.incident'
 APP_PID=""
 NOHEALTH=""
+BUILD_BASE=""
 
 # База статьи 3а — docker run на 127.0.0.1; ждём, пока Postgres примет подключение по TCP.
 host_db_up() {
@@ -124,7 +125,45 @@ cleanup() {
     host_db_down
     docker compose down -v >/dev/null 2>&1
     if [ -n "$NOHEALTH" ]; then (cd "$NOHEALTH" && docker compose down -v >/dev/null 2>&1); fi
+    if [ -n "$BUILD_BASE" ]; then docker image rm "$BUILD_BASE" >/dev/null 2>&1; fi
     return 0
+}
+
+# В CI Maven работает без сети: всё скачала задача «Зависимости Maven». Но Dockerfile статьи запускает mvnw внутри
+# контейнера, и тот на каждом прогоне качал с Central архив Maven и весь Spring Boot заново — Central отвечал 429.
+# Dockerfile и команды — текст статьи, они прежние. Меняется основа: под её именем — она же, но в /root/.m2 уже
+# лежат зависимости и Maven этой машины, а MAVEN_ARGS=-o не пускает Maven в сеть. docker build и compose --build
+# берут локальный образ раньше, чем идут в реестр. Имя основы — в BUILD_BASE; после проверок подмену убирает cleanup.
+base_with_m2() {
+    local home url hash
+    home=$(mvn -v 2>/dev/null | sed -n 's/^Maven home: //p')
+    url=$(sed -n 's/^distributionUrl=//p' .mvn/wrapper/maven-wrapper.properties)
+    # Скачанный Maven обёртка ищет в папке с хешем адреса; хеш считает её же функция.
+    hash=$(eval "$(sed -n '/^hash_string() {$/,/^}$/p' mvnw)" && hash_string "$url")
+    if [ -z "$BUILD_BASE" ] || [ -z "$home" ] || [ -z "$hash" ]; then
+        echo "не разобрал: основа «$BUILD_BASE», Maven «$home», хеш обёртки «$hash»"
+        return 1
+    fi
+    docker build -t "$BUILD_BASE" --build-context "maven=$home" -f - "$HOME/.m2" 2>&1 <<EOF
+FROM $BUILD_BASE
+COPY repository /root/.m2/repository
+COPY --from=maven . /root/.m2/wrapper/dists/apache-maven-$WRAPPER_MAVEN/$hash
+ENV MAVEN_ARGS=-o
+EOF
+}
+
+# Образа нет: одна причина — и конец проверок. Дальше почти всё стоит на этом образе, десятки ❌ были бы следствием.
+# Аргументы: что не собралось, вывод сборки.
+no_image() {
+    if grep -qE '(status code|HTTP Status): 429|429 Too Many Requests' <<<"$2"; then
+        fail "$1: Central не дал — 429 Too Many Requests, статья ни при чём"
+    elif grep -qE 'in offline mode|has not been downloaded' <<<"$2"; then
+        fail "$1: Maven без сети не нашёл файл — допиши строку в examples/prefetch-extras.txt"
+    else
+        fail "$1"
+    fi
+    show "$(tail -n 40 <<<"$2")"
+    note "остальное не проверялось: нужен образ game-day:local; ссылки статьи проверит следующий прогон"
 }
 cleanup
 trap cleanup EXIT
@@ -189,6 +228,10 @@ section "Обёртка Maven — как кладёт Initializr"
 #    и Central ответил на её архив 404 — образ не собрался, весь конвейер main стал красным.
 #    3.9.11 — давний выпуск ветки 3.9, его архив лежит в Central наверняка.
 WRAPPER_MAVEN=3.9.11
+# Без сети (CI) архив качать нечем: в образ идёт Maven этой машины (base_with_m2), версия — его.
+if [ "${EXAMPLES_MAVEN_OFFLINE:-}" = 1 ]; then
+    WRAPPER_MAVEN=$(mvn -v 2>/dev/null | sed -n 's/^Apache Maven \([^ ]*\).*/\1/p')
+fi
 if mvn -B -q -ntp -N wrapper:wrapper -Dtype=only-script -Dmaven="$WRAPPER_MAVEN" >/dev/null 2>&1 && [ -x mvnw ] && [ -d .mvn ] \
     && grep -qF "apache-maven-$WRAPPER_MAVEN-bin.zip" .mvn/wrapper/maven-wrapper.properties; then
     pass "mvnw и .mvn/ на месте"
@@ -197,9 +240,21 @@ else
 fi
 
 section "Образ: две ступени, не от root"
+if [ "${EXAMPLES_MAVEN_OFFLINE:-}" = 1 ]; then
+    BUILD_BASE=$(sed -n 's/^FROM \([^ ]*\) AS build$/\1/p' Dockerfile)
+    if out=$(base_with_m2); then
+        note "Maven в docker build — без сети: зависимости и сам Maven в образе-основе, с этой машины"
+    else
+        no_image "основа сборки с зависимостями Maven не собралась" "$out"
+        return 0
+    fi
+fi
 out=$(docker build -t game-day:local . 2>&1); code=$?
+if [ "$code" -ne 0 ]; then
+    no_image "docker build на eclipse-temurin:25-*-alpine: код выхода $code" "$out"
+    return 0
+fi
 expect_ok "$code" "docker build на eclipse-temurin:25-*-alpine"
-[ "$code" -eq 0 ] || show "$(tail -n 40 <<<"$out")"
 expect_contains "$(docker image inspect -f '{{.Config.User}}' game-day:local 2>&1)" "gameday" "USER gameday"
 
 section "Контейнер руками: адрес базы 127.0.0.1 — это сам контейнер"
