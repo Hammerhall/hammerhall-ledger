@@ -123,6 +123,11 @@ jobs:
           path: ~/.m2/repository
           key: ${{ steps.key.outputs.value }}
 
+      # Номера в примерах, проверках и статьях — те же, что в pom.xml в корне. После кэша: номера, которые ведёт
+      # Spring Boot, скрипт берёт из уже скачанного spring-boot-dependencies, а красная сверка скачанное не выбросит.
+      - name: Версии — как в pom.xml
+        run: python3 tools/versions.py
+
   example:
     name: ${{ matrix.example }}
     needs: [list, deps]
