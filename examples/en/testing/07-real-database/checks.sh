@@ -435,6 +435,7 @@ else
     show "$(summary_lines "$out")"
 fi
 
+unchecked=0
 section "Ссылки статьи открываются"
 # Ссылки на hammerhall.io — английские адреса, как в статье. Пока английской страницы нет, на сайте открывается
 # русская — тогда проверяется она.
@@ -449,20 +450,25 @@ for link in https://docs.spring.io/spring-boot/reference/testing/testcontainers.
     https://hammerhall.io/en/ledger/articles/3b-entity-and-transaction \
     https://hammerhall.io/en/ledger/articles/6-stand; do
     status=$(http_status "$link"); code=$?
-    if [ "$code" -eq 0 ] && [ "$status" -ge 400 ] && [[ $link == https://hammerhall.io/en/* ]]; then
+    if [ "$code" -eq 0 ] && [ "$status" -ge 400 ] && [ "$status" -lt 500 ] && [[ $link == https://hammerhall.io/en/* ]]; then
         ru=${link/hammerhall.io\/en\//hammerhall.io/}
         note "$status — $link: английской страницы пока нет, проверяю русскую"
         link=$ru
         status=$(http_status "$link"); code=$?
     fi
     if [ "$code" -ne 0 ]; then
-        note "не проверено, сеть: curl $code — $link"
+        note "не проверено, сеть: curl $code — $link"; unchecked=$((unchecked + 1))
+    elif [[ $link == https://hammerhall.io/* ]] && [ "$status" -ne 200 ]; then
+        fail "$status — $link"
+    elif [ "$status" -ge 500 ]; then   # чужой сайт сломан — это не ошибка статьи, но и не проверка
+        note "не проверено, сайт отвечает $status — $link"; unchecked=$((unchecked + 1))
     elif [ "$status" -lt 400 ]; then
         pass "$status — $link"
     else
         fail "$status — $link"
     fi
 done
+[ "$unchecked" -eq 0 ] || note "не проверено ссылок: $unchecked — сайт или сеть не отвечают, список выше"
 
 # Убрать базу статьи, если что-то оборвалось раньше; последняя команда — с кодом 0.
 db_down
