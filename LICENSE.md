@@ -4,7 +4,7 @@
 
 ## Тексты — CC BY-NC-SA 4.0
 
-Все статьи репозитория, на русском и английском (`articles/`, `testing/`,
+Все статьи репозитория, на русском и английском (`articles/`, `testing/`, `data/`,
 `streams/`, `algorithms/`, `spring/`, `en/`), и README распространяются по лицензии
 [Creative Commons «Атрибуция — Некоммерческое использование — На тех же
 условиях» 4.0 Международная](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru)

@@ -25,6 +25,8 @@
         <mapstruct.version>1.6.3</mapstruct.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <wiremock.version>3.13.1</wiremock.version>
+        <!-- песочница velo («Фабрика данных») — без Spring Boot, Surefire у неё свой -->
+        <velo.surefire.version>3.7.0</velo.surefire.version>
     </properties>
 
     <!-- чем Spring Boot не управляет -->

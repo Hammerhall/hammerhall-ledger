@@ -2,7 +2,7 @@
 """
 Iron Ledger — сборка раздела hammerhall.io/ledger. Живёт в hammerhall-ledger, рядом с текстами (с 03.12).
 
-Тексты пишутся в Markdown — <рубрика>/<NN>-<слово>.md (articles/, testing/, streams/, algorithms/, spring/),
+Тексты пишутся в Markdown — <рубрика>/<NN>-<слово>.md (articles/, testing/, data/, streams/, algorithms/, spring/),
 переводы — en/<рубрика>/…, — а на сайт уходят готовыми HTML-страницами: сборка кладёт их в
 tools/site/public/ (ledger/ и en/ledger/), конвейер Ledger выкладывает эту папку на сайт.
 Сайт их только показывает: React и зависимости сайта в сборке не участвуют.
@@ -21,7 +21,7 @@ Ledger; выпуск циклом, пары hreflang, переключатель
 en/ — собирается только русский. Как устроено — «Языки» в README.md рядом.
 
 🔴 С 09.10 раздел — библиотека из рубрик: «Статьи», «Тесты», «Стримы»,
-«Алгоритмы», с 19.12 — «Spring по шагам» (с 22.12 — «Spring шаг за шагом»). «Истории слов» с 14.11 — в газете gm.hammerhall.io/words, из раздела
+«Алгоритмы», с 19.12 — «Spring по шагам» (с 22.12 — «Spring шаг за шагом»), с 24.12 — «Фабрика данных». «Истории слов» с 14.11 — в газете gm.hammerhall.io/words, из раздела
 убраны полностью (16.11); старые адреса уводит в газету сам сайт. Адреса — /ledger/<рубрика>/<номер>-<слово>,
 по-английски; подписи на сайте — по-русски.
 
@@ -277,6 +277,87 @@ TESTING = {
                 {"num": "5", "slug": "5-test-that-checks-nothing", "title": "Тест, который ничего не проверяет", "desc": "Тест, который не умеет краснеть: как его починить, что покрытие JaCoCo показывает и о чём молчит, и проверка поломкой кода."},
                 {"num": "6", "slug": "6-stubs", "title": "Когда вокруг твоего кода другой код", "desc": "Заглушки руками и Mockito: подмена базы, чужого сервиса и часов, и что подменять не нужно."},
                 {"num": "7", "slug": "7-real-database", "title": "Тест с настоящей базой", "desc": "Что ловит только настоящая база: Postgres в Docker через Testcontainers и Flyway, общая база тестов без взаимных падений."},
+            ],
+        },
+    ],
+}
+
+# Серия «Фабрика данных» (24.12): одна редакция, сразу для сайта — data/ в Ledger. Мост: ни к лаборатории, ни к кузням
+# не относится. Нумерация с 1, сквозная через все циклы. Пример — песочница velo, генератор данных выдуманного
+# велопроката: каждая статья стоит на прошлой. CI собирает её из «Примера целиком» (examples/data/).
+DATA = {
+    "key": "data",
+    "label": "Фабрика данных",
+    "unit": "Статья",
+    "next_word": "следующая",
+    "order": "по порядку, с первой",
+    "back": "Все статьи «Фабрики данных»",
+    "card": "Как сделать свою базу данных: лицензия, схема, генератор на Java, проверки, выпуск и загрузка в Postgres.",
+    "title": "Фабрика данных: как сделать свою базу данных — Iron Ledger",
+    "desc": "Серия о своих наборах данных: лицензии, sha256, seed, стабильные номера, проверка ссылок, "
+            "GitHub Releases и загрузка в Postgres. Примеры на Java 25.",
+    "og": "Фабрика данных: как сделать свою базу данных",
+    "intro": [
+        "Серия о том, как сделать свой набор данных и не краснеть за него: откуда брать чужое, как "
+        "придумать остальное, чем проверить и как отдать. Каждая статья начинается с беды, а пример "
+        "собирается и ломается на твоём компьютере.",
+        "Читай по порядку, с первой: генератор растёт от статьи к статье, а в конце его данные "
+        "лежат в твоей базе Postgres. Нужны Java и Maven, о данных знать ничего не надо.",
+    ],
+    "cycles": [
+        {
+            "name": "Как сделать свою базу данных",
+            "id": "your-own-database",
+            "lead": "От лицензии чужого набора до своей базы в Postgres, которую можно отдать другому.",
+            "example": "велопрокат выдуманного города Ольховска",
+            "blurb": "Генератор velo на Java 25 придумывает велосипеды, клиентов и поездки: набор "
+                     "повторяется до последнего знака, проверяет сам себя и загружается в Postgres.",
+            "items": [
+                {"num": "1", "slug": "1-why-own-data",
+                 "desc": "Лицензия чужого набора: что запрещает NonCommercial, что просят CC BY и ODbL, коды SPDX "
+                         "— и программа, которая отказывает входу до первой строки кода."},
+                {"num": "2", "slug": "2-source-snapshot",
+                 "desc": "Источник поправил строку, и прошлый отчёт не сходится: снимок с датой, sha256 и "
+                         "описание, проверка до разбора, концы строк в git."},
+                {"num": "3", "slug": "3-one-schema",
+                 "desc": "Одно описание таблицы на Java, из которого программа пишет CREATE TABLE, заголовок и "
+                         "строки TSV; тест краснеет, когда файл схемы отстал."},
+                {"num": "4", "slug": "4-repeatable-randomness",
+                 "desc": "Почему одно лишнее число меняет весь набор: seed и java.util.Random, SplitMix64, поток и "
+                         "адрес строки, StrictMath вместо Math."},
+                {"num": "5", "slug": "5-content-not-bytes",
+                 "desc": "Два файла .gz с одной таблицей и разными sha256: заголовок gzip, zlib, сумма содержимого "
+                         "и часовые пояса, которые меняют данные."},
+                {"num": "6", "slug": "6-stable-ids",
+                 "desc": "Набор продлили на месяц — и номера поехали: выдача id в порядке времени, второй ключ "
+                         "сортировки, своё «сегодня» и тест продления."},
+                {"num": "7", "slug": "7-plausible-data",
+                 "desc": "Сезон девятнадцатью числами, пауза вместо выброшенных строк, цена с НДС по дню поездки, "
+                         "округление в одном месте и граница правдоподобия."},
+                {"num": "8", "slug": "8-references-at-scale",
+                 "desc": "Внешние ключи без базы: BitSet — бит на номер, отсортированный long[], двоичный поиск и "
+                         "внешняя сортировка, когда не хватает памяти."},
+                {"num": "9", "slug": "9-three-sizes",
+                 "desc": "Почему маленький набор не вырезают из полного: профили small, medium и full, редкие "
+                         "совпадения и допуск у теста на размер."},
+                {"num": "10", "slug": "10-planted-dirt",
+                 "desc": "Ошибки в тестовых данных нарочно: повтор и конец раньше начала, список заложенного и "
+                         "инварианты, которые ищут его сами и сверяют в обе стороны."},
+                {"num": "11", "slug": "11-passport-and-inputs",
+                 "desc": "Файл «ключ=значение», который одинаково читают bash, Python и Java, сверка входов по "
+                         "sha256 и граф: кого пересобрать после нового соседа."},
+                {"num": "12", "slug": "12-release",
+                 "desc": "GitHub Releases и предел 2 ГиБ: split и cat, части с тремя цифрами, manifest.json "
+                         "последним, пустая папка и gh release create."},
+                {"num": "13", "slug": "13-check-after-download",
+                 "desc": "Доехало ли и то ли это: скрипт на Python, манифест и ожидания из репозитория; потом "
+                         "psql, \\copy и своя база в Postgres одной транзакцией."},
+                {"num": "14", "slug": "14-names-that-dont-exist",
+                 "desc": "Фамилии, за которыми нет живых людей, тёзки, поиск внутреннего слова в готовом выпуске и "
+                         "отпечатки sha256: почему это не шифр."},
+                {"num": "15", "slug": "15-spec-code-reconcile",
+                 "desc": "Число в описании — тоже код: тест договора, полный прогон, чего сверка не видит; "
+                         "pg_dump, pg_restore и что приложить к готовой базе."},
             ],
         },
     ],
@@ -550,7 +631,7 @@ SPRING = {
 # 🧊 «Книга решений» (/ledger/decisions) — скрыта до разморозки записей
 # (IronLedger/kniga-reshenij/README.md): ни карточки, ни страниц. Появится —
 # рубрикой с unit «Запись», адреса 1-…, по порядку.
-RUBRICS = [ARTICLES, TESTING, STREAMS, ALGORITHMS, SPRING]
+RUBRICS = [ARTICLES, TESTING, DATA, STREAMS, ALGORITHMS, SPRING]
 
 # ═══════════════════════════════════════════════════════════════════════
 #  Английская редакция (25.10) — ОВЕРЛЕЙ, а не второй манифест
@@ -826,6 +907,32 @@ EN = {
         "items": {},
     },
     # На английский рубрика не выпущена (как «Алгоритмы»): тексты — чтобы генератор знал цикл.
+    "data": {
+        "label": "Data Factory",
+        "unit": "Article",
+        "next_word": "next",
+        "order": "in order, from the first",
+        "back": "All articles in Data Factory",
+        "card": "How to make a database of your own: licence, schema, a generator in Java, checks, a release and Postgres.",
+        "title": "Data Factory: how to make a database of your own — Iron Ledger",
+        "desc": "A series on making your own datasets: licences, sha256, seeds, stable ids, reference checks, "
+                "GitHub Releases and loading into Postgres.",
+        "og": "Data Factory: a database of your own",
+        "intro": [
+            "A series on making a dataset of your own, from somebody else's licence to a Postgres database.",
+        ],
+        "cycles": {
+            "your-own-database": {
+                "lead": "From the licence of somebody else's dataset to a Postgres database you can hand over.",
+                "example": "a bike rental in an invented town",
+                "name": "Make Your Own Database",
+                "blurb": "The velo generator in Java 25 invents bikes, riders and rides: the dataset repeats to "
+                         "the last character, checks itself and loads into Postgres.",
+            },
+        },
+        "items": {},
+    },
+    # На английский рубрика не выпущена (как «Алгоритмы»): тексты — чтобы генератор знал цикл.
     "spring": {
         "label": "Spring, Step by Step",
         "unit": "Article",
@@ -909,7 +1016,8 @@ T = {
         # ── «Г» (30.11, концепт: LedgerG, ArticleG) ──
         "forms": {"txt": ("текст", "текста", "текстов"), "art": ("статья", "статьи", "статей"),
                   "ser": ("серия", "серии", "серий")},
-        "sections": ("Один раздел", "Два раздела", "Три раздела", "Четыре раздела", "Пять разделов", "Шесть разделов"),
+        "sections": ("Один раздел", "Два раздела", "Три раздела", "Четыре раздела", "Пять разделов", "Шесть разделов",
+                     "Семь разделов"),
         "hero_kick": "Статьи · Iron Ledger · {n} · бесплатно",
         "hero_h1": "{sections}. Читать\u00a0— бесплатно",   # неразрывный: тире не начинает строку (поле 1360, 08.12)
         "hero_lead": "Тексты о Java 25 — по порядку, с задачами. Каждый текст начинается с задачи, а не с инструмента. "
@@ -973,7 +1081,8 @@ T = {
         "full_example": "## The full example",
         "forms": {"txt": ("text", "texts", "texts"), "art": ("article", "articles", "articles"),
                   "ser": ("series", "series", "series")},
-        "sections": ("One section", "Two sections", "Three sections", "Four sections", "Five sections", "Six sections"),
+        "sections": ("One section", "Two sections", "Three sections", "Four sections", "Five sections", "Six sections",
+                     "Seven sections"),
         "hero_kick": "Articles · Iron Ledger · {n} · free",
         "hero_h1": "{sections}. Free to read",
         "hero_lead": "Texts on Java 25, in order, with tasks. Every text starts with a task, not a tool. "
@@ -1717,6 +1826,9 @@ SIDE = {
     "testing": ("bootcamp", "Тесты на настоящем проекте",
                 "В буткемпе и лаборатории тесты пишут к каждой задаче — и их смотрят на ревью.",
                 "/bootcamp", "Буткемп и лаборатория"),
+    "data": ("bootcamp", "Буткемп и лаборатория",
+             "Настоящий проект в команде, с ревью. Лаборатория идёт сейчас.",
+             "/bootcamp", "О форматах"),
     "streams": ("forge", f"{FORGE_TASKS} задач на стримы",
                 f"Stream Forge: проверка на сервере, {FORGE_FREE} задач — бесплатно. Прочитал — сразу решай.",
                 "/forges", "В Stream Forge"),

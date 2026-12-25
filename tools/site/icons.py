@@ -10,6 +10,8 @@ ICONS = {
         '<path class="z-t" d="M32 19c-7-5-17-5-27-3v35c10-2 20-2 27 3 7-5 17-5 27-3V16c-10-2-20-2-27 3z"/><path d="M32 19v35"/><path class="z-d" d="M11 26h14M11 33h14M39 33h14M39 40h14"/><path class="z-thick z-flow" d="M39 26h14"/><path class="z-f z-twink" d="M46,1L47.6,7.4L54,9L47.6,10.6L46,17L44.4,10.6L38,9L44.4,7.4Z"/><path class="z-d" d="M11 40h10"/>'),
     "testing": ("#8FCB9A",
         '<path class="z-t" d="M24 6h16M27 6v17L12 50a5 5 0 0 0 4 8h32a5 5 0 0 0 4-8L37 23V6"/><path class="z-flow" d="M19 40c5-4 8 3 13 0s8-3 13 0"/><circle class="z-f z-bub" style="--d:0s" cx="24" cy="54" r="2.2"/><circle class="z-f z-bub" style="--d:-0.55s" cx="29.5" cy="54" r="2.2"/><circle class="z-f z-bub" style="--d:-1.1s" cx="35" cy="54" r="2.2"/><circle class="z-f z-bub" style="--d:-1.6500000000000001s" cx="40.5" cy="54" r="2.2"/>'),
+    "data": ("#E9A66B",
+        '<ellipse class="z-t" cx="32" cy="13" rx="20" ry="7"/><path class="z-t" d="M12 13v38c0 3.9 9 7 20 7s20-3.1 20-7V13"/><path class="z-d" d="M12 26c0 3.9 9 7 20 7s20-3.1 20-7"/><path class="z-d" d="M12 39c0 3.9 9 7 20 7s20-3.1 20-7"/><path class="z-thick z-flow" d="M22 46.5v4M32 48v4M42 46.5v4"/><circle class="z-f z-twink" cx="43" cy="24" r="2.4"/>'),
     "streams": ("#7CC0F0",
         '<path class="z-flow" d="M10 18c7.3-7 14.7 7 22 0s14.7 7 22 0"/><path class="z-flow" d="M10 32c7.3-7 14.7 7 22 0s14.7 7 22 0"/><path class="z-flow" d="M10 46c7.3-7 14.7 7 22 0s14.7 7 22 0"/>'),
     "algorithms": ("#C9B3F5",

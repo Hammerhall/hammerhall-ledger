@@ -3,7 +3,8 @@
 [![Сборка и примеры статей](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
 Статьи для начинающих Java-разработчиков от Hammerhall: Stream API шаг за шагом,
-алгоритмы на стримах, Spring Web с нуля, дорога к Spring Boot, тесты.
+алгоритмы на стримах, Spring Web с нуля, дорога к Spring Boot, тесты,
+своя база данных.
 
 **Читать удобнее на сайте → [hammerhall.io/ledger](https://hammerhall.io/ledger)**
 
@@ -132,6 +133,39 @@ JSON, адрес и параметры, тело запроса и статус�
 |---|---|---|---|
 | 7 | [Плохой заказ — внятный отказ](https://hammerhall.io/ledger/spring/7-validation) | [md](spring/07-validation.md) | [пример](examples/spring/07-validation) |
 | 8 | [Ошибки одним языком](https://hammerhall.io/ledger/spring/8-errors) | [md](spring/08-errors.md) | [пример](examples/spring/08-errors) |
+
+---
+
+# Фабрика данных
+
+Как сделать свой набор данных: взять чужое по лицензии, придумать
+остальное, проверить и отдать. Приёмы — из открытого репозитория
+[hammerhall-data](https://github.com/Hammerhall/hammerhall-data), а пример
+свой — песочница `velo`: генератор данных выдуманного велопроката
+на Java 25, без Spring. Он растёт от статьи к статье.
+
+## Как сделать свою базу данных
+
+От лицензии чужого набора до своей базы в Postgres, которую можно отдать
+другому.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| 1 | [Почему свои данные: лицензия чужого набора и слово NonCommercial](https://hammerhall.io/ledger/data/1-why-own-data) | [md](data/01-why-own-data.md) | [пример](examples/data/01-why-own-data) |
+| 2 | [Снимок источника: почему прошлый отчёт перестал сходиться и при чём тут sha256](https://hammerhall.io/ledger/data/2-source-snapshot) | [md](data/02-source-snapshot.md) | [пример](examples/data/02-source-snapshot) |
+| 3 | [Одно описание схемы: CREATE TABLE, файл TSV и тест, который не даёт им разойтись](https://hammerhall.io/ledger/data/3-one-schema) | [md](data/03-one-schema.md) | [пример](examples/data/03-one-schema) |
+| 4 | [Случайность, которая повторяется: seed и генератор тестовых данных на Java](https://hammerhall.io/ledger/data/4-repeatable-randomness) | [md](data/04-repeatable-randomness.md) | [пример](examples/data/04-repeatable-randomness) |
+| 5 | [Содержимое, а не байты: почему у одинаковых данных разная сумма sha256](https://hammerhall.io/ledger/data/5-content-not-bytes) | [md](data/05-content-not-bytes.md) | [пример](examples/data/05-content-not-bytes) |
+| 6 | [Номера, которые не съезжают: стабильные id в своём наборе данных](https://hammerhall.io/ledger/data/6-stable-ids) | [md](data/06-stable-ids.md) | [пример](examples/data/06-stable-ids) |
+| 7 | [Правдоподобные тестовые данные: сезон, дни недели и цена](https://hammerhall.io/ledger/data/7-plausible-data) | [md](data/07-plausible-data.md) | [пример](examples/data/07-plausible-data) |
+| 8 | [Ссылки на сотни миллионов строк: как проверить внешние ключи и уместиться в память](https://hammerhall.io/ledger/data/8-references-at-scale) | [md](data/08-references-at-scale.md) | [пример](examples/data/08-references-at-scale) |
+| 9 | [Три размера одного набора: на маленьких тестовых данных зелёное, на полных падает](https://hammerhall.io/ledger/data/9-three-sizes) | [md](data/09-three-sizes.md) | [пример](examples/data/09-three-sizes) |
+| 10 | [Нарочная грязь: зачем портить тестовые данные и как не испортить лишнего](https://hammerhall.io/ledger/data/10-planted-dirt) | [md](data/10-planted-dirt.md) | [пример](examples/data/10-planted-dirt) |
+| 11 | [Паспорт, входы и граф наборов: как по sha256 узнать, что чужие данные подменили](https://hammerhall.io/ledger/data/11-passport-and-inputs) | [md](data/11-passport-and-inputs.md) | [пример](examples/data/11-passport-and-inputs) |
+| 12 | [Выпуск: как разрезать файл больше 2 ГиБ для GitHub Releases и собрать обратно](https://hammerhall.io/ledger/data/12-release) | [md](data/12-release.md) | [пример](examples/data/12-release) |
+| 13 | [Проверка у того, кто скачал: почему манифеста мало и как загрузить набор в Postgres](https://hammerhall.io/ledger/data/13-check-after-download) | [md](data/13-check-after-download.md) | [пример](examples/data/13-check-after-download) |
+| 14 | [Имена, которых нет: выдуманные люди в тестовых данных и внутренние слова в выпуске](https://hammerhall.io/ledger/data/14-names-that-dont-exist) | [md](data/14-names-that-dont-exist.md) | [пример](examples/data/14-names-that-dont-exist) |
+| 15 | [Спецификация, код и сверка: почему описание данных врёт и как поймать это тестом](https://hammerhall.io/ledger/data/15-spec-code-reconcile) | [md](data/15-spec-code-reconcile.md) | [пример](examples/data/15-spec-code-reconcile) |
 
 ---
 
