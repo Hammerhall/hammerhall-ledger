@@ -255,9 +255,9 @@ written down: "this is how it should be here." When you run them, you're
 asking everyone who wrote code before you: "Did I break anything of
 yours?"
 
-In the real project, there are more than 1,300 such questions.
-The build, with all of them, takes about three minutes, and every change
-goes through it. Nobody remembers what each test checks, and nobody has to.
+In the real project, there are many such questions, and the build asks
+them on every change. Nobody remembers what each test checks, and nobody
+has to.
 
 ---
 
@@ -399,10 +399,9 @@ previous build. The check always saves the test reports, even when the
 build fails: you can download them from the check's page.
 
 A pull request isn't merged there while the build is red. The merge button
-doesn't work until the "Build & Test" check is green and there are two
-approvals. One of them is from the team lead, the most experienced person on the
-team. That's set up in GitHub itself: required checks before merging; the
-link is in the sources.
+doesn't work until the check is green and a reviewer has approved the code.
+That's set up in GitHub itself: required checks before merging; the link is
+in the sources.
 
 Once, the check there was set up only for pull requests into the main
 branch, while the work was going on in another one. The check existed,
@@ -505,10 +504,9 @@ On the team, the rules about tests are written down plainly. In short:
 3. **The task's new code is fully covered**: every line and every
    branch. Whatever a test can't execute is named in the pull request,
    with the reason.
-4. **The coverage threshold for the whole project is 80% of lines and 70%
-   of branches.** Below the threshold, the build is red. The threshold
-   only goes up: to merge a task, you write more tests, you don't lower
-   the threshold.
+4. **The whole project has a coverage threshold.** Below the threshold,
+   the build is red. The threshold only goes up: to merge a task, you
+   write more tests, you don't lower the threshold.
 5. **Coverage isn't proof.** A test that doesn't check the result adds
    coverage and catches nothing. The reviewer looks at **what** the test
    checks.
@@ -520,8 +518,8 @@ were executed and the **branches** taken: the paths through an `if`,
 threshold on `./mvnw verify` and puts the report in
 `target/site/jacoco/index.html`. How to read the report is shown
 in [Article 0](https://hammerhall.io/en/ledger/articles/0-before-spring);
-more comes later in the series. Your new code gets 100% coverage; the
-project as a whole, 80% and 70%.
+more comes later in the series. Your new code is covered completely; the
+project as a whole, no lower than the threshold.
 
 And about assistants. Under the same rules, a newcomer may ask
 a language model only to **explain** things: a failed test, someone

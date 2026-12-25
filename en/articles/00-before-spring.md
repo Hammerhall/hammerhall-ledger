@@ -504,13 +504,12 @@ of the "From Red to Green" series.
 You don't need to install JaCoCo separately: it's configured in `pom.xml`
 as a **plugin**, an add-on that Maven downloads and runs itself. In the
 `test` phase, JaCoCo watches the tests and collects a report; in the
-`verify` phase, it compares coverage to the threshold. Thresholds in the
-real project:
+`verify` phase, it compares coverage to the threshold. A threshold can be
+set for different things:
 
-* the whole project: at least 80% of lines and 70% of branches, or the
-  build fails;
-* your new classes: **100% of lines and branches**. That's a requirement
-  for every task.
+* the whole project: coverage below the threshold fails the build;
+* your new classes. In the real project they are covered **completely**:
+  every line and every branch.
 
 **How to read the report.** After `./mvnw verify`, open
 `target/site/jacoco/index.html` in a browser. There's a list of packages
