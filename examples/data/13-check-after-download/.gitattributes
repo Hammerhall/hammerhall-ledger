@@ -1,0 +1,7 @@
+# Снимок входа — байты под суммой sha256: git не должен менять в нём концы строк (core.autocrlf на Windows).
+src/main/resources/source/* -text
+# Файл схемы тест сверяет знак в знак — концы строк в нём одни на всех машинах.
+schema/*.sql text eol=lf
+schema/*.psql text eol=lf
+# Ожидания выпуска — тоже.
+expected/*.tsv text eol=lf

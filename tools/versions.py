@@ -4,7 +4,7 @@
     python3 tools/versions.py            # сверить: расхождение — строка «файл:строка» и код 1
     python3 tools/versions.py write      # переписать всё под pom.xml
 
-Номера, которые ведёт сам Spring Boot (JUnit, Lombok, Micrometer, Hibernate), берутся из его
+Номера, которые ведёт сам Spring Boot (JUnit, AssertJ, Lombok, Micrometer, Hibernate, плагины Maven), берутся из его
 spring-boot-dependencies в ~/.m2 — после сборки любого примера он там есть. Нет — эти места не сверяются,
 о чём сказано строкой; в CI это красное: шаг стоит после загрузки зависимостей, и файл там обязан быть.
 
@@ -41,6 +41,13 @@ PLACES = [
     ("java", "examples/**/pom.xml", r"<java\.version>(\d+)<"),
     ("java", ".github/workflows/*.yml", r'java-version: "(\d+)"'),
     ("java", "**/*.md", r"^\| Java \| (\d+) \|"),
+    ("java", "data/01-*.md", r"<maven\.compiler\.release>(\d+)<"),        # песочница velo: её pom.xml — в статье
+    ("junit", "data/01-*.md", r"<artifactId>junit-bom</artifactId>\s*<version>([^<]+)<"),
+    ("assertj", "data/01-*.md", r"<artifactId>assertj-core</artifactId>\s*<version>([^<]+)<"),
+    ("maven-resources", "data/01-*.md", r"<artifactId>maven-resources-plugin</artifactId>\s*<version>([^<]+)<"),
+    ("maven-compiler", "data/01-*.md", r"<artifactId>maven-compiler-plugin</artifactId>\s*<version>([^<]+)<"),
+    ("maven-jar", "data/01-*.md", r"<artifactId>maven-jar-plugin</artifactId>\s*<version>([^<]+)<"),
+    ("velo.surefire", "data/01-*.md", r"<artifactId>maven-surefire-plugin</artifactId>\s*<version>([^<]+)<"),
     ("jacoco", "examples/**/pom.xml", r"<artifactId>jacoco-maven-plugin</artifactId>\s*<version>([^<]+)<"),
     ("jacoco", "**/testing/05-*.md", r"<artifactId>jacoco-maven-plugin</artifactId>\s*<version>([^<]+)<"),
     ("jacoco", "**/testing/05-*.md", r"(?:В песочнице — |The sandbox uses )([\d.]+\d)"),
@@ -75,12 +82,15 @@ def numbers():
     props = {p.tag.split("}")[1]: (p.text or "").strip() for p in root.find("m:properties", NS)}
     boot = root.findtext("m:parent/m:version", "", NS).strip()
     out = {"boot": boot, "boot.line": line(boot), "java": props["java.version"], "jacoco": props["jacoco.version"],
-           "mapstruct": props["mapstruct.version"], "wiremock": props["wiremock.version"]}
+           "mapstruct": props["mapstruct.version"], "wiremock": props["wiremock.version"],
+           "velo.surefire": props["velo.surefire.version"]}
     bom = pathlib.Path.home() / ".m2/repository" / BOM.format(boot)
     if bom.is_file():
         managed = {p.tag.split("}")[1]: (p.text or "").strip() for p in ET.parse(bom).getroot().find("m:properties", NS)}
         hibernate = managed["hibernate.version"].removesuffix(".Final")
-        out |= {"junit": managed["junit-jupiter.version"], "lombok": managed["lombok.version"], "hibernate": hibernate,
+        out |= {k: managed[k + "-plugin.version"] for k in ("maven-resources", "maven-compiler", "maven-jar")}
+        out |= {"junit": managed["junit-jupiter.version"], "assertj": managed["assertj.version"],
+                "lombok": managed["lombok.version"], "hibernate": hibernate,
                 "hibernate.line": line(hibernate), "micrometer.line": line(managed["micrometer.version"])}
     return out
 

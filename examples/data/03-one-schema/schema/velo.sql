@@ -1,0 +1,57 @@
+-- Схема набора velo. Написана программой Ddl по описанию VeloSchema: руками не править.
+
+CREATE TABLE station (
+    id integer PRIMARY KEY,
+    name text NOT NULL,
+    lat double precision NOT NULL,
+    lon double precision NOT NULL,
+    docks integer NOT NULL
+);
+COMMENT ON TABLE station IS 'Станции проката';
+COMMENT ON COLUMN station.id IS 'Номер станции у источника';
+COMMENT ON COLUMN station.name IS 'Название';
+COMMENT ON COLUMN station.lat IS 'Широта, градусы';
+COMMENT ON COLUMN station.lon IS 'Долгота, градусы';
+COMMENT ON COLUMN station.docks IS 'Сколько велосипедов вмещает стойка';
+
+CREATE TABLE bike (
+    id bigint PRIMARY KEY,
+    kind text NOT NULL,
+    home_station_id integer NOT NULL REFERENCES station (id),
+    since date NOT NULL
+);
+COMMENT ON TABLE bike IS 'Велосипеды';
+COMMENT ON COLUMN bike.id IS 'Номер велосипеда';
+COMMENT ON COLUMN bike.kind IS 'Вид: classic или electric';
+COMMENT ON COLUMN bike.home_station_id IS 'Станция приписки';
+COMMENT ON COLUMN bike.since IS 'С какого дня в прокате';
+
+CREATE TABLE rider (
+    id bigint PRIMARY KEY,
+    name text NOT NULL,
+    joined date NOT NULL
+);
+COMMENT ON TABLE rider IS 'Клиенты';
+COMMENT ON COLUMN rider.id IS 'Номер клиента';
+COMMENT ON COLUMN rider.name IS 'Имя, выдуманное';
+COMMENT ON COLUMN rider.joined IS 'День регистрации';
+
+CREATE TABLE ride (
+    id bigint PRIMARY KEY,
+    bike_id bigint NOT NULL REFERENCES bike (id),
+    rider_id bigint NOT NULL REFERENCES rider (id),
+    from_station_id integer NOT NULL REFERENCES station (id),
+    to_station_id integer NOT NULL REFERENCES station (id),
+    started_at timestamptz NOT NULL,
+    ended_at timestamptz NOT NULL,
+    price_kop bigint NOT NULL
+);
+COMMENT ON TABLE ride IS 'Поездки';
+COMMENT ON COLUMN ride.id IS 'Номер поездки';
+COMMENT ON COLUMN ride.bike_id IS 'Велосипед';
+COMMENT ON COLUMN ride.rider_id IS 'Клиент';
+COMMENT ON COLUMN ride.from_station_id IS 'Где взяли';
+COMMENT ON COLUMN ride.to_station_id IS 'Где вернули';
+COMMENT ON COLUMN ride.started_at IS 'Начало, UTC';
+COMMENT ON COLUMN ride.ended_at IS 'Конец, UTC';
+COMMENT ON COLUMN ride.price_kop IS 'Цена, копейки';
