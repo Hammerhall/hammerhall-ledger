@@ -417,6 +417,7 @@ if mutate M5 's/if \(!submittedAt\.isAfter\(deadline\.plus\(GRACE\)\)\) \{/if (s
     expect_mutant M5 1 "$(row PT24H 50)|\`PT24H\`"
 fi
 
+unchecked=0
 section "Ссылки статьи открываются"
 for link in https://www.jacoco.org/jacoco/trunk/doc/counters.html \
     https://www.jacoco.org/jacoco/trunk/doc/maven.html \
@@ -428,10 +429,15 @@ for link in https://www.jacoco.org/jacoco/trunk/doc/counters.html \
     https://hammerhall.io/ledger/articles/11-guard-tests; do
     status=$(curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$link" 2>/dev/null); code=$?
     if [ "$code" -ne 0 ]; then
-        note "не проверено, сеть: curl $code — $link"
+        note "не проверено, сеть: curl $code — $link"; unchecked=$((unchecked + 1))
+    elif [[ $link == https://hammerhall.io/* ]] && [ "$status" -ne 200 ]; then
+        fail "$status — $link"
+    elif [ "$status" -ge 500 ]; then   # чужой сайт сломан — это не ошибка статьи, но и не проверка
+        note "не проверено, сайт отвечает $status — $link"; unchecked=$((unchecked + 1))
     elif [ "$status" -lt 400 ]; then
         pass "$status — $link"
     else
         fail "$status — $link"
     fi
 done
+[ "$unchecked" -eq 0 ] || note "не проверено ссылок: $unchecked — сайт или сеть не отвечают, список выше"

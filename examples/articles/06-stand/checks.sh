@@ -504,6 +504,7 @@ expect_regex "$(status_of "$(http "$STAND/actuator/health")")" '^HTTP/1\.1 401 ?
 (cd "$NOHEALTH" && docker compose down -v >/dev/null 2>&1)
 docker image rm game-day:nohealth game-day:shell >/dev/null 2>&1
 
+unchecked=0
 section "Первоисточники открываются"
 for link in https://docs.docker.com/reference/dockerfile/ \
     https://docs.docker.com/build/building/best-practices/ \
@@ -514,13 +515,18 @@ for link in https://docs.docker.com/reference/dockerfile/ \
     https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html; do
     status=$(curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$link" 2>/dev/null); code=$?
     if [ "$code" -ne 0 ]; then
-        note "не проверено, сеть: curl $code — $link"
+        note "не проверено, сеть: curl $code — $link"; unchecked=$((unchecked + 1))
+    elif [[ $link == https://hammerhall.io/* ]] && [ "$status" -ne 200 ]; then
+        fail "$status — $link"
+    elif [ "$status" -ge 500 ]; then   # чужой сайт сломан — это не ошибка статьи, но и не проверка
+        note "не проверено, сайт отвечает $status — $link"; unchecked=$((unchecked + 1))
     elif [ "$status" -lt 400 ]; then
         pass "$status — $link"
     else
         fail "$status — $link"
     fi
 done
+[ "$unchecked" -eq 0 ] || note "не проверено ссылок: $unchecked — сайт или сеть не отвечают, список выше"
 
 # Убрать стенд, контейнеры и базу, если что-то оборвалось раньше; последняя команда — с кодом 0.
 cleanup

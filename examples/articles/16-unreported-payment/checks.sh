@@ -581,6 +581,7 @@ if variant no-window-check 's/\s*if \(window\.compareTo[^}]*\}\n//s' "PaidSweep 
     show "$(red_detail "$OUT")"
 fi
 
+unchecked=0
 section "Первоисточники открываются"
 for link in https://www.postgresql.org/docs/current/datatype-datetime.html \
     https://bugs.openjdk.org/browse/JDK-8242504 \
@@ -588,10 +589,15 @@ for link in https://www.postgresql.org/docs/current/datatype-datetime.html \
     https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html; do
     status=$(curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$link" 2>/dev/null); code=$?
     if [ "$code" -ne 0 ]; then
-        note "не проверено, сеть: curl $code — $link"
+        note "не проверено, сеть: curl $code — $link"; unchecked=$((unchecked + 1))
+    elif [[ $link == https://hammerhall.io/* ]] && [ "$status" -ne 200 ]; then
+        fail "$status — $link"
+    elif [ "$status" -ge 500 ]; then   # чужой сайт сломан — это не ошибка статьи, но и не проверка
+        note "не проверено, сайт отвечает $status — $link"; unchecked=$((unchecked + 1))
     elif [ "$status" -lt 400 ]; then
         pass "$status — $link"
     else
         fail "$status — $link"
     fi
 done
+[ "$unchecked" -eq 0 ] || note "не проверено ссылок: $unchecked — сайт или сеть не отвечают, список выше"
