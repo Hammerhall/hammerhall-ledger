@@ -177,8 +177,8 @@ In the tests, the token was supplied by a helper from a testing library,
 one line per test. It took the token from the inside, from the same server
 mechanism, and passed it exactly the way the mechanism expected. One day
 the mechanism was only partly configured, and the server couldn't read the
-token from a real browser. Sign-up from the browser didn't work. Yet 429
-tests, the sign-up tests among them, were green: a person noticed by
+token from a real browser. Sign-up from the browser didn't work. Yet all
+the tests, the sign-up tests among them, were green: a person noticed by
 sending a request by hand.
 
 Worse, the helper replaced the mechanism for the whole run. A correct
@@ -376,18 +376,19 @@ classes and branches stayed red.
 ### The threshold doesn't catch everything
 
 On the team, JaCoCo has a third job, `check`. At the `verify` phase, it
-takes the whole project and requires at least 80% of lines and 70% of
-branches (Article 1). Below the threshold, `./mvnw verify` is red, and the
-pull request doesn't get merged. New code for a task is covered
-completely there.
+takes the whole project and compares its coverage to the threshold
+(Article 1). Below the threshold, `./mvnw verify` is red, and the pull
+request doesn't get merged. New code for a task is covered completely
+there.
 
 The same rules state the main point of this article. Coverage isn't
 proof: a test that doesn't check the result gives coverage and catches
 nothing. That's why the reviewer looks at **what** the test checks.
 
-If `DeadlineScore` were the whole project, the four empty tests would
-pass the 80/70 threshold. Eight lines out of ten give exactly 0.80, and
-75% of the branches are taken. `HollowTest` would even pass the
+Take, for example, a threshold of 80% of lines and 70% of branches. If
+`DeadlineScore` were the whole project, the four empty tests would pass
+it. Eight lines out of ten give exactly 0.80, and 75% of the branches are
+taken. `HollowTest` would even pass the
 requirement for new code. The threshold catches code the tests never
 reached. What they checked there is a question for you and the reviewer.
 
