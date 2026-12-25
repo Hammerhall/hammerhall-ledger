@@ -68,18 +68,23 @@ article_block() {
         on && inside && want { print }' "$ARTICLE"
 }
 
+# psql в контейнере, ответы и ошибки — одним потоком и по порядку. docker exec отдаёт stdout и stderr порознь, и 2>&1
+# снаружи порядка не держит: ERROR попадал в соседний отрезок segment, а «INSERT 0 1» — внутрь строки ошибки.
+# Поэтому потоки сводит оболочка внутри контейнера. Аргументы — для psql; код — как у psql.
+psql_ordered() { docker exec -i "$DB" sh -c 'exec psql "$@" 2>&1' sh "$@" 2>&1; }
+
 # Файл — командой из статьи, из папки open-day: одной транзакцией, до первой ошибки. Аргумент: путь от open-day
 # или полный. Вывод psql; код — как у psql.
-apply() { (cd "$SQL" && docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1 -1 -f - <"$1" 2>&1); }
+apply() { (cd "$SQL" && psql_ordered -U postgres -v ON_ERROR_STOP=1 -1 -f - <"$1"); }
 
 # check.sql — командой из статьи, без ON_ERROR_STOP.
-run_check() { (cd "$SQL" && docker exec -i "$DB" psql -U postgres -f - <check.sql 2>&1); }
+run_check() { (cd "$SQL" && psql_ordered -U postgres -f - <check.sql); }
 
 # Одно значение без рамок таблицы. Аргумент: запрос.
 psql_value() { docker exec "$DB" psql -X -U postgres -tA -c "$1" 2>&1; }
 
 # SQL со стандартного ввода; ошибка не обрывает скрипт и откатывает только свою команду.
-psql_in() { docker exec -i "$DB" psql -X -U postgres -v ON_ERROR_ROLLBACK=on 2>&1; }
+psql_in() { psql_ordered -X -U postgres -v ON_ERROR_ROLLBACK=on; }
 
 # Схема example заново — как свежий контейнер из опытов 3 и 4.
 fresh_example() { psql_value "DROP SCHEMA IF EXISTS example CASCADE; CREATE SCHEMA example" >/dev/null; }
