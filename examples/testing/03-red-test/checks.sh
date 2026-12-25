@@ -335,8 +335,8 @@ fi
 
 unchecked=0
 section "Ссылки статьи открываются"
-for link in https://docs.junit.org/6.0.3/writing-tests/disabling-tests.html \
-    https://docs.junit.org/6.0.3/running-tests/stack-trace-pruning.html \
+for link in https://docs.junit.org/6.1.3/writing-tests/disabling-tests.html \
+    https://docs.junit.org/6.1.3/running-tests/stack-trace-pruning.html \
     https://maven.apache.org/surefire/maven-surefire-plugin/ \
     https://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html \
     https://www.martinfowler.com/articles/nonDeterminism.html \

@@ -127,12 +127,13 @@ JUnit 4, и в нём `public` был обязателен. В песочниц�
 `cannot find symbol`. Пакет `org.junit` он найдёт: внутри лежит JUnit 6,
 `org.junit.jupiter`. А класса `Test` там нет.
 
-Хуже, если JUnit 4 приедет в проект вместе с чужой библиотекой. Тогда
-тест скомпилируется, но сборка, скорее всего, его не запустит, а IDE —
-может. Снова «зелёный только в IDE», как в статье 1. Тесты JUnit 3 и 4
-запускает особый движок JUnit для старых тестов, Vintage, а его
-в песочнице нет. Проверка та же: добавил тест, и число тестов в отчёте
-выросло ровно на столько же.
+Но JUnit 4 может приехать в проект вместе с чужой библиотекой. Тогда
+тест скомпилируется, а запустит ли его сборка, зависит от Surefire.
+Старые тесты запускает особый движок JUnit — Vintage. Surefire 3.6,
+который приходит с Boot 4.2, добавляет его сам. Surefire 3.5 в проекте
+постарше такой тест молча пропустит, а IDE — запустит: снова «зелёный
+только в IDE», как в статье 1. Проверка та же: добавил тест, и число
+тестов в отчёте выросло ровно на столько же.
 
 ### Константа DEADLINE
 
@@ -532,11 +533,11 @@ assertThat(score).isEqualTo(DeadlineScore.FULL);
 
 ## Первоисточники
 
-* [JUnit 6 — Test Classes and Methods](https://docs.junit.org/6.0.3/writing-tests/test-classes-and-methods.html) —
+* [JUnit 6 — Test Classes and Methods](https://docs.junit.org/6.1.3/writing-tests/test-classes-and-methods.html) —
   что JUnit считает тестовым классом и методом и почему `public` не нужен.
-* [JUnit 6 — Display Names](https://docs.junit.org/6.0.3/writing-tests/display-names.html) —
+* [JUnit 6 — Display Names](https://docs.junit.org/6.1.3/writing-tests/display-names.html) —
   `@DisplayName` и что в нём можно писать.
-* [JUnit 6 — Migrating from JUnit 4](https://docs.junit.org/6.0.3/migrating-from-junit4.html) —
+* [JUnit 6 — Migrating from JUnit 4](https://docs.junit.org/6.1.3/migrating-from-junit4.html) —
   чем отличается JUnit 4 из примеров в интернете.
 * [AssertJ — документация](https://assertj.github.io/doc/) — раздел
   Quick start: `import static` и первые проверки.

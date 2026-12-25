@@ -323,7 +323,7 @@ void notSubmittedAfterGraceGetsNothing() {
 На Java 25 это пока только предупреждение. Убрать его можно, если
 подключить Mockito агентом явно, флагом `-javaagent` для Surefire. Как
 это записать в `pom.xml`, показано в разделе 0.3 документации Mockito.
-Boot 4.1 этого сам не делает: ни start.spring.io, ни родительский
+Boot 4.2 этого сам не делает: ни start.spring.io, ни родительский
 `pom.xml` Boot. Мы в песочнице тоже не делаем: статья `pom.xml`
 не меняет.
 

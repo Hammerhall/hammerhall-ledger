@@ -4,7 +4,7 @@
 # Песочница — после статьи 8: Postgres, JPA, Flyway, веб, охрана, Actuator, стенд, объекты-значения. Тесты статьи
 # уже прошли в mvn verify (SeverityConverterTest, IncidentLogAgeTest, IncidentAgeIT, IncidentColumnsIT) — вместе
 # с тестами статей 2–8: IncidentTableIT вставляет строку без новых столбцов, IncidentListIT сверяет JSON ручки.
-# Здесь — лист сборки статьи (Hibernate 7 из BOM Boot 4.1, @JdbcTypeCode с Jackson 3, validate против jsonb,
+# Здесь — лист сборки статьи (Hibernate 7 из BOM Boot 4.2, @JdbcTypeCode с Jackson 3, validate против jsonb,
 # разбор имени метода, show-sql, Testcontainers) и то, что статья обещает словами: миграция на базе со строками,
 # SQL и EXPLAIN на Postgres из docker run (как в статье 3а), тексты ошибок старта, свой маппер JSON у Hibernate,
 # тест, который краснеет от ошибки в имени метода, занятое имя индекса.
@@ -176,7 +176,7 @@ for cls in IncidentTest IncidentTableIT IncidentRepositoryIT IncidentLogIT Incid
 done
 suite_green . example.gameday.GameDayApplicationTests
 
-section "Версии из BOM Boot 4.1: Hibernate 7, Jackson 3 — и нет Jackson 2"
+section "Версии из BOM Boot 4.2: Hibernate 7, Jackson 3 — и нет Jackson 2"
 mvn -B -q -ntp dependency:build-classpath -Dmdep.outputFile=target/cp-test.txt -Dmdep.includeScope=test >/dev/null
 jars=$(tr ':' '\n' <target/cp-test.txt | sed 's#.*/##')
 expect_regex "$jars" '^hibernate-core-7\.[0-9]+\.[0-9]+' "статья: Hibernate 7 (JSON через @JdbcTypeCode с 6.0)"

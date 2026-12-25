@@ -388,7 +388,7 @@ fi
 
 section "Настоящий Lombok и MapStruct — в отдельной папке, мимо песочницы"
 LOMBOK=$(mvn -B -q -ntp help:evaluate -Dexpression=lombok.version -DforceStdout 2>/dev/null)
-expect_regex "$LOMBOK" '^1\.18\.46$' "версию Lombok подставляет родитель Boot 4.1.1: ${LOMBOK:-?}"
+expect_regex "$LOMBOK" '^1\.18\.48$' "версию Lombok подставляет родитель Boot 4.2.1: ${LOMBOK:-?}"
 MAPSTRUCT=""
 BINDING=""
 if [ -f "$ARTICLE" ]; then

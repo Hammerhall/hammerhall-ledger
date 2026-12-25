@@ -339,8 +339,8 @@ section "Ссылки статьи открываются"
 # Ссылки на hammerhall.io — английские адреса, как в статье. Пока английской страницы нет, на сайте открывается
 # русская — тогда проверяется она.
 http_status() { curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$1" 2>/dev/null; }
-for link in https://docs.junit.org/6.0.3/writing-tests/disabling-tests.html \
-    https://docs.junit.org/6.0.3/running-tests/stack-trace-pruning.html \
+for link in https://docs.junit.org/6.1.3/writing-tests/disabling-tests.html \
+    https://docs.junit.org/6.1.3/running-tests/stack-trace-pruning.html \
     https://maven.apache.org/surefire/maven-surefire-plugin/ \
     https://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html \
     https://www.martinfowler.com/articles/nonDeterminism.html \

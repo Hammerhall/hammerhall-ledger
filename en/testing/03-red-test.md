@@ -660,9 +660,9 @@ cases in one test.
 
 ## Sources
 
-* [JUnit 6: Disabling Tests](https://docs.junit.org/6.0.3/writing-tests/disabling-tests.html):
+* [JUnit 6: Disabling Tests](https://docs.junit.org/6.1.3/writing-tests/disabling-tests.html):
   `@Disabled`; the documentation recommends giving a reason;
-* [JUnit 6: Stack Trace Pruning](https://docs.junit.org/6.0.3/running-tests/stack-trace-pruning.html):
+* [JUnit 6: Stack Trace Pruning](https://docs.junit.org/6.1.3/running-tests/stack-trace-pruning.html):
   why there are so few JUnit lines in the stack trace;
 * [Maven Surefire Plugin](https://maven.apache.org/surefire/maven-surefire-plugin/):
   the `*.txt` and `*.xml` reports in `target/surefire-reports`;

@@ -332,7 +332,7 @@ someday, attaching on the fly will be off by default.
 On Java 25 it's still only a warning. You can get rid of it by attaching
 Mockito as an agent explicitly, with the `-javaagent` flag for Surefire.
 Section 0.3 of the Mockito documentation shows how to write this in
-`pom.xml`. Boot 4.1 doesn't do it for you: neither start.spring.io nor
+`pom.xml`. Boot 4.2 doesn't do it for you: neither start.spring.io nor
 Boot's parent `pom.xml`. We don't do it in the sandbox either: this article
 doesn't change `pom.xml`.
 

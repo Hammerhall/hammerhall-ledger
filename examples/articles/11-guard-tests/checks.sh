@@ -453,8 +453,8 @@ section "Первоисточники открываются"
 for link in https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html \
     https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html \
     https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html \
-    https://docs.junit.org/6.0.3/writing-tests/parameterized-classes-and-tests.html \
-    https://docs.junit.org/6.0.3/writing-tests/built-in-extensions.html; do
+    https://docs.junit.org/6.1.3/writing-tests/parameterized-classes-and-tests.html \
+    https://docs.junit.org/6.1.3/writing-tests/built-in-extensions.html; do
     status=$(curl -sSL --retry 3 -m 30 -o /dev/null -w '%{http_code}' "$link" 2>/dev/null); code=$?
     if [ "$code" -ne 0 ]; then
         note "не проверено, сеть: curl $code — $link"; unchecked=$((unchecked + 1))

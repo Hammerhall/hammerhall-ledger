@@ -601,7 +601,7 @@ void roundsToTenths(long members, long total, double expected) { … }
 * [Java SE 25: Enum](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html) —
   `ordinal()`, `name()`, `valueOf` и предупреждение, что `ordinal()`
   большинству не нужен;
-* [Hibernate ORM 7: User Guide](https://docs.hibernate.org/orm/7.0/userguide/html_single/) —
+* [Hibernate ORM 7: User Guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/) —
   раздел Enums: `ORDINAL` и `STRING` (подробно — статья 9);
 * [Spring Boot: ConditionalOnProperty](https://docs.spring.io/spring-boot/api/java/org/springframework/boot/autoconfigure/condition/ConditionalOnProperty.html) —
   таблица «значение настройки → создаётся ли бин» и `matchIfMissing`;

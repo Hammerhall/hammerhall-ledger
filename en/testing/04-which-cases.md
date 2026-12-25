@@ -645,7 +645,7 @@ time, and look at what coverage tells you and what it keeps quiet about.
 
 ## Sources
 
-* [JUnit 6: Parameterized Classes and Tests](https://docs.junit.org/6.0.3/writing-tests/parameterized-classes-and-tests.html):
+* [JUnit 6: Parameterized Classes and Tests](https://docs.junit.org/6.1.3/writing-tests/parameterized-classes-and-tests.html):
   `@CsvSource`, `@NullSource`, implicit conversion (the table of types),
   run names and the JUnit 6 quotes;
 * [AssertJ: Exception assertions](https://assertj.github.io/doc/#assertj-core-exception-assertions):

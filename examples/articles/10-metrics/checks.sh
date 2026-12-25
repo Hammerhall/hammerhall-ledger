@@ -4,7 +4,7 @@
 # Песочница — после статьи 9: Postgres, JPA, Flyway, веб, охрана, Actuator, стенд, объекты-значения, серьёзность.
 # Тесты статьи уже прошли в mvn verify: IncidentMetricsTest на SimpleMeterRegistry, IncidentLogTest
 # и IncidentLogAgeTest с пятой заглушкой, IncidentLogIT — журнал с настоящим IncidentMetrics из MeterRegistry Boot.
-# Здесь — лист сборки статьи (Micrometer 1.17 из BOM Boot 4.1; micrometer-core приносит Actuator;
+# Здесь — лист сборки статьи (Micrometer 1.18 из BOM Boot 4.2; micrometer-core приносит Actuator;
 # @AutoConfigureMetrics вместо @AutoConfigureObservability; countByFixedAtIsNull в SQL; точный вид
 # /actuator/prometheus — 2 или 2.0, есть ли _max) и то, что статья обещает словами: имена и числа в Prometheus,
 # get/find, датчик спрашивает заново, registry.gauge с числом, отрицательная длительность, слабая ссылка
@@ -175,9 +175,9 @@ expect_contains "$(cat pom.xml)" "<artifactId>micrometer-registry-prometheus</ar
     "в pom.xml — micrometer-registry-prometheus, без <version>"
 expect_contains "$(cat "$SECURITY")" "$PROMETHEUS_RULE" "в SecurityConfig — GET /actuator/prometheus только admin"
 
-section "Версии из BOM Boot 4.1: Micrometer 1.17; micrometer-core приносит Actuator"
+section "Версии из BOM Boot 4.2: Micrometer 1.18; micrometer-core приносит Actuator"
 jars=$(tr ':' '\n' <<<"$DEPS" | sed 's#.*/##')
-expect_regex "$jars" '^micrometer-core-1\.17\.[0-9]+\.jar$' "статья: «в Boot 4.1 это Micrometer 1.17»"
+expect_regex "$jars" '^micrometer-core-1\.18\.[0-9]+\.jar$' "статья: «в Boot 4.2 это Micrometer 1.18»"
 core=$(grep -m 1 -oE '^micrometer-core-[0-9][0-9A-Za-z.-]*\.jar$' <<<"$jars" | sed -e 's/^micrometer-core-//' -e 's/\.jar$//')
 expect_contains "$jars" "micrometer-registry-prometheus-$core.jar" \
     "micrometer-registry-prometheus той же версии, что micrometer-core ($core): версию подставил <parent>"

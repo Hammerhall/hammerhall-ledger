@@ -1,6 +1,6 @@
 # Статья 7 «События: JSON всерьёз» — утверждения статьи, которые проверяет прогон.
 # Запускает tools/run_examples.sh из папки собранного примера; функции — tools/checks_lib.sh.
-# Закрывает лист сборки статьи: пример целиком на Java 25 и BOM Boot 4.1 (это mvn verify),
+# Закрывает лист сборки статьи: пример целиком на Java 25 и BOM Boot 4.2 (это mvn verify),
 # getPath и ValueInstantiationException на Jackson из BOM, JSON текстовыми блоками
 # в @MethodSource, тексты javac на 25, предупреждение [serial].
 
@@ -50,7 +50,7 @@ for file in attack-started attack-stopped unknown-kind version-2; do
     expect_file "target/test-classes/game-day/events/$file.json"
 done
 
-section "Версии из BOM Boot 4.1"
+section "Версии из BOM Boot 4.2"
 mvn -B -q -ntp dependency:build-classpath -Dmdep.outputFile=target/cp-test.txt -Dmdep.includeScope=test >/dev/null
 jars=$(tr ':' '\n' <target/cp-test.txt | sed 's#.*/##')
 expect_regex "$jars" '^jackson-databind-3\.1\.[0-9]+\.jar$' "статья: «проверено на Jackson 3.1»"
@@ -276,7 +276,7 @@ BOOT_ARGS=(--server.port=0 --spring.main.banner-mode=off
     --spring.datasource.username=postgres --spring.datasource.password=probe)
 out=$(run_probe example.gameday.events.BootMapperProbe "${BOOT_ARGS[@]}"); code=$?
 expect_ok "$code" "контекст песочницы с бином JsonMapper"
-expect_contains "$out" "бин Boot, FAIL_ON_UNKNOWN_PROPERTIES: false" "Boot 4.1 умолчание Jackson 3 не меняет"
+expect_contains "$out" "бин Boot, FAIL_ON_UNKNOWN_PROPERTIES: false" "Boot 4.2 умолчание Jackson 3 не меняет"
 expect_contains "$out" "бин Boot, запись без аннотации: PlainStarted[" "бин Boot пропускает лишние поля"
 show "$(probe_lines 'бин Boot' "$out")"
 [ "$code" -eq 0 ] || show "$(tail -n 30 <<<"$out")"

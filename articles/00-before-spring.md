@@ -225,7 +225,7 @@ public static TaskKey parse(String raw) {
 <parent>                                      <!-- «родитель»: откуда брать версии -->
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.0</version>
+    <version>4.2.1</version>
 </parent>
 
 <groupId>example</groupId>                   <!-- чей проект -->
@@ -595,7 +595,7 @@ void looksCoveredButChecksNothing() {
   задумали авторы Java;
 * [Maven: Introduction to the Build Lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html) —
   фазы сборки;
-* [JUnit: Parameterized Classes and Tests](https://docs.junit.org/6.0.3/writing-tests/parameterized-classes-and-tests.html) —
+* [JUnit: Parameterized Classes and Tests](https://docs.junit.org/6.1.3/writing-tests/parameterized-classes-and-tests.html) —
   `@CsvSource`, `@ValueSource` и остальные источники данных;
 * [AssertJ](https://assertj.github.io/doc/) — все проверки, которые
   бывают;

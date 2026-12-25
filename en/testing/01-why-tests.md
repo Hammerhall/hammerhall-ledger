@@ -602,7 +602,7 @@ itself what broke.
 
 ## Sources
 
-* [JUnit 6: Annotations](https://docs.junit.org/6.0.3/writing-tests/annotations.html):
+* [JUnit 6: Annotations](https://docs.junit.org/6.1.3/writing-tests/annotations.html):
   `@Test` and JUnit's other markers;
 * [AssertJ: documentation](https://assertj.github.io/doc/): start
   with Quick Start;
@@ -628,7 +628,7 @@ generates a skeleton project in a minute. The fields:
 |---|---|
 | Project | Maven |
 | Language | Java |
-| Spring Boot | 4.1.x, the latest 4.1 |
+| Spring Boot | 4.2.x, the latest 4.2 |
 | Group | `example` |
 | Artifact | `testy` |
 | Package name | `example.testy` |

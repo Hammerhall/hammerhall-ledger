@@ -5,20 +5,22 @@
 # Новая строка нужна, когда пример в CI падает с «in offline mode … has not been downloaded»
 # или «No plugin found for prefix».
 
-# ConsoleLauncher JUnit (dependency:copy): 11–17, testing/04–06 — версия JUnit из BOM Boot 4.1.1
-dependency:get -Dartifact=org.junit.platform:junit-platform-console-standalone:6.0.3
+# ConsoleLauncher JUnit (dependency:copy): 11–17, testing/04–06 — версия JUnit из BOM Boot 4.2.1
+dependency:get -Dartifact=org.junit.platform:junit-platform-console-standalone:6.1.3
 # testing/02: вариант со старым JUnit 4 рядом с JUnit 5; hamcrest-core — версия из BOM Boot, не 1.3 из JUnit 4
 dependency:get -Dartifact=junit:junit:4.13.2
 dependency:get -Dartifact=org.hamcrest:hamcrest-core:3.0
+# testing/02, тот же вариант: движок Vintage Surefire 3.6 добавляет сам — версия JUnit из BOM Boot
+dependency:get -Dartifact=org.junit.vintage:junit-vintage-engine:6.1.3
 # 03b: вариант с @DataJpaTest — в Boot 4 у него свой стартер
-dependency:get -Dartifact=org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1
+dependency:get -Dartifact=org.springframework.boot:spring-boot-starter-data-jpa-test:4.2.1
 # 10: тестовый модуль метрик
-dependency:get -Dartifact=org.springframework.boot:spring-boot-micrometer-metrics-test:4.1.1
+dependency:get -Dartifact=org.springframework.boot:spring-boot-micrometer-metrics-test:4.2.1
 # 16a: WireMock отдельным процессом и вариант со стартером restclient
 dependency:get -Dartifact=org.wiremock:wiremock-standalone:3.13.1
-dependency:get -Dartifact=org.springframework.boot:spring-boot-starter-restclient:4.1.1
-# 17: процессоры аннотаций — Lombok из BOM Boot 4.1.1, MapStruct и связка — из pom.xml части 3
-dependency:get -Dartifact=org.projectlombok:lombok:1.18.46
+dependency:get -Dartifact=org.springframework.boot:spring-boot-starter-restclient:4.2.1
+# 17: процессоры аннотаций — Lombok из BOM Boot 4.2.1, MapStruct и связка — из pom.xml части 3
+dependency:get -Dartifact=org.projectlombok:lombok:1.18.48
 dependency:get -Dartifact=org.mapstruct:mapstruct:1.6.3
 dependency:get -Dartifact=org.mapstruct:mapstruct-processor:1.6.3
 dependency:get -Dartifact=org.projectlombok:lombok-mapstruct-binding:0.2.0
