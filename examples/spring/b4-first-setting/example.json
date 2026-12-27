@@ -1,0 +1,7 @@
+{
+  "article": "spring/b4-first-setting.md",
+  "base": "spring/b3-two-of-a-kind",
+  "delete": [
+    "src/main/resources/application.properties"
+  ]
+}

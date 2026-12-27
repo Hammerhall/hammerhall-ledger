@@ -118,13 +118,21 @@ def url_of(lg: str, rel: str) -> str:
 #  цикла и не начинаются заново. Общего счёта на весь раздел нет: рубрики
 #  читают отдельно.
 #
+#  🔴 Исключение — «Spring шаг за шагом» (22.12, ADR-047): в рубрике два счёта.
+#  У статей о вебе — числа, у статей о Boot — буква впереди: Б1, Б2… В адресе
+#  и в имени файла она латиницей: b1-who-creates ↔ spring/b1-who-creates.md,
+#  без ведущего нуля. Порядок чтения задаёт список циклов (частей): Б1–Б6
+#  стоят раньше 0, Б7… — между 6 и 7. По возрастанию идёт каждый счёт сам
+#  по себе — через все части.
+#
 #  Текст опубликован, если в Ledger есть его файл: адрес 4-web ↔ файл
 #  <рубрика>/04-web.md (attach_sources). Файла нет — «скоро»: номер, адрес
 #  и заголовок уже есть, страницы нет. Статья выходит — её файл ложится
 #  в Ledger, а строке манифеста дают desc (описание для поиска, до 160 знаков).
 #
 #  Цикл без единой вышедшей статьи на странице рубрики свёрнут в строку:
-#  название, номера, описание — «готовится».
+#  название, номера, описание — «готовится». Цикл с "quiet": True до первой
+#  вышедшей статьи не показан вовсе: заранее его не объявляем.
 # ═══════════════════════════════════════════════════════════════════════
 ARTICLES = {
     "key": "articles",
@@ -550,11 +558,13 @@ ALGORITHMS = {
     ],
 }
 
-# Серия к кузнице Spring Web Forge (19.12): одна редакция, сразу для сайта — spring/ в Ledger.
-# Нумерация статей о вебе — с 0, номера и адреса не меняются; циклы идут по порядку чтения («Сервис отвечает» —
-# 0–6). Раздел один на все кузницы Spring (22.12): статьи о Boot встанут сюда своими циклами, с номерами Б1…. Пример — приложение кофейни «Наковальня»: проект Maven песочницы nakovalnya на Spring Boot 4.2,
-# растёт от статьи к статье; CI собирает его из «Примера целиком» (examples/spring/). Решения кузницы
-# не раскрываются, на неё — ссылки «Реши в кузнице».
+# Серия к кузницам Spring (19.12): одна редакция, сразу для сайта — spring/ в Ledger. Раздел один на все кузницы
+# Цеха весны (22.12, ADR-047): части идут по порядку чтения, а не по кузницам. Сначала Boot — «кто собрал программу»,
+# потом веб — «кто отвечает», дальше вперемежку. Счёта два: у веба — с 0, у Boot — с Б1; номера и адреса
+# не меняются, порядок задаёт список частей ниже. Дальше по ADR-047: «Второй филиал» (Б7–Б14) — между «Сервис отвечает»
+# и «Ручка всерьёз». Примеры — кофейня «Наковальня»: у веба её приложение, у Boot — программа для стойки; проект растёт
+# от статьи к статье, CI собирает его из «Примера целиком» (examples/spring/). Решения кузниц не раскрываются,
+# на них — ссылки «Реши в кузнице»; какая кузница у части — ASIDE_FORGE_OF.
 SPRING = {
     "key": "spring",
     "label": "Spring шаг за шагом",
@@ -562,20 +572,51 @@ SPRING = {
     "next_word": "следующая",
     "order": "по порядку, с нуля",
     "back": "Все статьи о Spring",
-    "card": "Веб-сервис на Spring Boot 4 с нуля: запрос и ответ, контроллер, JSON, адрес и тело запроса, статусы. "
-            "Теория к задачам кузницы Spring Web Forge.",
-    "title": "Spring шаг за шагом: веб на Spring Boot 4 с нуля — Iron Ledger",
-    "desc": "Серия о Spring Web на Spring Boot 4: HTTP и curl, контроллер, JSON и Jackson 3, адрес "
-            "и параметры, тело запроса и статусы. С задачами в кузнице.",
-    "og": "Spring шаг за шагом: Spring Web с нуля",
+    "card": "Spring Boot 4 с нуля: кто создаёт объекты программы, запрос и ответ, контроллер, JSON, тело запроса, "
+            "статусы и ошибки. Теория к задачам кузниц Spring.",
+    "title": "Spring шаг за шагом: Spring Boot 4 с нуля — Iron Ledger",
+    "desc": "Серия о Spring Boot 4: бины и конструктор, HTTP и curl, контроллер, JSON и Jackson 3, адрес "
+            "и параметры, тело запроса, статусы и ошибки. С задачами в кузнице.",
+    "og": "Spring шаг за шагом: Spring Boot 4 с нуля",
     "intro": [
-        "Серия о том, как писать веб-сервис на Spring: от первого запроса и ответа до заказа "
-        "с телефона. Каждая статья начинается с задачи; пример — приложение кофейни «Наковальня» "
+        "Серия о том, как писать программу на Spring: кто создаёт её объекты и как веб-сервис отвечает "
+        "на запрос. Каждая статья начинается с задачи; пример — кофейня «Наковальня» "
         "на Spring Boot 4.2 — растёт от статьи к статье, и каждый шаг можно повторить у себя.",
-        "Читай по порядку, с нуля: каждая статья опирается на прошлые. После каждой — "
-        "задачи на ту же тему в кузнице Spring Web Forge.",
+        "Читай по порядку частей: каждая статья опирается на прошлые статьи своей части. После каждой — "
+        "задачи на ту же тему в кузнице.",
     ],
     "cycles": [
+        {
+            "name": "Кто собрал программу",
+            "id": "who-built-the-program",
+            # Часть выходит вместе с кузницей Spring Context Forge — до первой вышедшей статьи её на странице нет.
+            "quiet": True,
+            "lead": "Для тех, кто Spring ещё не видел: что такое бин, кто создаёт объекты программы и отдаёт их "
+                    "друг другу, откуда она берёт настройки и что делает от запуска до закрытия.",
+            "example": "программа для стойки кофейни «Наковальня»",
+            "blurb": "Касса завела свой стоп-лист и продала круассан, которого нет. Сборку программы берёт на себя "
+                     "Spring: стоп-лист один на всех, кофемашина поставщика — тоже бин, а граммы зерна — в настройках.",
+            "items": [
+                {"num": "Б1", "slug": "b1-who-creates", "title": "Кто создаёт объекты, если не ты",
+                 "desc": "Почему вторая копия объекта ломает программу, что такое бин, как @Component и конструктор "
+                         "отдают сборку Spring и что он пишет, когда бина не хватает."},
+                {"num": "Б2", "slug": "b2-foreign-class", "title": "Как сделать бином чужой класс",
+                 "desc": "Часы из Java и кофемашина поставщика — бинами: @Configuration и методы @Bean, параметры "
+                         "и имена бинов, @Import и где Spring ищет классы сам."},
+                {"num": "Б3", "slug": "b3-two-of-a-kind", "title": "Две кофемашины: какую получит бариста",
+                 "desc": "Два бина одного типа: почему приложение не запускается, как назвать нужный через @Qualifier "
+                         "и какой из двух конструкторов возьмёт Spring."},
+                {"num": "Б4", "slug": "b4-first-setting", "title": "Первая настройка: сколько граммов на порцию",
+                 "desc": "Число — из кода в application.yml: @Value, аргумент запуска, переменная окружения и кто "
+                         "из них сильнее; несколько настроек — в одну запись."},
+                {"num": "Б5", "slug": "b5-test-profile", "title": "Профиль для теста: число, которое не меняется",
+                 "desc": "Первый тест на приложение, @SpringBootTest и @ActiveProfiles: у теста свои настройки. "
+                         "Части файла для профиля и группа профилей."},
+                {"num": "Б6", "slug": "b6-start-and-stop", "title": "От запуска до закрытия",
+                 "desc": "Что делает run до первой строки твоего кода; @Lazy и @Scope, прогрев и промывка чужого класса — "
+                         "initMethod и destroyMethod, срок на прощание."},
+            ],
+        },
         {
             "name": "Сервис отвечает",
             "id": "first-time-in-spring",
@@ -611,11 +652,13 @@ SPRING = {
         {
             "name": "Ручка всерьёз",
             "id": "handle-for-real",
-            "lead": "Сервисом пользуются всерьёз: приходят странные заказы, отказов становится больше. "
-                    "Как проверить тело запроса и отказать внятно — одним видом на всех адресах.",
+            "lead": "Сервисом пользуются всерьёз. Как проверить запрос и отказать внятно, отдать длинный список, "
+                    "файл и ответ нужного вида, открыть меню чужому сайту, самому спросить другой сервис "
+                    "и написать тест, который ловит поломку.",
             "example": "приложение кофейни «Наковальня»",
-            "blurb": "Бариста жалуется на заказы без позиций и с гостем из одних пробелов: сервис "
-                     "проверяет тело заказа, называет, что не так, и отвечает отказом одного вида.",
+            "blurb": "Бариста жалуется на заказы без позиций, бухгалтер просит таблицу, соседи — меню на свой "
+                     "сайт, а молоко пора заказывать у поставщика, который иногда молчит. Сервис учится "
+                     "отвечать каждому, и тесты за ним присматривают.",
             "items": [
                 {"num": "7", "slug": "7-validation",
                  "desc": "Проверка тела заказа: @Valid и ограничения полей, вложенные записи и списки, "
@@ -623,6 +666,33 @@ SPRING = {
                 {"num": "8", "slug": "8-errors",
                  "desc": "Ошибки одним языком: @ExceptionHandler и общий обработчик, ProblemDetail "
                          "по RFC 9457, свои поля отказа, 404, 409 и 400 одного вида."},
+                {"num": "9а", "slug": "9a-lists", "title": "Длинный список",
+                 "desc": "Длинный список страницами: номер, размер и предел, отбор по условиям, которых может "
+                         "не быть, порядок из перечисления и 400 на чужое слово."},
+                {"num": "9б", "slug": "9b-shapes", "title": "Один ответ — разные виды",
+                 "desc": "Разные виды одного ответа: своё слово у перечисления — @JsonValue, напитки и десерты "
+                         "в одном списке — @JsonTypeInfo, коротко и подробно — @JsonView."},
+                {"num": "10а", "slug": "10a-formats", "title": "Не только JSON",
+                 "desc": "Один адрес — разные форматы: produces и Accept, таблица CSV, 406; файл в ответе "
+                         "с русским именем — Content-Disposition; HEAD и OPTIONS."},
+                {"num": "10б", "slug": "10b-requests", "title": "Что ещё присылает клиент",
+                 "desc": "Файл в теле запроса — MultipartFile, предел и 413; cookie — ResponseCookie "
+                         "и @CookieValue; ответ на языке гостя — Accept-Language и MessageSource."},
+                {"num": "11", "slug": "11-types", "title": "Свои типы в адресе и в теле",
+                 "desc": "Текст из адреса — сразу в свой тип: Converter, Formatter и WebMvcConfigurer; "
+                         "чужой тип в JSON словами — ValueSerializer из Jackson 3."},
+                {"num": "12", "slug": "12-cors", "title": "Меню на чужом сайте",
+                 "desc": "Почему curl получает ответ, а страница чужого сайта — нет: origin, CORS, "
+                         "предварительный запрос OPTIONS и правила в addCorsMappings."},
+                {"num": "13а", "slug": "13a-rest-client", "title": "Кофейня звонит сама",
+                 "desc": "Сервис сам шлёт запросы: RestClient, GET и POST со своими записями, адрес — "
+                         "в настройках, тест без чужого сервиса — MockRestServiceServer."},
+                {"num": "13б", "slug": "13b-supplier-fails", "title": "Поставщик не отвечает",
+                 "desc": "Чужой сервис отказал или молчит: исключения RestClient, onStatus и свой 502, "
+                         "тайм-ауты и почему заявку нельзя просто повторить."},
+                {"num": "14", "slug": "14-test-catches", "title": "Тест, который ловит поломку",
+                 "desc": "Чего стоит зелёный тест: случаи из договора, границы — @ParameterizedTest, "
+                         "«чего не было» — verifyNoInteractions, и проверка тестов поломками."},
             ],
         },
     ],
@@ -939,17 +1009,27 @@ EN = {
         "next_word": "next",
         "order": "in order, from zero",
         "back": "All articles on Spring",
-        "card": "A web service on Spring Boot 4 from zero: requests, a controller, JSON, the address, "
-                "the request body. The theory behind the Spring Web Forge tasks.",
-        "title": "Spring, Step by Step: the web on Spring Boot 4 from zero — Iron Ledger",
-        "desc": "A series on Spring Web with Spring Boot 4: HTTP and curl, a controller, JSON and Jackson 3, "
-                "the address and parameters, the request body and status codes.",
-        "og": "Spring, Step by Step: a web service from zero",
+        "card": "Spring Boot 4 from zero: who creates the program's objects, requests, a controller, JSON, "
+                "the request body, errors. The theory behind the Spring forges.",
+        "title": "Spring, Step by Step: Spring Boot 4 from zero — Iron Ledger",
+        "desc": "A series on Spring Boot 4: beans and constructors, HTTP and curl, a controller, JSON and Jackson 3, "
+                "parameters, the request body, status codes and errors.",
+        "og": "Spring, Step by Step: Spring Boot 4 from zero",
         "intro": [
-            "A series on writing a web service with Spring, from the first request and response "
-            "to an order sent from a phone.",
+            "A series on writing a program with Spring: who creates its objects, and how a web service "
+            "answers a request.",
         ],
         "cycles": {
+            "who-built-the-program": {
+                "lead": "For those who have never seen Spring: what a bean is, who creates the program's objects "
+                        "and hands them to each other, where settings come from, and what happens from start "
+                        "to shutdown.",
+                "example": "the counter program of a coffee shop",
+                "name": "Who Built the Program",
+                "blurb": "The till made its own list of sold-out items and sold a croissant that wasn't there. "
+                         "Now Spring builds the program: one list for everyone, the supplier's coffee machine "
+                         "is a bean too, and the grams of coffee live in the settings.",
+            },
             "first-time-in-spring": {
                 "lead": "For those who have never seen a Spring application: request and response, "
                         "a controller, JSON, the address and parameters, the request body and status codes.",
@@ -960,12 +1040,14 @@ EN = {
                          "in the request body.",
             },
             "handle-for-real": {
-                "lead": "The service is used for real: odd orders arrive and refusals multiply. How to "
-                        "check the request body and refuse clearly, in one shape on every address.",
+                "lead": "The service is used for real. How to check a request and refuse clearly, return a long "
+                        "list, a file and an answer in the right shape, open the menu to another site, call "
+                        "another service, and write a test that catches a breakage.",
                 "example": "the app of a coffee shop",
                 "name": "The Handle, for Real",
-                "blurb": "The barista complains about orders with no items and guests made of spaces: the "
-                         "service checks the order body, says what is wrong and refuses in one shape.",
+                "blurb": "The barista complains about orders with no items, the accountant wants a table, the "
+                         "neighbours want the menu on their site, and the milk has to be ordered from a "
+                         "supplier who sometimes goes silent. The service answers them all, and tests watch it.",
             },
         },
         "items": {},
@@ -1130,9 +1212,10 @@ META_HINT = {
     "ru": "«> «Цикл» · статья N · читать минут N»",
     "en": "«> \"Cycle\" · Article N · N min read»",
 }
-SLUG_RE = re.compile(r"^(?P<num>\d+[ab]?)-[a-z0-9]+(?:-[a-z0-9]+)*$")
-NUM_RE = re.compile(r"^(?P<n>\d+)(?P<letter>[аб]?)$")
-LATIN = str.maketrans({"а": "a", "б": "b"})
+# Номер: число; буква позади (3а) — текст между вышедшими; Б впереди (Б1) — свой счёт статей о Boot.
+SLUG_RE = re.compile(r"^(?P<num>b?\d+[ab]?)-[a-z0-9]+(?:-[a-z0-9]+)*$")
+NUM_RE = re.compile(r"^(?P<count>Б?)(?P<n>\d+)(?P<letter>[аб]?)$")
+LATIN = str.maketrans({"а": "a", "б": "b", "Б": "B"})      # номер в переводе: 3a, B1; в адресе — строчной: b1
 
 
 # ───────────────────────────────────────────────────────────────────────
@@ -1396,11 +1479,17 @@ def reading_minutes(md: str, lg: str = DEFAULT_LANG) -> int:
 #  Манифест: проверки и порядок
 # ───────────────────────────────────────────────────────────────────────
 def ledger_slug(filename: str) -> str:
-    """01-why-tests.md → 1-why-tests: адрес без ведущего нуля, как в манифесте."""
-    m = re.match(r"^0*(\d+[ab]?)-(.+)\.md$", filename)
+    """01-why-tests.md → 1-why-tests: адрес без ведущего нуля, как в манифесте; b1-who-creates.md — как есть."""
+    m = re.match(r"^(?:0*|(?P<count>b))(?P<num>\d+[ab]?)-(?P<word>.+)\.md$", filename)
     if not m:
-        sys.exit(f"файл Ledger «{filename}» не по образцу «NN-слово.md»")
-    return f"{m.group(1)}-{m.group(2)}"
+        sys.exit(f"файл Ledger «{filename}» не по образцу «NN-слово.md» или «bN-слово.md»")
+    return f"{m.group('count') or ''}{m.group('num')}-{m.group('word')}"
+
+
+def ledger_file(slug: str) -> str:
+    """Обратно: 1-why-tests → 01-why-tests.md, b1-who-creates → b1-who-creates.md."""
+    num = re.match(r"\d+", slug)
+    return f"{int(num.group()):02d}{slug[num.end():]}.md" if num else f"{slug}.md"
 
 
 def src_dir(ledger: Path, lg: str, r: dict) -> Path:
@@ -1445,10 +1534,8 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
                     print(f"  {lg}/{r['key']}/{it['slug']}: цикл «{c['name']}» выпущен на {lg}, "
                           f"а перевода ещё нет (\"untranslated\") — на {lg} «скоро»")
                 elif released and gated:
-                    num = re.match(r"(\d+)([ab]?)", it["slug"])
-                    expect = f"{int(num.group(1)):02d}{num.group(2)}{it['slug'][num.end():]}.md"
                     sys.exit(f"{lg}/{r['key']}/{it['slug']}: цикл «{c['name']}» выпущен на {lg}, "
-                             f"а файла {folder}/{expect} нет — цикл выходит целиком: "
+                             f"а файла {folder}/{ledger_file(it['slug'])} нет — цикл выходит целиком: "
                              f"добавь перевод или сними \"released\"")
                 if on_site and "src" not in it:
                     sys.exit(f"{lg}/{r['key']}/{it['slug']}: страница на сайте есть, а текст "
@@ -1463,7 +1550,7 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
 
 
 def items_of(r: dict) -> list[dict]:
-    """Все тексты рубрики по порядку номеров — через все циклы."""
+    """Все тексты рубрики по порядку чтения — цикл за циклом, как в манифесте."""
     return [it for c in r["cycles"] for it in c["items"]]
 
 
@@ -1482,24 +1569,25 @@ def num_range(r: dict) -> str:
 
 
 def check_manifest() -> None:
-    """Номер — в адресе, адреса уникальны, описание для поиска — до 160 знаков."""
+    """Номер — в адресе, номера идут по порядку, адреса уникальны, описание для поиска — до 160 знаков."""
     for r in RUBRICS:
         if r.get("planned"):
             continue
         seen_slugs, seen_nums = set(), set()
-        last = (-1, "")
+        last: dict[str, tuple[int, str]] = {}       # у каждого счёта рубрики — свой порядок: 0, 1… и Б1, Б2…
         for it in items_of(r):
             nm = NUM_RE.match(it["num"])
             if not nm:
-                sys.exit(f"{r['key']}: номер «{it['num']}» — число, можно с буквой а или б")
+                sys.exit(f"{r['key']}: номер «{it['num']}» — число, можно с буквой а или б (3а) или с Б впереди (Б1)")
             key = (int(nm.group("n")), nm.group("letter"))
-            if key <= last:
-                sys.exit(f"{r['key']}: номер {it['num']} стоит не по порядку — манифест идёт по возрастанию")
-            last = key
+            if key <= last.get(nm.group("count"), (-1, "")):
+                sys.exit(f"{r['key']}: номер {it['num']} стоит не по порядку — каждый счёт идёт по возрастанию")
+            last[nm.group("count")] = key
             m = SLUG_RE.match(it["slug"])
-            if not m or m.group("num") != it["num"].translate(LATIN):
+            num = it["num"].translate(LATIN).lower()
+            if not m or m.group("num") != num:
                 sys.exit(f"{r['key']}: адрес «{it['slug']}» должен начинаться с номера "
-                         f"«{it['num'].translate(LATIN)}-» и состоять из латиницы, цифр и дефисов")
+                         f"«{num}-» и состоять из латиницы, цифр и дефисов")
             if it["slug"] in seen_slugs or it["num"] in seen_nums:
                 sys.exit(f"{r['key']}: номер {it['num']} или адрес {it['slug']} повторяется")
             seen_slugs.add(it["slug"])
@@ -1522,7 +1610,7 @@ RUBRIC_TEXT = ("label", "unit", "next_word", "order", "back", "card", "title", "
 def localize(lg: str) -> list[dict]:
     """
     Манифест на языке lg: номера, адреса и порядок — из RUBRICS, тексты — из оверлея.
-    Для русского — сам RUBRICS. Номер с буквой — латиницей: 3a, а не 3а.
+    Для русского — сам RUBRICS. Номер с буквой — латиницей: 3a, а не 3а; B1, а не Б1.
     """
     if lg == DEFAULT_LANG:
         return RUBRICS
@@ -1555,6 +1643,8 @@ def localize(lg: str) -> list[dict]:
                          + (" и blurb" if "blurb" in c else ""))
             lc = {"id": c["id"], "name": oc["name"], "released": bool(oc.get("released")),
                   "untranslated": list(oc.get("untranslated", ()))}
+            if c.get("quiet"):
+                lc["quiet"] = True
             if "blurb" in c:
                 lc["blurb"] = oc["blurb"]
             lc.update({k: oc[k] for k in ("lead", "example") if k in oc})
@@ -1567,6 +1657,12 @@ def localize(lg: str) -> list[dict]:
             lr["cycles"].append(lc)
         rubrics.append(lr)
     return rubrics
+
+
+def drop_quiet(rubrics: list[dict]) -> None:
+    """Цикл с "quiet": True, из которого ещё ничего не вышло, — ни на странице, ни в счёте серий."""
+    for r in rubrics:
+        r["cycles"] = [c for c in r["cycles"] if not c.get("quiet") or any(is_out(it) for it in c["items"])]
 
 
 def check_localized(lg: str, rubrics: list[dict]) -> None:
@@ -1844,7 +1940,11 @@ SIDE = {
 ASIDE_FORGE = ("streams", f"{FORGE_TASKS} задач на стримы", f"Проверка на сервере, {FORGE_FREE} задач — бесплатно.",
                "/forges", "Решить первую")
 # Рубрика со своей кузницей — своя врезка у «Реши в кузнице»: цифры Stream Forge там были бы неправдой.
+# В рубрике две кузницы — у части с другой кузницей своя строка: рубрика/id цикла.
 ASIDE_FORGE_OF = {
+    "spring/who-built-the-program": ("forge", "Spring Context Forge",
+                                     "Задачи на контейнер Spring и Spring Boot с проверкой на сервере.",
+                                     "/forges", "В кузницу"),
     "spring": ("forge", "Spring Web Forge", "Задачи на Spring Web с проверкой на сервере.", "/forges", "В кузницу"),
 }
 ASIDE_BOOT = ("bootcamp", "Буткемп и лаборатория", "Настоящий проект в команде. Лаборатория идёт сейчас.",
@@ -2157,7 +2257,7 @@ def aside(item: tuple) -> str:
             f'<span>{html.escape(text)}</span><a class="lg-btn" href="{href}">{html.escape(cta)}</a></aside>')
 
 
-def article_body(ctx: dict, r: dict, a: dict, nxt: dict | None) -> tuple[str, str]:
+def article_body(ctx: dict, r: dict, a: dict, cycle: dict, nxt: dict | None) -> tuple[str, str]:
     """Тело статьи «Г» и оглавление-чипы."""
     lg = ctx["lg"]
     t = T[lg]
@@ -2191,7 +2291,7 @@ def article_body(ctx: dict, r: dict, a: dict, nxt: dict | None) -> tuple[str, st
         if name == t["next_h"] and nxt:
             part += f'<p class="lg-nextlink"><a href="{page(lg, r["key"], nxt["slug"])}">{t["next_link"].format(title=html.escape(plain(nxt["title"])))}</a></p>'
         if lg == DEFAULT_LANG and (name == t["forge_h"] or (name == t["next_h"] and not has_forge)):
-            forge = ASIDE_FORGE_OF.get(r["key"], ASIDE_FORGE)
+            forge = ASIDE_FORGE_OF.get(f"{r['key']}/{cycle['id']}") or ASIDE_FORGE_OF.get(r["key"], ASIDE_FORGE)
             part = f'<section class="lg-with-aside"><div>{part}</div>{aside(forge if name == t["forge_h"] else ASIDE_BOOT)}</section>'
         body = body[:start] + part + body[end:]
     return body, toc
@@ -2227,7 +2327,7 @@ def article_page(ctx: dict, r: dict, a: dict, cycle: dict, prev: dict | None, nx
     series_href = f"{page(lg, r['key'])}#{cycle['id']}"
     minutes = t["minutes"].format(min=a["minutes"])
     of_n = t["unit_of"].format(unit=unit, num=a["num"], n=len(cycle["items"]))
-    body, toc = article_body(ctx, r, a, nxt)
+    body, toc = article_body(ctx, r, a, cycle, nxt)
     left = (f'<a href="{series_href}"><span>{html.escape(t["series_back"].format(name=cycle["name"], arts=form(lg, len(cycle["items"]), "art")))}</span>'
             f'<b>{t["all_series"]}</b></a>')
     if nxt:
@@ -2409,6 +2509,8 @@ def main() -> None:
         attach_sources(ledger, out_of(lg), lg, rubrics, live)
         sites[lg] = rubrics
     check_manifest()
+    for lg in built:
+        drop_quiet(sites[lg])
     for lg in built[1:]:
         check_localized(lg, sites[lg])
 

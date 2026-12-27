@@ -91,17 +91,22 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
     expect(article).toContain(`Проверка на сервере, ${STREAM_FACTS.free} задач — бесплатно.`);
   });
 
-  it('«Spring шаг за шагом»: у «Реши в кузнице» — Spring Web Forge, без цифр и цены Stream Forge; задачи — по подписке', () => {
+  it('«Spring шаг за шагом»: у «Реши в кузнице» — кузница своей части, без цифр и цены Stream Forge; задачи — по подписке', () => {
+    // Статьи о Boot (b1-…) — теория к Spring Context Forge, о вебе — к Spring Web Forge (26.12). Номера задач в двух
+    // кузницах совпадают, поэтому чужая кузница в ссылке — не опечатка в одной букве, а другая задача.
     const articles = [...docs].filter(([file]) => /\/ledger\/spring\/[^/]+\/index\.html$/.test(file));
     expect(articles.length).toBeGreaterThanOrEqual(5);
     for (const [file, d] of articles) {
+      const boot = /\/spring\/b\d/.test(file);
       const card = d.querySelector('.lg-with-aside .lg-card')?.textContent ?? '';
-      expect(card, file).toContain('Spring Web Forge');
+      expect(card, file).toContain(boot ? 'Spring Context Forge' : 'Spring Web Forge');
       expect(card, file).not.toMatch(/стрим|бесплатн|подписк|\d/);
       const tasks = [...d.querySelectorAll('.lg-art a[href*="/forge/"]')];
       expect(tasks.length, file).toBeGreaterThan(1);
       for (const a of tasks) {
-        expect(a.getAttribute('href'), file).toMatch(/^https:\/\/hammerhall\.io\/forge\/spring-web-forge\/task\/[A-Z][a-z]{2}Code\d{4}$/);
+        expect(a.getAttribute('href'), file).toMatch(boot
+          ? /^https:\/\/hammerhall\.io\/forge\/spring-context-forge\/task\/[A-Z][a-z]{2}Code\d{4}$/
+          : /^https:\/\/hammerhall\.io\/forge\/spring-web-forge\/task\/[A-Z][a-z]{2}Code\d{4}$/);
         expect(a.parentElement?.textContent?.replace(/\s+/g, ' '), file).toContain(`${a.textContent} · по подписке`);
       }
     }
@@ -116,7 +121,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
       expect.stringMatching(/^Фабрика данных15 статей · ≈ .* → \/ledger\/data$/),
       expect.stringMatching(/^Стримы11 статей · 2 серии · ≈ .* → \/ledger\/streams$/),
       expect.stringMatching(/^Алгоритмы19 статей · 3 серии · ≈ .* → \/ledger\/algorithms$/),
-      expect.stringMatching(/^Spring шаг за шагом9 статей · 2 серии · ≈ .* → \/ledger\/spring$/),
+      expect.stringMatching(/^Spring шаг за шагом24 статьи · 3 серии · ≈ .* → \/ledger\/spring$/),
     ]);
     expect(d.querySelector('.lg-tile.on b')?.textContent).toBe('Статьи');
     const stage = d.querySelector('.lg-stage');
