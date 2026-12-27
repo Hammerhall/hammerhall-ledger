@@ -3,8 +3,8 @@
 [![Сборка и примеры статей](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
 Статьи для начинающих Java-разработчиков от Hammerhall: Stream API шаг за шагом,
-алгоритмы на стримах, Spring Web с нуля, дорога к Spring Boot, тесты,
-своя база данных.
+алгоритмы на стримах, Spring Boot и веб-сервис с нуля, дорога
+к Spring Boot, тесты, своя база данных.
 
 **Читать удобнее на сайте → [hammerhall.io/ledger](https://hammerhall.io/ledger)**
 
@@ -18,9 +18,9 @@
 
 # Кузни
 
-Теория к задачам кузниц Stream Forge и Spring Web Forge. Пример во всех
-статьях — кофейня «Наковальня»: её заказы, а в «Spring шаг за шагом» —
-её приложение.
+Теория к задачам кузниц Stream Forge, Spring Context Forge и Spring Web
+Forge. Пример во всех статьях — кофейня «Наковальня»: её заказы,
+а в «Spring шаг за шагом» — программа для стойки и приложение.
 
 ## Стримы в Java
 
@@ -103,10 +103,28 @@ Java Stream API от первого `filter` до своего коллекто�
 
 ## Spring шаг за шагом
 
-Веб-сервис на Spring Boot 4 с нуля — теория к задачам кузницы
-Spring Web Forge. Пример — приложение кофейни «Наковальня»: проект
-Maven на Spring Boot 4.2, который растёт от статьи к статье; его код
-собирает и проверяет каждый прогон.
+Spring Boot 4 с нуля: кто создаёт объекты программы и как веб-сервис
+отвечает на запрос. Теория к задачам двух кузниц: «Кто собрал программу» —
+Spring Context Forge, остальные части — Spring Web Forge. Пример — кофейня
+«Наковальня»: проект Maven на Spring Boot 4.2, который растёт от статьи
+к статье; его код собирает и проверяет каждый прогон.
+
+Части стоят в порядке чтения. У статей о Boot номера с буквой: Б1, Б2.
+
+### Кто собрал программу
+
+Для тех, кто Spring ещё не видел: что такое бин, кто создаёт объекты
+программы и отдаёт их друг другу, откуда она берёт настройки и что делает
+от запуска до закрытия.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| Б1 | [Кто создаёт объекты, если не ты](https://hammerhall.io/ledger/spring/b1-who-creates) | [md](spring/b1-who-creates.md) | [пример](examples/spring/b1-who-creates) |
+| Б2 | [Как сделать бином чужой класс](https://hammerhall.io/ledger/spring/b2-foreign-class) | [md](spring/b2-foreign-class.md) | [пример](examples/spring/b2-foreign-class) |
+| Б3 | [Две кофемашины: какую получит бариста](https://hammerhall.io/ledger/spring/b3-two-of-a-kind) | [md](spring/b3-two-of-a-kind.md) | [пример](examples/spring/b3-two-of-a-kind) |
+| Б4 | [Первая настройка: сколько граммов на порцию](https://hammerhall.io/ledger/spring/b4-first-setting) | [md](spring/b4-first-setting.md) | [пример](examples/spring/b4-first-setting) |
+| Б5 | [Профиль для теста: число, которое не меняется](https://hammerhall.io/ledger/spring/b5-test-profile) | [md](spring/b5-test-profile.md) | [пример](examples/spring/b5-test-profile) |
+| Б6 | [От запуска до закрытия](https://hammerhall.io/ledger/spring/b6-start-and-stop) | [md](spring/b6-start-and-stop.md) | [пример](examples/spring/b6-start-and-stop) |
 
 ### Сервис отвечает
 
@@ -126,13 +144,24 @@ JSON, адрес и параметры, тело запроса и статус�
 
 ### Ручка всерьёз
 
-Сервисом пользуются всерьёз: приходят странные заказы, отказов становится больше. Как проверить
-тело запроса и отказать внятно — одним видом на всех адресах.
+Сервисом пользуются всерьёз. Как проверить запрос и отказать внятно,
+отдать длинный список, файл и ответ нужного вида, открыть меню чужому
+сайту, самому спросить другой сервис и написать тест, который ловит
+поломку.
 
 | № | Статья | Текст | Код |
 |---|---|---|---|
 | 7 | [Плохой заказ — внятный отказ](https://hammerhall.io/ledger/spring/7-validation) | [md](spring/07-validation.md) | [пример](examples/spring/07-validation) |
 | 8 | [Ошибки одним языком](https://hammerhall.io/ledger/spring/8-errors) | [md](spring/08-errors.md) | [пример](examples/spring/08-errors) |
+| 9а | [Длинный список](https://hammerhall.io/ledger/spring/9a-lists) | [md](spring/09a-lists.md) | [пример](examples/spring/09a-lists) |
+| 9б | [Один ответ — разные виды](https://hammerhall.io/ledger/spring/9b-shapes) | [md](spring/09b-shapes.md) | [пример](examples/spring/09b-shapes) |
+| 10а | [Не только JSON](https://hammerhall.io/ledger/spring/10a-formats) | [md](spring/10a-formats.md) | [пример](examples/spring/10a-formats) |
+| 10б | [Что ещё присылает клиент](https://hammerhall.io/ledger/spring/10b-requests) | [md](spring/10b-requests.md) | [пример](examples/spring/10b-requests) |
+| 11 | [Свои типы в адресе и в теле](https://hammerhall.io/ledger/spring/11-types) | [md](spring/11-types.md) | [пример](examples/spring/11-types) |
+| 12 | [Меню на чужом сайте](https://hammerhall.io/ledger/spring/12-cors) | [md](spring/12-cors.md) | [пример](examples/spring/12-cors) |
+| 13а | [Кофейня звонит сама](https://hammerhall.io/ledger/spring/13a-rest-client) | [md](spring/13a-rest-client.md) | [пример](examples/spring/13a-rest-client) |
+| 13б | [Поставщик не отвечает](https://hammerhall.io/ledger/spring/13b-supplier-fails) | [md](spring/13b-supplier-fails.md) | [пример](examples/spring/13b-supplier-fails) |
+| 14 | [Тест, который ловит поломку](https://hammerhall.io/ledger/spring/14-test-catches) | [md](spring/14-test-catches.md) | [пример](examples/spring/14-test-catches) |
 
 ---
 
@@ -243,8 +272,8 @@ Spring Boot 4, как приложение хранит данные и отве
 ## Прочитал — закрепи
 
 К статьям о стримах и алгоритмах есть задачи в кузнице **Stream Forge**,
-к «Spring шаг за шагом» — в кузнице **Spring Web Forge**. Ссылки на задачи —
-в конце статей.
+к «Spring шаг за шагом» — в кузницах **Spring Context Forge** и **Spring Web
+Forge**. Ссылки на задачи — в конце статей.
 → **[Начать бесплатно на hammerhall.io](https://hammerhall.io/register)**
 
 Хочешь учиться в команде, на настоящем проекте, —
