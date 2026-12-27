@@ -1097,7 +1097,7 @@ T = {
         "full_example": "## Пример целиком",
         # ── «Г» (30.11, концепт: LedgerG, ArticleG) ──
         "forms": {"txt": ("текст", "текста", "текстов"), "art": ("статья", "статьи", "статей"),
-                  "ser": ("серия", "серии", "серий")},
+                  "ser": ("серия", "серии", "серий"), "task": ("задача", "задачи", "задач")},
         "sections": ("Один раздел", "Два раздела", "Три раздела", "Четыре раздела", "Пять разделов", "Шесть разделов",
                      "Семь разделов"),
         "hero_kick": "Статьи · Iron Ledger · {n} · бесплатно",
@@ -1119,6 +1119,7 @@ T = {
         "where_aria": "Где ты",
         "toc_aria": "Содержание статьи",
         "unit_of": "{unit} {num} из {n}",
+        "unit_num": "{unit} {num}",             # серия продолжает нумерацию раздела — «из n» спорило бы с номером
         "key_label": "Главное",
         "checked": "Отмечено: {k} из {n}",
         "check_h": "Проверь себя",
@@ -1184,6 +1185,7 @@ T = {
         "where_aria": "You are here",
         "toc_aria": "Contents",
         "unit_of": "{unit} {num} of {n}",
+        "unit_num": "{unit} {num}",
         "key_label": "Key point",
         "checked": "Checked: {k} of {n}",
         "check_h": "Check yourself",
@@ -1893,11 +1895,23 @@ def breadcrumbs_ld(trail: list[tuple[str, str]]) -> dict:
 #  🔑 Серии — «сцена», как MorphStage сайта: выбранная — большой карточкой
 #  слева, остальные — столбцом справа. Сцену собирает ledger.js; без скрипта
 #  серии идут подряд, каждая целиком.
-#  🔑 Цифры кузницы — те же, что STREAM_FACTS сайта (снимок платформы 19.11,
-#  владелец 30.11: «как в концепте»); копия — contract/site.json, сверяет
-#  src/ledgerConcept.test.ts этой папки.
+#  🔑 Цифры кузницы — снимок витрины платформы (27.12; до него — 19.11, «как
+#  в концепте»); копия — contract/site.json, сверяет src/ledgerConcept.test.ts
+#  этой папки. Выпуск кузницы поменял число задач — поправь здесь и там.
 # ───────────────────────────────────────────────────────────────────────
-FORGE_TASKS, FORGE_FREE = 638, 35
+FORGE_TASKS, FORGE_FREE = 834, 35
+
+
+def form(lg: str, n: int, key: str) -> str:
+    """«21 статья», «3 серии», «44 текста»; по-английски — 1 article, 2 articles."""
+    f = T[lg]["forms"][key]
+    if lg == "ru":
+        k = n % 100
+        w = f[2] if 11 <= k <= 14 else f[0] if k % 10 == 1 else f[1] if 2 <= k % 10 <= 4 else f[2]
+    else:
+        w = f[0] if n == 1 else f[1]
+    return f"{n} {w}"
+
 
 def icon(key: str, size: int = 44) -> str:
     """Живой значок плашкой — одним видом с сайтом (владелец 23.12). Рисунки — icons.py, движение — assets/icons.css.
@@ -1909,7 +1923,7 @@ def icon(key: str, size: int = 44) -> str:
 
 # Промо Hammerhall — только по-русски: приложение пока русское (как «Попробовать руками» раньше).
 PROMOS = (
-    ("forge", "Кузница", f"Stream Forge: {FORGE_TASKS} задач с проверкой на сервере, {FORGE_FREE} — бесплатно.",
+    ("forge", "Кузница", f"Stream Forge: {form('ru', FORGE_TASKS, 'task')} с проверкой на сервере, {FORGE_FREE} — бесплатно.",
      "/forges", "В кузницу"),
     ("foundries", "Литейные", "82 изделия в 13 сериях: свой язык, свой Git, свой Spring. Скоро.",
      "/foundries", "К литейным"),
@@ -1925,7 +1939,7 @@ SIDE = {
     "data": ("bootcamp", "Буткемп и лаборатория",
              "Настоящий проект в команде, с ревью. Лаборатория идёт сейчас.",
              "/bootcamp", "О форматах"),
-    "streams": ("forge", f"{FORGE_TASKS} задач на стримы",
+    "streams": ("forge", f"{form('ru', FORGE_TASKS, 'task')} на стримы",
                 f"Stream Forge: проверка на сервере, {FORGE_FREE} задач — бесплатно. Прочитал — сразу решай.",
                 "/forges", "В Stream Forge"),
     "algorithms": ("forge", "Задачи — в Stream Forge",
@@ -1937,7 +1951,7 @@ SIDE = {
                "/forges", "В Spring Web Forge"),
 }
 # Рядом с «Реши в кузнице» и «Что дальше» в статье (концепт ArticleG, ArticleG2).
-ASIDE_FORGE = ("streams", f"{FORGE_TASKS} задач на стримы", f"Проверка на сервере, {FORGE_FREE} задач — бесплатно.",
+ASIDE_FORGE = ("streams", f"{form('ru', FORGE_TASKS, 'task')} на стримы", f"Проверка на сервере, {FORGE_FREE} задач — бесплатно.",
                "/forges", "Решить первую")
 # Рубрика со своей кузницей — своя врезка у «Реши в кузнице»: цифры Stream Forge там были бы неправдой.
 # В рубрике две кузницы — у части с другой кузницей своя строка: рубрика/id цикла.
@@ -1949,17 +1963,6 @@ ASIDE_FORGE_OF = {
 }
 ASIDE_BOOT = ("bootcamp", "Буткемп и лаборатория", "Настоящий проект в команде. Лаборатория идёт сейчас.",
               "/bootcamp", "О форматах")
-
-
-def form(lg: str, n: int, key: str) -> str:
-    """«21 статья», «3 серии», «44 текста»; по-английски — 1 article, 2 articles."""
-    f = T[lg]["forms"][key]
-    if lg == "ru":
-        k = n % 100
-        w = f[2] if 11 <= k <= 14 else f[0] if k % 10 == 1 else f[1] if 2 <= k % 10 <= 4 else f[2]
-    else:
-        w = f[0] if n == 1 else f[1]
-    return f"{n} {w}"
 
 
 def low_min(it: dict) -> int:
@@ -2297,6 +2300,12 @@ def article_body(ctx: dict, r: dict, a: dict, cycle: dict, nxt: dict | None) -> 
     return body, toc
 
 
+def own_numbers(items: list[dict]) -> bool:
+    """Номера серии — её собственный счёт (0–6 из 7, Б1–Б6 из 6). Серия, что продолжает нумерацию раздела
+    (7–14 при одиннадцати статьях), «из n» не получает: выходило «статья 14 из 11»."""
+    return all(int(re.sub(r"\D", "", str(a["num"]))) <= len(items) for a in items)
+
+
 def article_page(ctx: dict, r: dict, a: dict, cycle: dict, prev: dict | None, nxt: dict | None,
                  upcoming: list[dict], where: str) -> str:
     lg = ctx["lg"]
@@ -2326,7 +2335,7 @@ def article_page(ctx: dict, r: dict, a: dict, cycle: dict, prev: dict | None, nx
     }
     series_href = f"{page(lg, r['key'])}#{cycle['id']}"
     minutes = t["minutes"].format(min=a["minutes"])
-    of_n = t["unit_of"].format(unit=unit, num=a["num"], n=len(cycle["items"]))
+    of_n = t["unit_of" if own_numbers(cycle["items"]) else "unit_num"].format(unit=unit, num=a["num"], n=len(cycle["items"]))
     body, toc = article_body(ctx, r, a, cycle, nxt)
     left = (f'<a href="{series_href}"><span>{html.escape(t["series_back"].format(name=cycle["name"], arts=form(lg, len(cycle["items"]), "art")))}</span>'
             f'<b>{t["all_series"]}</b></a>')
