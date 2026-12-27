@@ -145,6 +145,7 @@ jobs:
             UserKnownHostsFile $HOME/.ssh/ledger_known_hosts
             StrictHostKeyChecking yes
             ConnectTimeout 15
+            ConnectionAttempts 5
           CFG
 
       - name: Already live?
@@ -176,7 +177,8 @@ jobs:
         if: steps.ready.outputs.ready == 'true' && steps.live.outputs.skip != 'true'
         run: |
           for p in ledger en/ledger; do
-            curl -fsS --max-time 20 -o "$RUNNER_TEMP/page.html" "https://hammerhall.io/$p"
+            curl -fsS --connect-timeout 10 --max-time 20 --retry 5 --retry-delay 20 --retry-all-errors \
+              -o "$RUNNER_TEMP/page.html" "https://hammerhall.io/$p"
             cmp -s "$RUNNER_TEMP/page.html" "$RUNNER_TEMP/site/$p/index.html" || { echo "::error::на https://hammerhall.io/$p не эта сборка"; exit 1; }
           done
           echo "✅ hammerhall.io/ledger и /en/ledger — эта сборка"

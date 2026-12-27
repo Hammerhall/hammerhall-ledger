@@ -85,10 +85,19 @@ describe('части рубрики и номера с буквой', { timeout:
       for (const row of rows(rubric)) {
         expect(row.href.startsWith(`/ledger/${rubric}/${latin(row.num)}-`), `${row.num} → ${row.href}`).toBe(true);
         const article = docs.get(row.href)!;
-        expect(text(article.querySelector('.lg-where [aria-current]')), row.href).toMatch(new RegExp(`^статья ${row.num} из \\d+$`));
+        expect(text(article.querySelector('.lg-where [aria-current]')), row.href).toMatch(new RegExp(`^статья ${row.num}( из \\d+)?$`));
         expect(text(article.querySelector('.lg-kick')), row.href).toContain(` · статья ${row.num} · `);
       }
     }
+  });
+
+  it('🔴 «статья n из m»: номер не больше счёта; серия, что продолжает нумерацию раздела, — без «из m»', () => {
+    for (const [address, article] of docs) {
+      const place = /^(?:статья|article) \D*(\d+)\D* (?:из|of) (\d+)$/i.exec(text(article.querySelector('.lg-where [aria-current]')));
+      if (place) expect(Number(place[1]), address).toBeLessThanOrEqual(Number(place[2]));
+    }
+    expect(text(docs.get('/ledger/spring/8-errors')!.querySelector('.lg-where [aria-current]'))).toBe('статья 8');
+    expect(text(docs.get('/ledger/spring/6-test')!.querySelector('.lg-where [aria-current]'))).toBe('статья 6 из 7');
   });
 
   it('🔴 «дальше» ведёт по списку рубрики — внутри части и через её границу; «назад» — к своей части', () => {

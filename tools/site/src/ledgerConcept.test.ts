@@ -3,6 +3,8 @@ import site from '../contract/site.json';
 import ledgerCss from '../public/ledger/ledger.css?raw';
 
 const STREAM_FACTS = site.streamFacts;
+/** «834 задачи», «35 задач»: слово при числе — по правилам языка, а не как было при прежнем числе. */
+const tasksSay = (n: number) => `${n} ${({ one: 'задача', few: 'задачи' } as Record<string, string>)[new Intl.PluralRules('ru').select(n)] ?? 'задач'}`;
 
 /**
  * Раздел статей — как в концепте «Г» (01.12, владелец 30.11: «леджер тоже по концепту»).
@@ -83,11 +85,11 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
 
   it('цифры кузницы в промо — те же, что на сайте', () => {
     const index = page('');
-    expect(index).toContain(`Stream Forge: ${STREAM_FACTS.tasks} задач с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
+    expect(index).toContain(`Stream Forge: ${tasksSay(STREAM_FACTS.tasks)} с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
     // У «Стримов» с 11-й две серии: блока справа на странице рубрики больше нет, цифры — в промо и у статей.
-    expect(page('streams/')).toContain(`Stream Forge: ${STREAM_FACTS.tasks} задач с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
+    expect(page('streams/')).toContain(`Stream Forge: ${tasksSay(STREAM_FACTS.tasks)} с проверкой на сервере, ${STREAM_FACTS.free} — бесплатно.`);
     const article = page('streams/1-stream-instead-of-loop/');
-    expect(article).toContain(`${STREAM_FACTS.tasks} задач на стримы`);
+    expect(article).toContain(`${tasksSay(STREAM_FACTS.tasks)} на стримы`);
     expect(article).toContain(`Проверка на сервере, ${STREAM_FACTS.free} задач — бесплатно.`);
   });
 
