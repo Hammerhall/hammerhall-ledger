@@ -4,7 +4,8 @@
 
 Статьи для начинающих Java-разработчиков от Hammerhall: Stream API шаг за шагом,
 алгоритмы на стримах, Spring Boot и веб-сервис с нуля, дорога
-к Spring Boot, тесты, своя база данных.
+к Spring Boot, тесты, проверки пул-реквеста,
+своя база данных.
 
 **Читать удобнее на сайте → [hammerhall.io/ledger](https://hammerhall.io/ledger)**
 
@@ -195,6 +196,31 @@ JSON, адрес и параметры, тело запроса и статус�
 | 13 | [Проверка у того, кто скачал: почему манифеста мало и как загрузить набор в Postgres](https://hammerhall.io/ledger/data/13-check-after-download) | [md](data/13-check-after-download.md) | [пример](examples/data/13-check-after-download) |
 | 14 | [Имена, которых нет: выдуманные люди в тестовых данных и внутренние слова в выпуске](https://hammerhall.io/ledger/data/14-names-that-dont-exist) | [md](data/14-names-that-dont-exist.md) | [пример](examples/data/14-names-that-dont-exist) |
 | 15 | [Спецификация, код и сверка: почему описание данных врёт и как поймать это тестом](https://hammerhall.io/ledger/data/15-spec-code-reconcile) | [md](data/15-spec-code-reconcile.md) | [пример](examples/data/15-spec-code-reconcile) |
+
+---
+
+# Assurance
+
+Как держать порядок в мире, где живёт код: проверки пул-реквеста, которым
+можно верить. Пример — город, у ворот которого смотрят, что везут в его
+лавки: песочница `vorota` с правилами на Java 25. У каждого правила есть
+плохой образец, и каждый прогон проверяет, что правило на нём краснеет.
+
+## Проверка, которой можно верить
+
+Проверки, которые стоят между пул-реквестом и `main`, — и как узнать, что
+зелёное у них настоящее.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| 1 | [Сначала проверка, потом слияние: обязательная проверка на GitHub](https://hammerhall.io/ledger/assurance/1-check-before-merge) | [md](assurance/01-check-before-merge.md) | [пример](examples/assurance/01-check-before-merge) |
+| 2 | [Проверка, которая никогда не краснеет: continue-on-error, tee и ещё три способа](https://hammerhall.io/ledger/assurance/2-check-that-never-fails) | [md](assurance/02-check-that-never-fails.md) | [пример](examples/assurance/02-check-that-never-fails) |
+| 3 | [Проверка — тоже зависимость: общий workflow по SHA, а не по метке](https://hammerhall.io/ledger/assurance/3-gates-as-dependency) | [md](assurance/03-gates-as-dependency.md) | [пример](examples/assurance/03-gates-as-dependency) |
+| 4 | [Сколько прав нужно проверке: `permissions`, `GITHUB_TOKEN` и ответ 403](https://hammerhall.io/ledger/assurance/4-token-rights) | [md](assurance/04-token-rights.md) | [пример](examples/assurance/04-token-rights) |
+| 5 | [Действия GitHub Actions только по SHA — и lock-файл](https://hammerhall.io/ledger/assurance/5-pinned-actions) | [md](assurance/05-pinned-actions.md) | [пример](examples/assurance/05-pinned-actions) |
+| 6 | [Секрет, который «удалили» следующим слоем: что остаётся в образе Docker](https://hammerhall.io/ledger/assurance/6-secret-in-a-layer) | [md](assurance/06-secret-in-a-layer.md) | [пример](examples/assurance/06-secret-in-a-layer) |
+| 7 | [Откуда взялся Maven: `mvnw`, контрольная сумма и зеркало](https://hammerhall.io/ledger/assurance/7-build-wrapper) | [md](assurance/07-build-wrapper.md) | [пример](examples/assurance/07-build-wrapper) |
+| 8 | [Скан смотрел на вчерашний образ: кеш Docker и старые пакеты](https://hammerhall.io/ledger/assurance/8-stale-layer) | [md](assurance/08-stale-layer.md) | [пример](examples/assurance/08-stale-layer) |
 
 ---
 

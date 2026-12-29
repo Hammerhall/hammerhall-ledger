@@ -2,7 +2,7 @@
 """
 Iron Ledger — сборка раздела hammerhall.io/ledger. Живёт в hammerhall-ledger, рядом с текстами (с 03.12).
 
-Тексты пишутся в Markdown — <рубрика>/<NN>-<слово>.md (articles/, testing/, data/, streams/, algorithms/, spring/),
+Тексты пишутся в Markdown — <рубрика>/<NN>-<слово>.md (articles/, testing/, assurance/, data/, streams/, algorithms/, spring/),
 переводы — en/<рубрика>/…, — а на сайт уходят готовыми HTML-страницами: сборка кладёт их в
 tools/site/public/ (ledger/ и en/ledger/), конвейер Ledger выкладывает эту папку на сайт.
 Сайт их только показывает: React и зависимости сайта в сборке не участвуют.
@@ -21,7 +21,7 @@ Ledger; выпуск циклом, пары hreflang, переключатель
 en/ — собирается только русский. Как устроено — «Языки» в README.md рядом.
 
 🔴 С 09.10 раздел — библиотека из рубрик: «Статьи», «Тесты», «Стримы»,
-«Алгоритмы», с 19.12 — «Spring по шагам» (с 22.12 — «Spring шаг за шагом»), с 24.12 — «Фабрика данных». «Истории слов» с 14.11 — в газете gm.hammerhall.io/words, из раздела
+«Алгоритмы», с 19.12 — «Spring по шагам» (с 22.12 — «Spring шаг за шагом»), с 24.12 — «Фабрика данных», с 27.12 — «Assurance». «Истории слов» с 14.11 — в газете gm.hammerhall.io/words, из раздела
 убраны полностью (16.11); старые адреса уводит в газету сам сайт. Адреса — /ledger/<рубрика>/<номер>-<слово>,
 по-английски; подписи на сайте — по-русски.
 
@@ -285,6 +285,71 @@ TESTING = {
                 {"num": "5", "slug": "5-test-that-checks-nothing", "title": "Тест, который ничего не проверяет", "desc": "Тест, который не умеет краснеть: как его починить, что покрытие JaCoCo показывает и о чём молчит, и проверка поломкой кода."},
                 {"num": "6", "slug": "6-stubs", "title": "Когда вокруг твоего кода другой код", "desc": "Заглушки руками и Mockito: подмена базы, чужого сервиса и часов, и что подменять не нужно."},
                 {"num": "7", "slug": "7-real-database", "title": "Тест с настоящей базой", "desc": "Что ловит только настоящая база: Postgres в Docker через Testcontainers и Flyway, общая база тестов без взаимных падений."},
+            ],
+        },
+    ],
+}
+
+# Серия Assurance (27.12): одна редакция, сразу для сайта — assurance/ в Ledger. Стоит между разделами лаборатории
+# и кузен. Нумерация с 1, сквозная через все циклы; номер — по порядку выхода. Пример — песочница vorota: правила для
+# пул-реквеста на Java, у каждого плохой образец; следующие статьи растут от песочницы статьи 2. CI собирает их из «Примера
+# целиком» (examples/assurance/).
+ASSURANCE = {
+    "key": "assurance",
+    "label": "Assurance",
+    "unit": "Статья",
+    "next_word": "следующая",
+    "order": "по порядку",
+    "back": "Все статьи Assurance",
+    "card": "Как держать порядок в мире, где живёт код: проверки пул-реквеста, которым можно верить.",
+    "title": "Assurance: как держать порядок в мире, где живёт код — Iron Ledger",
+    "desc": "Серия о проверках пул-реквеста на GitHub: обязательная проверка, ложное зелёное, "
+            "общий workflow по SHA, права токена. Примеры на Java 25.",
+    "og": "Assurance: как держать порядок в мире, где живёт код",
+    "intro": [
+        "Серия о проверках, которые стоят между пул-реквестом и main: как их написать, почему "
+        "зелёному не всегда можно верить и кто проверяет саму проверку. Каждая статья начинается "
+        "с беды, а пример собирается и краснеет на твоём компьютере.",
+        "Начни со статей 1 и 2: в них песочница, от которой растут остальные.",
+    ],
+    "cycles": [
+        {
+            "name": "Проверка, которой можно верить",
+            "id": "check-you-can-trust",
+            "lead": "Проверки, которые стоят между пул-реквестом и main, — и как узнать, что зелёное "
+                    "у них настоящее.",
+            "example": "ворота города и его лавки",
+            "blurb": "Песочница из небольших правил на Java смотрит пул-реквесты городских лавок: "
+                     "у каждого правила есть плохой образец, на котором оно обязано покраснеть.",
+            "items": [
+                {"num": "1", "slug": "1-check-before-merge",
+                 "desc": "Почему красный крестик не мешает влить пул-реквест: правила на Java, workflow GitHub "
+                         "Actions, обязательная проверка и пропущенная задача."},
+                {"num": "2", "slug": "2-check-that-never-fails",
+                 "desc": "Пять способов, которыми проверка в CI молча зеленеет: || true, continue-on-error, tee, "
+                         "маска мимо файлов, отменённый прогон — и плохой образец."},
+                {"num": "3", "slug": "3-gates-as-dependency",
+                 "desc": "Переиспользуемый workflow на много проектов: почему его зовут по полному SHA, а не по "
+                         "метке, и как до выпуска узнать, кого он остановит."},
+                {"num": "4", "slug": "4-token-rights",
+                 "desc": "Resource not accessible by integration: откуда у проверки права, почему одна строка "
+                         "permissions отнимает остальные и как найти лишнее право."},
+                {"num": "5", "slug": "5-pinned-actions",
+                 "title": "Действия GitHub Actions только по SHA — и lock-файл",
+                 "desc": "Что закрепляет полный SHA в uses, а что остаётся открытым: действие внутри действия, "
+                         "lock-файл GitHub и правило, которое всё это сверяет."},
+                {"num": "6", "slug": "6-secret-in-a-layer",
+                 "title": "Секрет, который «удалили» следующим слоем: что остаётся в образе Docker",
+                 "desc": "Файл удалили в Dockerfile, а в образе он есть: слои, ARG в docker history, секрет "
+                         "сборки, .dockerignore и поиск в готовом образе."},
+                {"num": "7", "slug": "7-build-wrapper",
+                 "title": "Откуда взялся Maven: `mvnw`, контрольная сумма и зеркало",
+                 "desc": "Что mvnw делает до твоего кода: подменённый архив, distributionSha256Sum, сумма с другого "
+                         "сервера и правило, которое не даст её потерять."},
+                {"num": "8", "slug": "8-stale-layer",
+                 "title": "Скан смотрел на вчерашний образ: кеш Docker и старые пакеты",
+                 "desc": "apk upgrade есть, а скан красный: кеш слоёв Docker, --no-cache и --no-cache-filter, "
+                         "база по digest и бот, который её обновляет."},
             ],
         },
     ],
@@ -701,7 +766,7 @@ SPRING = {
 # 🧊 «Книга решений» (/ledger/decisions) — скрыта до разморозки записей
 # (IronLedger/kniga-reshenij/README.md): ни карточки, ни страниц. Появится —
 # рубрикой с unit «Запись», адреса 1-…, по порядку.
-RUBRICS = [ARTICLES, TESTING, DATA, STREAMS, ALGORITHMS, SPRING]
+RUBRICS = [ARTICLES, TESTING, ASSURANCE, DATA, STREAMS, ALGORITHMS, SPRING]
 
 # ═══════════════════════════════════════════════════════════════════════
 #  Английская редакция (25.10) — ОВЕРЛЕЙ, а не второй манифест
@@ -972,6 +1037,33 @@ EN = {
                 "name": "Baseline and Deviation",
                 "blurb": "Numbers without surprises, two passes, the median and percentiles, ranks, "
                          "top-k, spread, concentration, leave-one-out and correlation.",
+            },
+        },
+        "items": {},
+    },
+    # На английский рубрика не выпущена (как «Алгоритмы»): тексты — чтобы генератор знал цикл.
+    "assurance": {
+        "label": "Assurance",
+        "unit": "Article",
+        "next_word": "next",
+        "order": "in order",
+        "back": "All articles in Assurance",
+        "card": "How to keep order in the world where the code lives: pull request checks you can trust.",
+        "title": "Assurance: how to keep order in the world where the code lives — Iron Ledger",
+        "desc": "A series on pull request checks: a required check, a check that never fails, one set of checks "
+                "for many projects, token permissions.",
+        "og": "Assurance: checks you can trust",
+        "intro": [
+            "A series on checks that stand between a pull request and the main branch.",
+        ],
+        "cycles": {
+            "check-you-can-trust": {
+                "lead": "Checks that stand between a pull request and the main branch, and how to know "
+                        "that a green one is really green.",
+                "example": "the city gates and its shops",
+                "name": "A Check You Can Trust",
+                "blurb": "A sandbox of small Java rules looks at pull requests of the city's shops: each rule "
+                         "has a bad sample it must turn red on.",
             },
         },
         "items": {},
@@ -1936,6 +2028,9 @@ SIDE = {
     "testing": ("bootcamp", "Тесты на настоящем проекте",
                 "В буткемпе и лаборатории тесты пишут к каждой задаче — и их смотрят на ревью.",
                 "/bootcamp", "Буткемп и лаборатория"),
+    "assurance": ("bootcamp", "Буткемп и лаборатория",
+                  "Настоящий проект в команде, с ревью. Лаборатория идёт сейчас.",
+                  "/bootcamp", "О форматах"),
     "data": ("bootcamp", "Буткемп и лаборатория",
              "Настоящий проект в команде, с ревью. Лаборатория идёт сейчас.",
              "/bootcamp", "О форматах"),
