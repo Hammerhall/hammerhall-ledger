@@ -28,3 +28,5 @@ dependency:get -Dartifact=org.projectlombok:lombok-mapstruct-binding:0.2.0
 help:evaluate -Dexpression=project.version -q -DforceStdout
 # 06: mvnw для Dockerfile — wrapper:wrapper по префиксу (пишет mvnw в первый проект — там не мешает)
 -N wrapper:wrapper -Dtype=only-script
+# assurance/07: обёртка названной версии — вывод статьи снят с неё
+-N org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper -Dtype=only-script
