@@ -205,7 +205,7 @@ bash pozovi.sh target/gorod/kofejnya main work
 SHA у тебя будут другие:
 
 ```
-Ворота @v1, коммит a63319c
+Ворота @v1, коммит 58e8218
 ```
 
 Теперь ты — хозяин ворот, который спешит. Убери `new NoEnvFile()`
@@ -218,8 +218,8 @@ bash pozovi.sh target/gorod/kofejnya main work
 ```
 
 ```
-Updated tag 'v1' (was a63319c)
-Ворота @v1, коммит 6e4d8e8
+Updated tag 'v1' (was 58e8218)
+Ворота @v1, коммит 450eaaf
 зелёное · без пометки WIP
 зелёное · без маркеров конфликта — просмотрено файлов настроек: 0
 Итог: зелёное
@@ -261,7 +261,7 @@ bash pozovi.sh target/gorod/kofejnya main work
 ```
 
 ```
-Ворота @a63319c24f5c4fce0d1f65cedb57d896e02b99ed, коммит a63319c
+Ворота @58e82189ca3ff6fc191cdc29ffe37341087e4f2e, коммит 58e8218
 красное · без файла .env — файл с паролями: .env
 зелёное · без пометки WIP
 зелёное · без маркеров конфликта — просмотрено файлов настроек: 0
@@ -438,7 +438,7 @@ bash repeticiya.sh v1 main target/gorod/*
 ```
 
 ```
-Старые ворота: a63319c, новые: 2fed0b0
+Старые ворота: c6e3d5b, новые: 6e19e85
 
 knigi
 не проверено · вызовы по SHA — Cannot invoke "java.util.Map.values()" because "jobs" is null
@@ -477,7 +477,7 @@ SHA здесь написать некуда. Причина неверна, э�
 
 **Книжная.** `jobs is null` — это не о книжной, а о внутренностях самого
 правила. Оно упало, и `Gate.ask` ответил «не проверено»
-(статья 2). Смотрим, на чём: в `.github/workflows/nightly` у книжной
+(статья 1). Смотрим, на чём: в `.github/workflows/nightly` у книжной
 лежит список полок, обычный YAML без всяких задач. GitHub ищет workflow
 только в самой папке, без подпапок, а правило с флагом `-r` заглянуло
 и туда. Тоже ложная тревога.
@@ -586,7 +586,7 @@ bash pozovi.sh target/gorod/kofejnya main work
 ```
 
 ```
-Ворота @main, коммит c28ab71
+Ворота @main, коммит f27a8e4
 [ERROR] COMPILATION ERROR : 
 [ERROR] …/src/main/java/example/vorota/NoEnvFile.java:[11,32] ';' expected
 …
@@ -605,7 +605,7 @@ bash repeticiya.sh v1 v1 target/gorod/*
 ```
 
 ```
-Старые ворота: a63319c, новые: a63319c
+Старые ворота: c6e3d5b, новые: c6e3d5b
 
 knigi
 

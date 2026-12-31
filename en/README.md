@@ -3,8 +3,8 @@
 [![Build and article examples](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
 Articles for newcomers to Java from Hammerhall. The English edition so far: the
-"From Java to Spring Boot" cycle and the "From Red to Green" series on tests;
-more cycles follow.
+"From Java to Spring Boot" cycle, the "From Red to Green" series on tests, and
+the Assurance series on pull request checks; more cycles follow.
 
 **Easier to read on the site → [hammerhall.io/en/ledger](https://hammerhall.io/en/ledger)**
 
@@ -13,6 +13,42 @@ the site. The code from the articles is in [`examples/en/`](../examples/en/):
 every CI run builds it and runs its tests.
 
 Russian edition → [README.md](../README.md).
+
+---
+
+# Assurance
+
+How to keep order in the world where the code lives: pull request checks you
+can trust. The example is a city whose gate looks at what's being delivered to
+its shops: the `vorota` sandbox, with rules in Java 25. Every rule has a bad
+sample, and every run checks that the rule goes red on it.
+
+## A Check You Can Trust
+
+The checks that stand between a pull request and `main`, and how to know that
+their green is real.
+
+| # | Article | Text | Code |
+|---|---|---|---|
+| 1 | [Check first, then merge: required status checks on GitHub](https://hammerhall.io/en/ledger/assurance/1-check-before-merge) | [md](assurance/01-check-before-merge.md) | [example](../examples/en/assurance/01-check-before-merge) |
+| 2 | [A check that never fails: continue-on-error, tee, and three more causes](https://hammerhall.io/en/ledger/assurance/2-check-that-never-fails) | [md](assurance/02-check-that-never-fails.md) | [example](../examples/en/assurance/02-check-that-never-fails) |
+| 3 | [A check is a dependency too: pin a reusable workflow to a SHA, not a tag](https://hammerhall.io/en/ledger/assurance/3-gates-as-dependency) | [md](assurance/03-gates-as-dependency.md) | [example](../examples/en/assurance/03-gates-as-dependency) |
+| 4 | [How much access a check needs: `permissions`, `GITHUB_TOKEN`, and a 403](https://hammerhall.io/en/ledger/assurance/4-token-rights) | [md](assurance/04-token-rights.md) | [example](../examples/en/assurance/04-token-rights) |
+| 5 | [Pin GitHub Actions to a full SHA, and add a lockfile](https://hammerhall.io/en/ledger/assurance/5-pinned-actions) | [md](assurance/05-pinned-actions.md) | [example](../examples/en/assurance/05-pinned-actions) |
+| 6 | [A secret "deleted" in the next layer: what stays in a Docker image](https://hammerhall.io/en/ledger/assurance/6-secret-in-a-layer) | [md](assurance/06-secret-in-a-layer.md) | [example](../examples/en/assurance/06-secret-in-a-layer) |
+| 7 | [Where your Maven came from: `mvnw`, a checksum, and a mirror](https://hammerhall.io/en/ledger/assurance/7-build-wrapper) | [md](assurance/07-build-wrapper.md) | [example](../examples/en/assurance/07-build-wrapper) |
+| 8 | [The scan looked at yesterday's image: Docker cache and outdated packages](https://hammerhall.io/en/ledger/assurance/8-stale-layer) | [md](assurance/08-stale-layer.md) | [example](../examples/en/assurance/08-stale-layer) |
+
+## Cargo and Keys
+
+What arrives in the build together with your code, and how not to lose the keys
+to the warehouses.
+
+| # | Article | Text | Code |
+|---|---|---|---|
+| 9 | [The license nobody read: third-party code in a Maven build](https://hammerhall.io/en/ledger/assurance/9-dependency-license) | [md](assurance/09-dependency-license.md) | [example](../examples/en/assurance/09-dependency-license) |
+| 10 | [Your own API key format: a prefix, a checksum, and a rule for a secret scanner](https://hammerhall.io/en/ledger/assurance/10-key-format) | [md](assurance/10-key-format.md) | [example](../examples/en/assurance/10-key-format) |
+| 11 | [Two secret scanners: how to compare them on your own samples and not fool yourself](https://hammerhall.io/en/ledger/assurance/11-two-scanners) | [md](assurance/11-two-scanners.md) | [example](../examples/en/assurance/11-two-scanners) |
 
 ---
 
