@@ -9,7 +9,7 @@
 и перед выкладкой статей из `main` ([site.yml](../.github/workflows/site.yml)).
 Гоняются только затронутые: правка статьи — её пример и те, что стоят на нём;
 правка проверок — только этот пример; правка общих инструментов в `tools/` —
-все ([`tools/select_examples.py`](../tools/select_examples.py)). Все 118 — ручной
+все ([`tools/select_examples.py`](../tools/select_examples.py)). Все 133 — ручной
 запуск «Примеры статей» в GitHub Actions.
 
 Прогон:
@@ -73,7 +73,7 @@ bash tools/run_examples.sh articles/06-stand    # только один — та
 ## Английская редакция
 
 `examples/en/<раздел>/<пример>/` — те же примеры для английских текстов из `en/`:
-`example.json` ссылается на `en/articles/….md`, `en/testing/….md` или `en/assurance/….md`,
+`example.json` ссылается на `en/articles/….md`, `en/testing/….md`, `en/assurance/….md` или `en/data/….md`,
 `base` — на английский пример, `pom.xml` — тот же, что у русского, с английскими комментариями.
 Код в английской статье тот же, переведены только комментарии и строки в программе, поэтому
 пример собирается отдельно: `mvn verify` с тестами, как у русского.

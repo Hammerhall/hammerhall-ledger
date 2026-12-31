@@ -3,8 +3,9 @@
 [![Build and article examples](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Hammerhall/hammerhall-ledger/actions/workflows/site.yml)
 
 Articles for newcomers to Java from Hammerhall. The English edition so far: the
-"From Java to Spring Boot" cycle, the "From Red to Green" series on tests, and
-the Assurance series on pull request checks; more cycles follow.
+"From Java to Spring Boot" cycle, the "From Red to Green" series on tests, the
+Assurance series on pull request checks, and the Dataset Factory series on
+datasets; more cycles follow.
 
 **Easier to read on the site → [hammerhall.io/en/ledger](https://hammerhall.io/en/ledger)**
 
@@ -13,6 +14,40 @@ the site. The code from the articles is in [`examples/en/`](../examples/en/):
 every CI run builds it and runs its tests.
 
 Russian edition → [README.md](../README.md).
+
+---
+
+# Dataset Factory
+
+How to make your own dataset: take someone else's data by its license, make up
+the rest, check it, and publish it. The techniques come from the open repository
+[hammerhall-data](https://github.com/Hammerhall/hammerhall-data), and the
+example is made for the articles: the `velo` sandbox, a data generator for an
+invented bike share, in Java 25, without Spring. It grows from article to
+article.
+
+## Make Your Own Database
+
+From the license of someone else's dataset to your own Postgres database, ready
+to hand over.
+
+| # | Article | Text | Code |
+|---|---|---|---|
+| 1 | [Why make your own data: dataset licenses and the word NonCommercial](https://hammerhall.io/en/ledger/data/1-why-own-data) | [md](data/01-why-own-data.md) | [example](../examples/en/data/01-why-own-data) |
+| 2 | [Source snapshots: why an old report stopped matching, and what sha256 has to do with it](https://hammerhall.io/en/ledger/data/2-source-snapshot) | [md](data/02-source-snapshot.md) | [example](../examples/en/data/02-source-snapshot) |
+| 3 | [One schema definition: CREATE TABLE, a TSV file, and a test that catches schema drift](https://hammerhall.io/en/ledger/data/3-one-schema) | [md](data/03-one-schema.md) | [example](../examples/en/data/03-one-schema) |
+| 4 | [Repeatable randomness: seeds and a test data generator in Java](https://hammerhall.io/en/ledger/data/4-repeatable-randomness) | [md](data/04-repeatable-randomness.md) | [example](../examples/en/data/04-repeatable-randomness) |
+| 5 | [Content, not bytes: why the same data gives a different sha256](https://hammerhall.io/en/ledger/data/5-content-not-bytes) | [md](data/05-content-not-bytes.md) | [example](../examples/en/data/05-content-not-bytes) |
+| 6 | [IDs that don't shift: stable ids for a growing dataset](https://hammerhall.io/en/ledger/data/6-stable-ids) | [md](data/06-stable-ids.md) | [example](../examples/en/data/06-stable-ids) |
+| 7 | [Realistic test data: seasons, weekdays, and prices](https://hammerhall.io/en/ledger/data/7-plausible-data) | [md](data/07-plausible-data.md) | [example](../examples/en/data/07-plausible-data) |
+| 8 | [References across hundreds of millions of rows: how to check foreign keys without running out of memory](https://hammerhall.io/en/ledger/data/8-references-at-scale) | [md](data/08-references-at-scale.md) | [example](../examples/en/data/08-references-at-scale) |
+| 9 | [One dataset in three sizes: green on small test data, broken on the full set](https://hammerhall.io/en/ledger/data/9-three-sizes) | [md](data/09-three-sizes.md) | [example](../examples/en/data/09-three-sizes) |
+| 10 | [Dirty data on purpose: why to plant errors in test data, and how not to spoil the rest](https://hammerhall.io/en/ledger/data/10-planted-dirt) | [md](data/10-planted-dirt.md) | [example](../examples/en/data/10-planted-dirt) |
+| 11 | [Passport, inputs, and a dataset graph: how sha256 tells you someone else's data has changed](https://hammerhall.io/en/ledger/data/11-passport-and-inputs) | [md](data/11-passport-and-inputs.md) | [example](../examples/en/data/11-passport-and-inputs) |
+| 12 | [Releases: how to split a file over 2 GiB for GitHub Releases and put it back together](https://hammerhall.io/en/ledger/data/12-release) | [md](data/12-release.md) | [example](../examples/en/data/12-release) |
+| 13 | [Checks after the download: why a manifest isn't enough, and how to load a dataset into Postgres](https://hammerhall.io/en/ledger/data/13-check-after-download) | [md](data/13-check-after-download.md) | [example](../examples/en/data/13-check-after-download) |
+| 14 | [Names that don't exist: made-up people in test data and internal names in a release](https://hammerhall.io/en/ledger/data/14-names-that-dont-exist) | [md](data/14-names-that-dont-exist.md) | [example](../examples/en/data/14-names-that-dont-exist) |
+| 15 | [Spec, code, and a contract test: why a dataset's description lies and how to catch it](https://hammerhall.io/en/ledger/data/15-spec-code-reconcile) | [md](data/15-spec-code-reconcile.md) | [example](../examples/en/data/15-spec-code-reconcile) |
 
 ---
 

@@ -1,0 +1,7 @@
+# The input snapshot is bytes under a sha256 checksum: git must not change its line endings (core.autocrlf on Windows).
+src/main/resources/source/* -text
+# A test compares the schema file character by character: its line endings are the same on every machine.
+schema/*.sql text eol=lf
+schema/*.psql text eol=lf
+# So are the release's expectations.
+expected/*.tsv text eol=lf

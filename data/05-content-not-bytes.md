@@ -299,7 +299,7 @@ gzip: target/broken.tsv.gz: unexpected end of file
 В `hammerhall-data` вопросы разделены так же. Выпуск, то есть папку
 с готовым набором (статья 1), там проверяет отдельный класс. Комментарий
 к нему
-([`Expected.java`](https://github.com/Hammerhall/hammerhall-data/blob/64307aac97969f47fc25a85fa3c7eea08dc62de0/core/src/main/java/io/hammerhall/data/core/gen/Expected.java#L31-L42)),
+([`Expected.java`](https://github.com/Hammerhall/hammerhall-data/blob/64307aac97969f47fc25a85fa3c7eea08dc62de0/core/src/main/java/io/hammerhall/data/core/gen/Expected.java#L31-L42))
 говорит: «Тождество выпуска — содержимое, от сборки zlib не зависит».
 Проще сказать, два выпуска считают одним и тем же, если совпало
 содержимое. А сумма сжатого файла там же названа проверкой «скачивания,

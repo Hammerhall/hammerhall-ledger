@@ -125,7 +125,7 @@ section "Код в тексте — из песочницы; правки рук
 out=$(check_snippets 2>&1); expect_ok $? "куски статьи"; show "$out"
 expect_edit '| `message.tsv.gz` | что станции сообщали о себе, JSON целиком | генератор `velo` |' release/SOURCE.md
 expect_edit '| `message` | 6816 | 6816 | 6816 |' release/SOURCE.md
-expect_edit 'Станции с их сообщениями, велосипеды, приписки и календарь во всех размерах одни; клиентов и поездок в `small` — сотая часть от `full`,' release/SOURCE.md
+expect_edit 'Станции с их сообщениями, велосипеды, приписки и календарь во всех размерах одни; клиентов и поездок в `small` — примерно сотая часть от `full`,' release/SOURCE.md
 expect_edit 'Сгенерированное (`bike`, `rider`, `ride`, `home`, `calendar`, `message`) — CC0 1.0: бери куда угодно, в том числе в платную работу,' release/SOURCE.md
 expect_edit 'for (String same : List.of("station", "bike", "home", "calendar", "message")) {' src/test/java/example/velo/VeloContractTest.java
 total=$(sed -n 's/^Tests run: \([0-9]*\), Failures: 0, Errors: 0.*/\1/p' target/surefire-reports/*.txt | awk '{ s += $1 } END { print s }')
