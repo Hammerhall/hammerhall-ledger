@@ -1154,20 +1154,18 @@ EN = {
             },
             "cargo-and-keys": {
                 "lead": "What arrives in the build together with your code, and how not to lose the keys to "
-                        "the warehouses: licenses of third-party libraries, a key format of your own, and "
-                        "secret scanners.",
+                        "the warehouses: the licenses and names of third-party libraries, a key format of "
+                        "your own, and secret scanners.",
                 "example": "the city gate and the city's shops",
                 "released": True,
-                "untranslated": ["12-two-names"],
-                "quiet": True,
                 "name": "Cargo and Keys",
                 "blurb": "The same vorota sandbox after Articles 1 and 2. Here it asks a third-party library "
                          "for its waybill, recognizes a key by its maker's mark, and counts what two scanners "
                          "miss.",
             },
             "when-the-build-lies": {
-                "quiet": True,
-                "lead": "Red that isn't the code's fault, and green it's too early to trust: whose failure it is, "
+                "released": True,
+                "lead": "Red that isn't the code's fault, and green you can't trust yet: whose failure it is, "
                         "whether the build got softer, and what staging remembers but tests don't.",
                 "example": "the city gate and the city's shops",
                 "name": "When the Build Lies",
@@ -1230,6 +1228,27 @@ EN = {
                 "title": "Two secret scanners: how to compare them on your own samples and not fool yourself",
                 "desc": "How to choose a secret scanner: a box of lines with answers, recall and precision, "
                         "a list of losses when you switch, and percentages you can't trust.",
+            },
+            "12-two-names": {
+                "title": "The scanner missed a vulnerable jar: the name inside and the Maven coordinates",
+                "desc": "The scan says nothing, but the version is vulnerable: where a library's name is written, why "
+                        "the one in the jar can be old, and how to search by both names.",
+            },
+            "13-code-or-runner": {
+                "title": "The test database didn't start in time: is it your code or the runner?",
+                "desc": "Could not initialize class and Timed out waiting: how to get one reason out of eight red "
+                        "tests, when a rerun is honest, and why a database waits for the disk.",
+            },
+            "14-softer-build": {
+                "title": "The build is green, but the tests never ran: `skipTests`, a threshold, and a line "
+                         "in `pom.xml`",
+                "desc": "BUILD SUCCESS over a broken test: skipTests, a coverage threshold, an exclusion in "
+                        "pom.xml, a line in .mvn/maven.config, and a rule that asks why.",
+            },
+            "15-past-migrations": {
+                "title": "A migration edited after the fact: Flyway, checksum mismatch, and a check before the merge",
+                "desc": "Migration checksum mismatch: why a test on an empty database misses an edit to an old "
+                        "migration, a rule based on git, and the fix once it's on main.",
             },
         },
     },
