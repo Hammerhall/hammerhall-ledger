@@ -222,6 +222,16 @@ JSON, адрес и параметры, тело запроса и статус�
 | 7 | [Откуда взялся Maven: `mvnw`, контрольная сумма и зеркало](https://hammerhall.io/ledger/assurance/7-build-wrapper) | [md](assurance/07-build-wrapper.md) | [пример](examples/assurance/07-build-wrapper) |
 | 8 | [Скан смотрел на вчерашний образ: кеш Docker и старые пакеты](https://hammerhall.io/ledger/assurance/8-stale-layer) | [md](assurance/08-stale-layer.md) | [пример](examples/assurance/08-stale-layer) |
 
+## Груз и ключи
+
+Что приезжает в сборку вместе с твоим кодом и как не потерять ключи от складов.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| 9 | [Лицензия, которую никто не читал: чужой код в сборке Maven](https://hammerhall.io/ledger/assurance/9-dependency-license) | [md](assurance/09-dependency-license.md) | [пример](examples/assurance/09-dependency-license) |
+| 10 | [Свой формат ключа: приставка, контрольная сумма и правило для сканера секретов](https://hammerhall.io/ledger/assurance/10-key-format) | [md](assurance/10-key-format.md) | [пример](examples/assurance/10-key-format) |
+| 11 | [Два сканера секретов: как сравнить их на своих образцах и не обмануть себя](https://hammerhall.io/ledger/assurance/11-two-scanners) | [md](assurance/11-two-scanners.md) | [пример](examples/assurance/11-two-scanners) |
+
 ---
 
 # Буткемп / Лаборатория
