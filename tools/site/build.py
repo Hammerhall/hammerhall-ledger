@@ -356,7 +356,7 @@ ASSURANCE = {
             "name": "Груз и ключи",
             "id": "cargo-and-keys",
             "lead": "Что приезжает в сборку вместе с твоим кодом и как не потерять ключи от складов: "
-                    "лицензии чужих библиотек, свой формат ключа и сканеры секретов.",
+                    "лицензии и имена чужих библиотек, свой формат ключа и сканеры секретов.",
             "example": "ворота города и его лавки",
             "blurb": "Та же песочница vorota после статей 1 и 2. Здесь она спрашивает у чужой библиотеки "
                      "накладную, узнаёт ключ по клейму и считает промахи двух сканеров.",
@@ -373,6 +373,33 @@ ASSURANCE = {
                  "title": "Два сканера секретов: как сравнить их на своих образцах и не обмануть себя",
                  "desc": "Как выбрать сканер секретов: ящик строк с ответами, полнота и точность, список потерь "
                          "при смене и проценты, которым нельзя верить."},
+                {"num": "12", "slug": "12-two-names",
+                 "title": "Сканер не узнал библиотеку: имя внутри jar и координаты Maven",
+                 "desc": "Скан молчит, а версия уязвима: где записано имя библиотеки, почему внутри jar оно бывает "
+                         "прежним и как искать известия по двум именам сразу."},
+            ],
+        },
+        {
+            "name": "Когда сборка врёт",
+            "id": "when-the-build-lies",
+            "lead": "Красное, в котором код не виноват, и зелёное, которому рано верить: чьё падение, "
+                    "не стала ли сборка мягче и что помнит стенд, а тесты нет.",
+            "example": "ворота города и его лавки",
+            "blurb": "Лавка ломается и чинится у тебя на компьютере, а песочница vorota после статей 1 и 2 учится "
+                     "отличать сбой машины от ошибки, честное зелёное от смягчённого и новую миграцию от переписанной.",
+            "items": [
+                {"num": "13", "slug": "13-code-or-runner",
+                 "title": "База в тесте не поднялась за срок: виноват код или раннер",
+                 "desc": "Could not initialize class и Timed out waiting: как из восьми красных тестов достать одну "
+                         "причину, когда повтор честный и почему база ждёт диск."},
+                {"num": "14", "slug": "14-softer-build",
+                 "title": "Сборка зелёная, а тесты не шли: `skipTests`, порог и строка в `pom.xml`",
+                 "desc": "BUILD SUCCESS над сломанным тестом: skipTests, порог и исключение в pom.xml, строка в "
+                         ".mvn/maven.config и правило, которое называет смягчение."},
+                {"num": "15", "slug": "15-past-migrations",
+                 "title": "Миграцию поправили задним числом: Flyway, checksum mismatch и проверка до слияния",
+                 "desc": "Migration checksum mismatch: почему тест на пустой базе не видит правку старой миграции, "
+                         "правило по git и что делать, если она уже в main."},
             ],
         },
     ],
@@ -1095,6 +1122,14 @@ EN = {
                 "name": "Cargo and Keys",
                 "blurb": "The same sandbox asks a library for its waybill, recognizes a key by its mark and "
                          "counts what two scanners miss.",
+            },
+            "when-the-build-lies": {
+                "lead": "Red that isn't the code's fault, and green it's too early to trust: whose failure it is, "
+                        "whether the build got softer, and what staging remembers but tests don't.",
+                "example": "the city gates and its shops",
+                "name": "When the Build Lies",
+                "blurb": "A shop breaks and gets fixed on your machine, while the sandbox learns to tell a runner "
+                         "hiccup from a bug, an honest green from a softened one, and a new migration from a rewritten one.",
             },
         },
         "items": {},

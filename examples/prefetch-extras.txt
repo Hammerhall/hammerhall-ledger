@@ -30,3 +30,5 @@ help:evaluate -Dexpression=project.version -q -DforceStdout
 -N wrapper:wrapper -Dtype=only-script
 # assurance/07: обёртка названной версии — вывод статьи снят с неё
 -N org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper -Dtype=only-script
+# assurance/15-past-migrations: плагин зовут из flyway-pom.xml, в pom песочницы его нет
+dependency:get -Dartifact=org.flywaydb:flyway-maven-plugin:12.11.0
