@@ -49,6 +49,17 @@ to the warehouses.
 | 9 | [The license nobody read: third-party code in a Maven build](https://hammerhall.io/en/ledger/assurance/9-dependency-license) | [md](assurance/09-dependency-license.md) | [example](../examples/en/assurance/09-dependency-license) |
 | 10 | [Your own API key format: a prefix, a checksum, and a rule for a secret scanner](https://hammerhall.io/en/ledger/assurance/10-key-format) | [md](assurance/10-key-format.md) | [example](../examples/en/assurance/10-key-format) |
 | 11 | [Two secret scanners: how to compare them on your own samples and not fool yourself](https://hammerhall.io/en/ledger/assurance/11-two-scanners) | [md](assurance/11-two-scanners.md) | [example](../examples/en/assurance/11-two-scanners) |
+| 12 | [The scanner missed a vulnerable jar: the name inside and the Maven coordinates](https://hammerhall.io/en/ledger/assurance/12-two-names) | [md](assurance/12-two-names.md) | [example](../examples/en/assurance/12-two-names) |
+
+## When the Build Lies
+
+Red that isn't the code's fault, and green you can't trust yet.
+
+| # | Article | Text | Code |
+|---|---|---|---|
+| 13 | [The test database didn't start in time: is it your code or the runner?](https://hammerhall.io/en/ledger/assurance/13-code-or-runner) | [md](assurance/13-code-or-runner.md) | [example](../examples/en/assurance/13-code-or-runner) |
+| 14 | [The build is green, but the tests never ran: `skipTests`, a threshold, and a line in `pom.xml`](https://hammerhall.io/en/ledger/assurance/14-softer-build) | [md](assurance/14-softer-build.md) | [example](../examples/en/assurance/14-softer-build) |
+| 15 | [A migration edited after the fact: Flyway, checksum mismatch, and a check before the merge](https://hammerhall.io/en/ledger/assurance/15-past-migrations) | [md](assurance/15-past-migrations.md) | [example](../examples/en/assurance/15-past-migrations) |
 
 ---
 
