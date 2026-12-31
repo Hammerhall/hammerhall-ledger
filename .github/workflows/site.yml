@@ -2,7 +2,7 @@ name: Статьи на сайт
 
 # Страницы раздела hammerhall.io/ledger: сборка, тесты, выкладка (tools/site/README.md, «Конвейер»).
 #
-# • PR и пуш — сборка в пустую папку с адресами живых карт (охрана вышедших страниц), тесты, отпечаток.
+# • PR и пуш — сборка в пустую папку с адресами прошлого main (охрана вышедших страниц), тесты, отпечаток.
 # • Пуш в main и запуск руками из main — ещё и выкладка: после зелёной сборки и зелёных примеров ЭТОГО
 #   коммита (examples.yml): красный прогон — статья на сайт не выходит.
 #
@@ -35,6 +35,8 @@ jobs:
       digest: ${{ steps.digest.outputs.value }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          fetch-depth: 2      # и прошлый main: чьи адреса уже вышли
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -50,8 +52,12 @@ jobs:
           python3 -m venv .venv && .venv/bin/pip install -q -r tools/site/requirements.txt
           (cd tools/site && npm ci --no-audit --no-fund)
 
+      # Вышедшие адреса — из прошлого main, а не с сайта: дорога от машин GitHub до него рвётся.
       - name: Published pages
-        run: bash tools/site/published.sh > "$RUNNER_TEMP/published.txt" && wc -l < "$RUNNER_TEMP/published.txt"
+        env:
+          LEDGER_LEGAL: ${{ vars.LEDGER_LEGAL }}
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: bash tools/site/base_pages.sh > "$RUNNER_TEMP/published.txt" && wc -l < "$RUNNER_TEMP/published.txt"
 
       - name: Build
         env:

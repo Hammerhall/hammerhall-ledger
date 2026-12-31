@@ -1633,7 +1633,7 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
     🔴 Страница уже на сайте, а файла в Ledger нет — стоп, а не тихое «скоро»:
     снять вышедший текст с адреса — отдельное решение, а не опечатка в имени файла.
     «Уже на сайте» — страница в папке сборки или адрес из live (--published: в конвейере
-    это адреса живых карт сайта — папка сборки там всегда пустая).
+    это адреса прошлого main — папка сборки там всегда пустая).
 
     У перевода — ещё выпуск циклом: текст выходит, только если его цикл выпущен
     ("released" в оверлее); у выпущенного цикла нет хоть одного файла — стоп.
@@ -2573,7 +2573,7 @@ def load_texts(ledger: Path, lg: str, rubrics: list[dict], hold: set[str]) -> No
 def load_published(path: str | None) -> frozenset[str]:
     """
     Адреса, которые уже на сайте: строка — /ledger/… или https://hammerhall.io/ledger/…;
-    пустые строки и «#…» — мимо. Конвейер берёт их из живых карт сайта (tools/site/published.sh).
+    пустые строки и «#…» — мимо. Конвейер берёт их из прошлого main (tools/site/base_pages.sh).
     """
     if not path:
         return frozenset()
@@ -2588,7 +2588,7 @@ def load_published(path: str | None) -> frozenset[str]:
             sys.exit(f"--published: не адрес раздела — {line}")
         live.add(line)
     if not live:
-        sys.exit(f"--published {path}: ни одного адреса — живые карты не прочитались? Без них охрана вышедших "
+        sys.exit(f"--published {path}: ни одного адреса — список пустой. Без него охрана вышедших "
                  f"страниц не работает")
     return frozenset(live)
 
