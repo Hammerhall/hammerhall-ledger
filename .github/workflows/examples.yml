@@ -150,12 +150,30 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      # Только чтение: кэш пишет одна задача «Зависимости Maven».
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
+      # Только чтение: кэш пишет одна задача «Зависимости Maven». Кусок кэша ждём две минуты, а не десять, как
+      # по умолчанию: 31.12 у одной задачи из 97 загрузка зависла. actions/cache ошибкой это не считает — идёт
+      # дальше как при промахе, и сборка падала с «absent»: Maven здесь без сети.
+      - id: m2
+        name: Кэш Maven
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: "2"
         with:
           path: ~/.m2/repository
           key: ${{ needs.deps.outputs.key }}
           restore-keys: examples-m2-
+
+      # Кэш не достался — ещё одна попытка. Не достался и теперь — красный этот шаг, и причина в нём названа.
+      - name: Кэш Maven, вторая попытка
+        if: steps.m2.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: "2"
+        with:
+          path: ~/.m2/repository
+          key: ${{ needs.deps.outputs.key }}
+          restore-keys: examples-m2-
+          fail-on-cache-miss: true
 
       - name: Разложить пример из статьи
         run: python3 tools/extract_examples.py "$EXAMPLE"
