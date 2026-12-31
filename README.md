@@ -197,6 +197,19 @@ JSON, адрес и параметры, тело запроса и статус�
 | 14 | [Имена, которых нет: выдуманные люди в тестовых данных и внутренние слова в выпуске](https://hammerhall.io/ledger/data/14-names-that-dont-exist) | [md](data/14-names-that-dont-exist.md) | [пример](examples/data/14-names-that-dont-exist) |
 | 15 | [Спецификация, код и сверка: почему описание данных врёт и как поймать это тестом](https://hammerhall.io/ledger/data/15-spec-code-reconcile) | [md](data/15-spec-code-reconcile.md) | [пример](examples/data/15-spec-code-reconcile) |
 
+## Когда данные меняются
+
+База загружена, а на следующий день в ней что-то поменялось.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| 16 | [История изменений: почему `UPDATE` переписывает прошлое](https://hammerhall.io/ledger/data/16-history) | [md](data/16-history.md) | [пример](examples/data/16-history) |
+| 17 | [Журнал изменений: копия базы без ночной перезаливки](https://hammerhall.io/ledger/data/17-change-log) | [md](data/17-change-log.md) | [пример](examples/data/17-change-log) |
+| 18 | [Одна база на несколько наборов: схемы и ключи между ними](https://hammerhall.io/ledger/data/18-one-database) | [md](data/18-one-database.md) | [пример](examples/data/18-one-database) |
+| 19 | [Производственный календарь: почему рабочую субботу нельзя вычислить](https://hammerhall.io/ledger/data/19-work-calendar) | [md](data/19-work-calendar.md) | [пример](examples/data/19-work-calendar) |
+| 20 | [Сырой ответ в JSONB: что хранить целиком, а что столбцами](https://hammerhall.io/ledger/data/20-raw-json) | [md](data/20-raw-json.md) | [пример](examples/data/20-raw-json) |
+| 21 | [Таблица, которая не помещается в память: поток в Java и секции в Postgres](https://hammerhall.io/ledger/data/21-big-events) | [md](data/21-big-events.md) | [пример](examples/data/21-big-events) |
+
 ---
 
 # Assurance

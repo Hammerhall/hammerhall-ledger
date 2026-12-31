@@ -483,6 +483,35 @@ DATA = {
                          "pg_dump, pg_restore и что приложить к готовой базе."},
             ],
         },
+        {
+            "name": "Когда данные меняются",
+            "id": "when-data-changes",
+            "lead": "База загружена, и на следующий день в ней что-то поменялось: история, копия, чужой набор рядом, "
+                    "календарь, сырой ответ и таблица на миллионы строк.",
+            "example": "тот же велопрокат: приписки, календарь, сообщения станций и отсчёты",
+            "blurb": "Набор velo растёт до второй версии, а таблицы первой остаются байт в байт. Каждая статья ломает "
+                     "настоящую базу Postgres и показывает, о чём та предупредит, а о чём промолчит.",
+            "items": [
+                {"num": "16", "slug": "16-history",
+                 "desc": "Отчёт за октябрь сегодня отвечает другое: станцию перезаписали. Срок у каждой строки, "
+                         "запрет наложений в Postgres и дыра, которую база не видит."},
+                {"num": "17", "slug": "17-change-log",
+                 "desc": "Число строк сошлось, а цена в копии старая. Журнал Postgres, слот и подписка: копия "
+                         "догоняет базу сама. И две тихие поломки, о которых никто не скажет."},
+                {"num": "18", "slug": "18-one-database",
+                 "desc": "Таблица station уже есть, а рядом нужна ещё одна. Схемы Postgres и search_path, "
+                         "внешний ключ между наборами, NOT VALID и чего нет в дампе одной схемы."},
+                {"num": "19", "slug": "19-work-calendar",
+                 "desc": "Рабочих дней 19 и по правилу, и по календарю, а дни разные. Почему перенос не вычислить, "
+                         "как хранить календарь и что отвечать, когда он кончился."},
+                {"num": "20", "slug": "20-raw-json",
+                 "desc": "Станции пять месяцев слали заряд, а в базе его нет. Тело целиком в JSONB, вычисляемый "
+                         "столбец, который прощает, и черта, которую съедает COPY."},
+                {"num": "21", "slug": "21-big-events",
+                 "desc": "2,7 миллиона строк в 64 МБ памяти: поток вместо списка, секции Postgres по месяцам, "
+                         "почему DELETE не вернул место — и выпуск velo-data-v2."},
+            ],
+        },
     ],
 }
 
@@ -1226,6 +1255,14 @@ EN = {
                 "name": "Make Your Own Database",
                 "blurb": "The velo generator in Java 25 invents bikes, riders and rides: the dataset repeats to "
                          "the last character, checks itself and loads into Postgres.",
+            },
+            "when-data-changes": {
+                "lead": "The database is loaded, and the next day something in it has changed: history, a replica, a neighbour "
+                        "dataset, a calendar, a raw response and a table with millions of rows.",
+                "example": "the same bike rental: home stations, a calendar, station messages and pings",
+                "name": "When Data Changes",
+                "blurb": "The velo dataset grows into its second version while the tables of the first stay the same byte for "
+                         "byte. Each article breaks a real Postgres database and shows what it warns about and what it doesn't.",
             },
         },
         "items": {},
