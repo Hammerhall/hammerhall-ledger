@@ -304,7 +304,7 @@ ASSURANCE = {
     "card": "Как держать порядок в мире, где живёт код: проверки пул-реквеста, которым можно верить.",
     "title": "Assurance: как держать порядок в мире, где живёт код — Iron Ledger",
     "desc": "Серия о проверках пул-реквеста на GitHub: обязательная проверка, ложное зелёное, "
-            "общий workflow по SHA, права токена. Примеры на Java 25.",
+            "общий workflow по SHA, права токена, лицензии, ключи. Примеры на Java 25.",
     "og": "Assurance: как держать порядок в мире, где живёт код",
     "intro": [
         "Серия о проверках, которые стоят между пул-реквестом и main: как их написать, почему "
@@ -350,6 +350,29 @@ ASSURANCE = {
                  "title": "Скан смотрел на вчерашний образ: кеш Docker и старые пакеты",
                  "desc": "apk upgrade есть, а скан красный: кеш слоёв Docker, --no-cache и --no-cache-filter, "
                          "база по digest и бот, который её обновляет."},
+            ],
+        },
+        {
+            "name": "Груз и ключи",
+            "id": "cargo-and-keys",
+            "lead": "Что приезжает в сборку вместе с твоим кодом и как не потерять ключи от складов: "
+                    "лицензии чужих библиотек, свой формат ключа и сканеры секретов.",
+            "example": "ворота города и его лавки",
+            "blurb": "Та же песочница vorota после статей 1 и 2. Здесь она спрашивает у чужой библиотеки "
+                     "накладную, узнаёт ключ по клейму и считает промахи двух сканеров.",
+            "items": [
+                {"num": "9", "slug": "9-dependency-license",
+                 "title": "Лицензия, которую никто не читал: чужой код в сборке Maven",
+                 "desc": "Где у библиотеки Maven записана лицензия и почему её там часто не видно: накладная на "
+                         "всю сборку и правило, которое не пустит библиотеку без разрешения."},
+                {"num": "10", "slug": "10-key-format",
+                 "title": "Свой формат ключа: приставка, контрольная сумма и правило для сканера секретов",
+                 "desc": "Почему сканер секретов видит ключ в настройках и молчит о нём в README: приставка, "
+                         "контрольная сумма и своё правило для Gitleaks."},
+                {"num": "11", "slug": "11-two-scanners",
+                 "title": "Два сканера секретов: как сравнить их на своих образцах и не обмануть себя",
+                 "desc": "Как выбрать сканер секретов: ящик строк с ответами, полнота и точность, список потерь "
+                         "при смене и проценты, которым нельзя верить."},
             ],
         },
     ],
@@ -1064,6 +1087,14 @@ EN = {
                 "name": "A Check You Can Trust",
                 "blurb": "A sandbox of small Java rules looks at pull requests of the city's shops: each rule "
                          "has a bad sample it must turn red on.",
+            },
+            "cargo-and-keys": {
+                "lead": "What arrives in the build together with your code, and how not to lose the keys: "
+                        "licenses of other people's libraries, your own key format, secret scanners.",
+                "example": "the city gates and its shops",
+                "name": "Cargo and Keys",
+                "blurb": "The same sandbox asks a library for its waybill, recognizes a key by its mark and "
+                         "counts what two scanners miss.",
             },
         },
         "items": {},
