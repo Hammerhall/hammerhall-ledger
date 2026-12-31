@@ -231,6 +231,17 @@ JSON, адрес и параметры, тело запроса и статус�
 | 9 | [Лицензия, которую никто не читал: чужой код в сборке Maven](https://hammerhall.io/ledger/assurance/9-dependency-license) | [md](assurance/09-dependency-license.md) | [пример](examples/assurance/09-dependency-license) |
 | 10 | [Свой формат ключа: приставка, контрольная сумма и правило для сканера секретов](https://hammerhall.io/ledger/assurance/10-key-format) | [md](assurance/10-key-format.md) | [пример](examples/assurance/10-key-format) |
 | 11 | [Два сканера секретов: как сравнить их на своих образцах и не обмануть себя](https://hammerhall.io/ledger/assurance/11-two-scanners) | [md](assurance/11-two-scanners.md) | [пример](examples/assurance/11-two-scanners) |
+| 12 | [Сканер не узнал библиотеку: имя внутри jar и координаты Maven](https://hammerhall.io/ledger/assurance/12-two-names) | [md](assurance/12-two-names.md) | [пример](examples/assurance/12-two-names) |
+
+## Когда сборка врёт
+
+Красное, в котором код не виноват, и зелёное, которому рано верить.
+
+| № | Статья | Текст | Код |
+|---|---|---|---|
+| 13 | [База в тесте не поднялась за срок: виноват код или раннер](https://hammerhall.io/ledger/assurance/13-code-or-runner) | [md](assurance/13-code-or-runner.md) | [пример](examples/assurance/13-code-or-runner) |
+| 14 | [Сборка зелёная, а тесты не шли: `skipTests`, порог и строка в `pom.xml`](https://hammerhall.io/ledger/assurance/14-softer-build) | [md](assurance/14-softer-build.md) | [пример](examples/assurance/14-softer-build) |
+| 15 | [Миграцию поправили задним числом: Flyway, checksum mismatch и проверка до слияния](https://hammerhall.io/ledger/assurance/15-past-migrations) | [md](assurance/15-past-migrations.md) | [пример](examples/assurance/15-past-migrations) |
 
 ---
 

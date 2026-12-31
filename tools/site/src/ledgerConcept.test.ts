@@ -120,7 +120,7 @@ describe('раздел статей «Г»', { timeout: 30_000 }, () => {
     expect(links(d, '.lg-tiles a')).toEqual([
       expect.stringMatching(/^Статьи22 статьи · 3 серии · ≈ .* → \/ledger\/articles$/),
       expect.stringMatching(/^Тесты7 статей · ≈ .* → \/ledger\/testing$/),
-      expect.stringMatching(/^Assurance11 статей · 2 серии · ≈ .* → \/ledger\/assurance$/),
+      expect.stringMatching(/^Assurance15 статей · 3 серии · ≈ .* → \/ledger\/assurance$/),
       expect.stringMatching(/^Фабрика данных15 статей · ≈ .* → \/ledger\/data$/),
       expect.stringMatching(/^Стримы11 статей · 2 серии · ≈ .* → \/ledger\/streams$/),
       expect.stringMatching(/^Алгоритмы19 статей · 3 серии · ≈ .* → \/ledger\/algorithms$/),
