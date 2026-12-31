@@ -871,6 +871,8 @@ RUBRICS = [ARTICLES, TESTING, ASSURANCE, DATA, STREAMS, ALGORITHMS, SPRING]
 #  ⚠️ Заголовок вышедшего текста берётся из файла, как у русских; title
 #  здесь — для «скоро» и «Продолжение следует». desc — до 160 знаков.
 # ═══════════════════════════════════════════════════════════════════════
+# Имя раздела «Фабрика данных» по-английски — только здесь: карточка, заголовки страниц, картинка раздела. Меняешь — перерисуй картинки (--og).
+DATA_NAME_EN = "Dataset Factory"
 EN = {
     "articles": {
         "label": "Articles",
@@ -1253,40 +1255,6 @@ EN = {
         },
     },
     # На английский рубрика не выпущена (как «Алгоритмы»): тексты — чтобы генератор знал цикл.
-    "data": {
-        "label": "Data Factory",
-        "unit": "Article",
-        "next_word": "next",
-        "order": "in order, from the first",
-        "back": "All articles in Data Factory",
-        "card": "How to make a database of your own: licence, schema, a generator in Java, checks, a release and Postgres.",
-        "title": "Data Factory: how to make a database of your own — Iron Ledger",
-        "desc": "A series on making your own datasets: licences, sha256, seeds, stable ids, reference checks, "
-                "GitHub Releases and loading into Postgres.",
-        "og": "Data Factory: a database of your own",
-        "intro": [
-            "A series on making a dataset of your own, from somebody else's licence to a Postgres database.",
-        ],
-        "cycles": {
-            "your-own-database": {
-                "lead": "From the licence of somebody else's dataset to a Postgres database you can hand over.",
-                "example": "a bike rental in an invented town",
-                "name": "Make Your Own Database",
-                "blurb": "The velo generator in Java 25 invents bikes, riders and rides: the dataset repeats to "
-                         "the last character, checks itself and loads into Postgres.",
-            },
-            "when-data-changes": {
-                "lead": "The database is loaded, and the next day something in it has changed: history, a replica, a neighbour "
-                        "dataset, a calendar, a raw response and a table with millions of rows.",
-                "example": "the same bike rental: home stations, a calendar, station messages and pings",
-                "name": "When Data Changes",
-                "blurb": "The velo dataset grows into its second version while the tables of the first stay the same byte for "
-                         "byte. Each article breaks a real Postgres database and shows what it warns about and what it doesn't.",
-            },
-        },
-        "items": {},
-    },
-    # На английский рубрика не выпущена (как «Алгоритмы»): тексты — чтобы генератор знал цикл.
     "spring": {
         "label": "Spring, Step by Step",
         "unit": "Article",
@@ -1335,6 +1303,133 @@ EN = {
             },
         },
         "items": {},
+    },
+    # Первый цикл вышел по-английски целиком; второй, 16–21, — пока только по-русски и здесь не виден.
+    "data": {
+        "label": DATA_NAME_EN,
+        "unit": "Article",
+        "next_word": "next",
+        "order": "in order, from the first",
+        "back": f"All articles in {DATA_NAME_EN}",
+        "card": "How to make your own database: a license, a schema, a generator in Java, checks, a release, "
+                "and a load into Postgres.",
+        "title": f"{DATA_NAME_EN}: how to make your own database — Iron Ledger",
+        "desc": "A series on making your own datasets: licenses, sha256, seeds, stable ids, foreign key "
+                "checks, GitHub Releases, and a load into Postgres. Examples in Java 25.",
+        "og": f"{DATA_NAME_EN}: how to make your own database",
+        "intro": [
+            "A series on how to make your own dataset and not be ashamed of it: where to get other people's "
+            "data, how to make up the rest, how to check it, and how to publish it. Every article starts "
+            "with trouble, and the example builds and breaks on your own computer.",
+            "Read in order, from the first: the generator grows from article to article, and at the end its "
+            "data sits in your own Postgres database. You need Java and Maven, and you don't have to know "
+            "anything about data.",
+        ],
+        "cycles": {
+            "your-own-database": {
+                "lead": "From the license of someone else's dataset to your own Postgres database, ready to "
+                        "hand over.",
+                "example": "the bike share of an invented city, Olkhovsk",
+                "released": True,
+                "name": "Make Your Own Database",
+                "blurb": "The velo generator in Java 25 makes up bikes, riders, and rides: the dataset "
+                         "repeats to the last character, checks itself, and loads into Postgres.",
+            },
+            "when-data-changes": {
+                "quiet": True,
+                "lead": "The database is loaded, and the next day something in it has changed: history, a replica, a neighbor "
+                        "dataset, a calendar, a raw response, and a table with millions of rows.",
+                "example": "the same bike share: home stations, a calendar, station messages and pings",
+                "name": "When Data Changes",
+                "blurb": "The velo dataset grows into its second version while the tables of the first stay the same byte for "
+                         "byte. Each article breaks a real Postgres database and shows what it warns about and what it doesn't.",
+            },
+        },
+        "items": {
+            "1-why-own-data": {
+                "title": "Why make your own data: dataset licenses and the word NonCommercial",
+                "desc": "Can you use someone else's dataset in paid work: what NonCommercial forbids, what CC "
+                        "BY and ODbL ask for, SPDX codes, and a program that refuses an input.",
+            },
+            "2-source-snapshot": {
+                "title": "Source snapshots: why an old report stopped matching, and what sha256 has to do "
+                         "with it",
+                "desc": "The source corrected a row, and an old report no longer matches: a dated snapshot, "
+                        "its sha256 and description, a check before parsing, line endings in git.",
+            },
+            "3-one-schema": {
+                "title": "One schema definition: CREATE TABLE, a TSV file, and a test that catches schema "
+                         "drift",
+                "desc": "One table definition in Java writes the CREATE TABLE, the TSV header, and the rows; "
+                        "a test goes red when the schema file falls behind.",
+            },
+            "4-repeatable-randomness": {
+                "title": "Repeatable randomness: seeds and a test data generator in Java",
+                "desc": "Why one extra random number changes the whole dataset: seeds and java.util.Random, "
+                        "SplitMix64, a stream and an address per row, StrictMath instead of Math.",
+            },
+            "5-content-not-bytes": {
+                "title": "Content, not bytes: why the same data gives a different sha256",
+                "desc": "Two .gz files hold the same table but have different sha256 checksums: the gzip "
+                        "header, zlib, a content checksum, and time zones that change the data.",
+            },
+            "6-stable-ids": {
+                "title": "IDs that don't shift: stable ids for a growing dataset",
+                "desc": "The dataset grew by a month and every id moved: ids handed out in time order, a "
+                        "second sort key, the dataset's own \"today\", and a test that extends it.",
+            },
+            "7-plausible-data": {
+                "title": "Realistic test data: seasons, weekdays, and prices",
+                "desc": "Seasons in nineteen numbers, a longer wait instead of deleted rows, VAT by the day "
+                        "of the ride, rounding in one place, and where realism ends.",
+            },
+            "8-references-at-scale": {
+                "title": "References across hundreds of millions of rows: how to check foreign keys without "
+                         "running out of memory",
+                "desc": "Foreign keys without a database: BitSet with one bit per id, a sorted long[], binary "
+                        "search, and an external sort for when memory runs out.",
+            },
+            "9-three-sizes": {
+                "title": "One dataset in three sizes: green on small test data, broken on the full set",
+                "desc": "Why you don't cut a small dataset out of the full one: small, medium, and full "
+                        "profiles, rare coincidences, and the tolerance of a size test.",
+            },
+            "10-planted-dirt": {
+                "title": "Dirty data on purpose: why to plant errors in test data, and how not to spoil the "
+                         "rest",
+                "desc": "Errors in test data on purpose: a duplicate and an end before the start, a list of "
+                        "what was planted, and invariants that find it on their own.",
+            },
+            "11-passport-and-inputs": {
+                "title": "Passport, inputs, and a dataset graph: how sha256 tells you someone else's data has "
+                         "changed",
+                "desc": "A key=value file that bash, Python, and Java read the same way, inputs checked by "
+                        "sha256, and a graph of what to rebuild after a new release.",
+            },
+            "12-release": {
+                "title": "Releases: how to split a file over 2 GiB for GitHub Releases and put it back "
+                         "together",
+                "desc": "GitHub Releases and the 2 GiB limit: split and cat, parts with three digits, "
+                        "manifest.json written last, an empty folder, and gh release create.",
+            },
+            "13-check-after-download": {
+                "title": "Checks after the download: why a manifest isn't enough, and how to load a dataset "
+                         "into Postgres",
+                "desc": "Did it arrive, and is it the right one: a Python script, a manifest, and "
+                        "expectations in the repository; then psql, \\copy, and a Postgres database.",
+            },
+            "14-names-that-dont-exist": {
+                "title": "Names that don't exist: made-up people in test data and internal names in a release",
+                "desc": "Surnames with no living person behind them, namesakes, a search for internal names "
+                        "in a finished release, and why sha256 fingerprints don't hide them.",
+            },
+            "15-spec-code-reconcile": {
+                "title": "Spec, code, and a contract test: why a dataset's description lies and how to catch "
+                         "it",
+                "desc": "A number in the docs is code too: a contract test, a full run, what the check can't "
+                        "see, pg_dump and pg_restore, and what to ship with a database.",
+            },
+        },
     },
 }
 
