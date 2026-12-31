@@ -832,6 +832,10 @@ RUBRICS = [ARTICLES, TESTING, ASSURANCE, DATA, STREAMS, ALGORITHMS, SPRING]
 #  новый текст выпущенного цикла, вышедший по-русски раньше перевода, на этом
 #  языке «скоро»; перевод лёг — строку из списка убрать.
 #
+#  "quiet": True у цикла в оверлее — как в манифесте: пока на этом языке из цикла ничего не вышло, его нет
+#  ни на странице, ни в счёте серий. По-русски цикл при этом может быть давно вышедшим. У выпущенного цикла
+#  с "quiet" не видно и текстов из "untranslated": ни строки «скоро», ни единицы в счёте.
+#
 #  Рубрика без выпущенного цикла — без своей страницы: на главной раздела
 #  её карточка без ссылки, «In the works».
 #
@@ -1100,39 +1104,105 @@ EN = {
         "back": "All articles in Assurance",
         "card": "How to keep order in the world where the code lives: pull request checks you can trust.",
         "title": "Assurance: how to keep order in the world where the code lives — Iron Ledger",
-        "desc": "A series on pull request checks: a required check, a check that never fails, one set of checks "
-                "for many projects, token permissions.",
-        "og": "Assurance: checks you can trust",
+        "desc": "A series on GitHub pull request checks: required checks, a false green, a reusable workflow "
+                "by SHA, token permissions, licenses, keys. Examples in Java 25.",
+        "og": "Assurance: how to keep order in the world where the code lives",
         "intro": [
-            "A series on checks that stand between a pull request and the main branch.",
+            "A series on the checks that stand between a pull request and main: how to write them, why "
+            "green can't always be trusted, and who checks the check itself. Every article starts with "
+            "trouble, and the example builds and goes red on your own computer.",
+            "Start with Articles 1 and 2: they build the sandbox all the others grow from.",
         ],
         "cycles": {
             "check-you-can-trust": {
-                "lead": "Checks that stand between a pull request and the main branch, and how to know "
-                        "that a green one is really green.",
-                "example": "the city gates and its shops",
+                "lead": "The checks that stand between a pull request and main, and how to know that "
+                        "their green is real.",
+                "example": "the city gate and the city's shops",
+                "released": True,
                 "name": "A Check You Can Trust",
-                "blurb": "A sandbox of small Java rules looks at pull requests of the city's shops: each rule "
-                         "has a bad sample it must turn red on.",
+                "blurb": "A sandbox of small Java rules looks at the pull requests of the city's shops: every "
+                         "rule has a bad sample it must go red on.",
             },
             "cargo-and-keys": {
-                "lead": "What arrives in the build together with your code, and how not to lose the keys: "
-                        "licenses of other people's libraries, your own key format, secret scanners.",
-                "example": "the city gates and its shops",
+                "lead": "What arrives in the build together with your code, and how not to lose the keys to "
+                        "the warehouses: licenses of third-party libraries, a key format of your own, and "
+                        "secret scanners.",
+                "example": "the city gate and the city's shops",
+                "released": True,
+                "untranslated": ["12-two-names"],
+                "quiet": True,
                 "name": "Cargo and Keys",
-                "blurb": "The same sandbox asks a library for its waybill, recognizes a key by its mark and "
-                         "counts what two scanners miss.",
+                "blurb": "The same vorota sandbox after Articles 1 and 2. Here it asks a third-party library "
+                         "for its waybill, recognizes a key by its maker's mark, and counts what two scanners "
+                         "miss.",
             },
             "when-the-build-lies": {
+                "quiet": True,
                 "lead": "Red that isn't the code's fault, and green it's too early to trust: whose failure it is, "
                         "whether the build got softer, and what staging remembers but tests don't.",
-                "example": "the city gates and its shops",
+                "example": "the city gate and the city's shops",
                 "name": "When the Build Lies",
                 "blurb": "A shop breaks and gets fixed on your machine, while the sandbox learns to tell a runner "
                          "hiccup from a bug, an honest green from a softened one, and a new migration from a rewritten one.",
             },
         },
-        "items": {},
+        "items": {
+            "1-check-before-merge": {
+                "title": "Check first, then merge: required status checks on GitHub",
+                "desc": "Why a red X doesn't stop anyone from merging a pull request: rules in Java, a GitHub "
+                        "Actions workflow, a required status check, and a skipped job.",
+            },
+            "2-check-that-never-fails": {
+                "title": "A check that never fails: continue-on-error, tee, and three more causes",
+                "desc": "Five ways a CI check quietly stays green: || true, continue-on-error, tee, a glob that "
+                        "misses the files, a canceled run. And a bad sample for each rule.",
+            },
+            "3-gates-as-dependency": {
+                "title": "A check is a dependency too: pin a reusable workflow to a SHA, not a tag",
+                "desc": "One reusable workflow for many projects: why you call it by full SHA and not by tag, "
+                        "and how to find out before a release which projects it will stop.",
+            },
+            "4-token-rights": {
+                "title": "How much access a check needs: `permissions`, `GITHUB_TOKEN`, and a 403",
+                "desc": "Resource not accessible by integration: where a check gets its permissions, why one "
+                        "permissions line takes away the rest, and how to find an extra one.",
+            },
+            "5-pinned-actions": {
+                "title": "Pin GitHub Actions to a full SHA, and add a lockfile",
+                "desc": "What a full SHA in uses pins and what it leaves open: an action inside an action, "
+                        "GitHub's lockfile, and a rule that checks all of it.",
+            },
+            "6-secret-in-a-layer": {
+                "title": "A secret \"deleted\" in the next layer: what stays in a Docker image",
+                "desc": "The Dockerfile deletes the file, but it's still in the image: layers, ARG in docker "
+                        "history, build secrets, .dockerignore, and a search of the finished image.",
+            },
+            "7-build-wrapper": {
+                "title": "Where your Maven came from: `mvnw`, a checksum, and a mirror",
+                "desc": "What mvnw does before your code: a swapped archive, distributionSha256Sum, a checksum "
+                        "from a different server, and a rule that won't let it get lost.",
+            },
+            "8-stale-layer": {
+                "title": "The scan looked at yesterday's image: Docker cache and outdated packages",
+                "desc": "apk upgrade is there, but the scan is red: Docker's layer cache, --no-cache and "
+                        "--no-cache-filter, a base image by digest, and a bot that updates it.",
+            },
+            "9-dependency-license": {
+                "title": "The license nobody read: third-party code in a Maven build",
+                "desc": "Where a Maven library states its license and why you often can't see it: a waybill for "
+                        "the whole build and a rule that stops a library without permission.",
+            },
+            "10-key-format": {
+                "title": "Your own API key format: a prefix, a checksum, and a rule for a secret scanner",
+                "desc": "Why a secret scanner sees a key in settings and says nothing about it in a README: "
+                        "a prefix, a checksum, and a custom rule for Gitleaks.",
+            },
+            "11-two-scanners": {
+                "title": "Two secret scanners: how to compare them on your own samples and not fool yourself",
+                "desc": "How to choose a secret scanner: a box of lines with answers, recall and precision, "
+                        "a list of losses when you switch, and percentages you can't trust.",
+            },
+        },
     },
     # На английский рубрика не выпущена (как «Алгоритмы»): тексты — чтобы генератор знал цикл.
     "data": {
@@ -1692,7 +1762,8 @@ def attach_sources(ledger: Path, out: Path, lg: str, rubrics: list[dict], live: 
                           f"на {lg} — на сайт не выйдет")
                 elif released and gated and it["slug"] in c.get("untranslated", ()):
                     print(f"  {lg}/{r['key']}/{it['slug']}: цикл «{c['name']}» выпущен на {lg}, "
-                          f"а перевода ещё нет (\"untranslated\") — на {lg} «скоро»")
+                          f"а перевода ещё нет (\"untranslated\") — на {lg} "
+                          + ("его пока не видно (\"quiet\")" if c.get("quiet") else "«скоро»"))
                 elif released and gated:
                     sys.exit(f"{lg}/{r['key']}/{it['slug']}: цикл «{c['name']}» выпущен на {lg}, "
                              f"а файла {folder}/{ledger_file(it['slug'])} нет — цикл выходит целиком: "
@@ -1803,7 +1874,7 @@ def localize(lg: str) -> list[dict]:
                          + (" и blurb" if "blurb" in c else ""))
             lc = {"id": c["id"], "name": oc["name"], "released": bool(oc.get("released")),
                   "untranslated": list(oc.get("untranslated", ()))}
-            if c.get("quiet"):
+            if c.get("quiet") or oc.get("quiet"):
                 lc["quiet"] = True
             if "blurb" in c:
                 lc["blurb"] = oc["blurb"]
@@ -1820,9 +1891,12 @@ def localize(lg: str) -> list[dict]:
 
 
 def drop_quiet(rubrics: list[dict]) -> None:
-    """Цикл с "quiet": True, из которого ещё ничего не вышло, — ни на странице, ни в счёте серий."""
+    """Цикл с "quiet": True, из которого ещё ничего не вышло, — ни на странице, ни в счёте серий; у вышедшего нет текстов без перевода."""
     for r in rubrics:
         r["cycles"] = [c for c in r["cycles"] if not c.get("quiet") or any(is_out(it) for it in c["items"])]
+        for c in r["cycles"]:
+            if c.get("quiet"):
+                c["items"] = [it for it in c["items"] if is_out(it) or it["slug"] not in c.get("untranslated", ())]
 
 
 def check_localized(lg: str, rubrics: list[dict]) -> None:
