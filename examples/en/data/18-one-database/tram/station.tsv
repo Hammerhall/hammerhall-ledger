@@ -1,0 +1,15 @@
+id	name	line_id	bike_station_id
+1	Train Station	1	1
+2	City Theater	1	10
+3	University	1	7
+4	Stadium	1	11
+5	Tech Park	1	15
+6	River Port	2	2
+7	Embankment	2	9
+8	Potters Street	2	6
+9	North Market	2	8
+10	Depot	2	\N
+11	Linden Avenue	3	12
+12	Hospital	3	14
+13	Boatyard	3	17
+14	Old Mill	3	\N
