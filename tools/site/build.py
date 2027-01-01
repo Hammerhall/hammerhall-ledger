@@ -1304,7 +1304,7 @@ EN = {
         },
         "items": {},
     },
-    # Первый цикл вышел по-английски целиком; второй, 16–21, — пока только по-русски и здесь не виден.
+    # Оба цикла вышли по-английски целиком.
     "data": {
         "label": DATA_NAME_EN,
         "unit": "Article",
@@ -1336,10 +1336,10 @@ EN = {
                          "repeats to the last character, checks itself, and loads into Postgres.",
             },
             "when-data-changes": {
-                "quiet": True,
                 "lead": "The database is loaded, and the next day something in it has changed: history, a replica, a neighbor "
                         "dataset, a calendar, a raw response, and a table with millions of rows.",
                 "example": "the same bike share: home stations, a calendar, station messages and pings",
+                "released": True,
                 "name": "When Data Changes",
                 "blurb": "The velo dataset grows into its second version while the tables of the first stay the same byte for "
                          "byte. Each article breaks a real Postgres database and shows what it warns about and what it doesn't.",
@@ -1428,6 +1428,36 @@ EN = {
                          "it",
                 "desc": "A number in the docs is code too: a contract test, a full run, what the check can't "
                         "see, pg_dump and pg_restore, and what to ship with a database.",
+            },
+            "16-history": {
+                "title": "Change history: why `UPDATE` rewrites the past",
+                "desc": "October's report says something else today: a station was overwritten. Dates on every row, a "
+                        "ban on overlaps in Postgres, and the gap it can't see.",
+            },
+            "17-change-log": {
+                "title": "The change log: keeping a database copy in sync without nightly reloads",
+                "desc": "Row counts match, and a price in the copy is old. The Postgres WAL, a slot, a subscription: a "
+                        "copy that catches up by itself, and two silent failures.",
+            },
+            "18-one-database": {
+                "title": "One database for several datasets: schemas and the keys between them",
+                "desc": "There's already a station table, and you need another one. Postgres schemas and search_path, "
+                        "foreign keys between datasets, NOT VALID, and pg_dump -n.",
+            },
+            "19-work-calendar": {
+                "title": "Work calendar: why you can't compute a working Saturday",
+                "desc": "19 working days by the rule and by the calendar, but not the same days. Why you can't compute "
+                        "a moved day off, and what to answer when a calendar runs out.",
+            },
+            "20-raw-json": {
+                "title": "Raw responses in JSONB: what to keep whole and what to put into columns",
+                "desc": "Stations sent their charge for five months, and the database has none of it. Whole messages in "
+                        "JSONB, a forgiving generated column, and the backslash COPY eats.",
+            },
+            "21-big-events": {
+                "title": "A table that doesn't fit in memory: a stream in Java and partitions in Postgres",
+                "desc": "2.7 million rows in 64 MB of memory: a stream instead of a list, Postgres partitions by month, "
+                        "why DELETE frees no disk space, and the velo-data-v2 release.",
             },
         },
     },

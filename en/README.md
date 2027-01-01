@@ -49,6 +49,19 @@ to hand over.
 | 14 | [Names that don't exist: made-up people in test data and internal names in a release](https://hammerhall.io/en/ledger/data/14-names-that-dont-exist) | [md](data/14-names-that-dont-exist.md) | [example](../examples/en/data/14-names-that-dont-exist) |
 | 15 | [Spec, code, and a contract test: why a dataset's description lies and how to catch it](https://hammerhall.io/en/ledger/data/15-spec-code-reconcile) | [md](data/15-spec-code-reconcile.md) | [example](../examples/en/data/15-spec-code-reconcile) |
 
+## When Data Changes
+
+The database is loaded, and the next day something in it has changed.
+
+| # | Article | Text | Code |
+|---|---|---|---|
+| 16 | [Change history: why `UPDATE` rewrites the past](https://hammerhall.io/en/ledger/data/16-history) | [md](data/16-history.md) | [example](../examples/en/data/16-history) |
+| 17 | [The change log: keeping a database copy in sync without nightly reloads](https://hammerhall.io/en/ledger/data/17-change-log) | [md](data/17-change-log.md) | [example](../examples/en/data/17-change-log) |
+| 18 | [One database for several datasets: schemas and the keys between them](https://hammerhall.io/en/ledger/data/18-one-database) | [md](data/18-one-database.md) | [example](../examples/en/data/18-one-database) |
+| 19 | [Work calendar: why you can't compute a working Saturday](https://hammerhall.io/en/ledger/data/19-work-calendar) | [md](data/19-work-calendar.md) | [example](../examples/en/data/19-work-calendar) |
+| 20 | [Raw responses in JSONB: what to keep whole and what to put into columns](https://hammerhall.io/en/ledger/data/20-raw-json) | [md](data/20-raw-json.md) | [example](../examples/en/data/20-raw-json) |
+| 21 | [A table that doesn't fit in memory: a stream in Java and partitions in Postgres](https://hammerhall.io/en/ledger/data/21-big-events) | [md](data/21-big-events.md) | [example](../examples/en/data/21-big-events) |
+
 ---
 
 # Assurance
